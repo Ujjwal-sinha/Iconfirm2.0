@@ -38,16 +38,16 @@ export default function HomeHero() {
           <Image
             src="/brand/iit-ropar.png"
             alt="IIT Ropar"
-            width={92}
-            height={92}
-            className="h-20 w-20 rounded-2xl bg-white object-contain p-2 shadow-xl sm:h-24 sm:w-24"
+            width={112}
+            height={112}
+            className="h-24 w-24 rounded-2xl bg-white object-contain p-2 shadow-xl sm:h-28 sm:w-28"
           />
           <Image
             src="/brand/iconfirm.png"
             alt="iConFIRM 2.0"
-            width={92}
-            height={92}
-            className="animate-float h-20 w-20 rounded-full bg-white object-contain p-1 shadow-xl sm:h-24 sm:w-24"
+            width={140}
+            height={105}
+            className="animate-float h-24 w-auto rounded-2xl bg-black object-contain shadow-xl sm:h-28"
           />
         </div>
 
