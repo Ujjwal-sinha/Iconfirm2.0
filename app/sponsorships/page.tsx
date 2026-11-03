@@ -15,7 +15,7 @@ export default function SponsorshipsPage() {
       <PageHero
         title="Sponsorship Opportunities"
         subtitle="Partner with iConFIRM 2.0 and connect with the materials research community."
-        image="/images/campus-building.jpg"
+        image="/images/campus-building-web.jpg"
       />
 
       <section className="section-pad">

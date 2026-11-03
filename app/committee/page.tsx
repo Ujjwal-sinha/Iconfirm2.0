@@ -13,7 +13,7 @@ export default function CommitteePage() {
       <PageHero
         title="Organizing Committee"
         subtitle="Leadership and committees guiding iConFIRM 2.0 at IIT Ropar."
-        image="/images/campus-building.jpg"
+        image="/images/campus-building-web.jpg"
       />
 
       <section className="section-pad">

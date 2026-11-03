@@ -45,7 +45,7 @@ export default function VenueTravelPage() {
       <PageHero
         title="Venue, Accommodation & Travel"
         subtitle="Participants attending iConFIRM 2.0 are welcome to stay at IIT Ropar campus subject to availability."
-        image="/images/campus-evening.jpg"
+        image="/images/campus-evening-web.jpg"
       />
 
       <section className="section-pad">
@@ -67,7 +67,7 @@ export default function VenueTravelPage() {
             </div>
             <div className="relative min-h-72 overflow-hidden rounded-[32px]">
               <Image
-                src="/images/campus-aerial.jpg"
+                src="/images/campus-aerial-web.jpg"
                 alt="IIT Ropar campus aerial view"
                 fill
                 className="object-cover"

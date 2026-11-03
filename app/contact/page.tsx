@@ -14,7 +14,7 @@ export default function ContactPage() {
       <PageHero
         title="Contact Us"
         subtitle="For conference-related queries including abstract submission, registration, accommodation, sponsorship, or participation details."
-        image="/images/campus-evening.jpg"
+        image="/images/campus-evening-web.jpg"
       />
 
       <section className="section-pad">

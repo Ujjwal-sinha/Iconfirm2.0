@@ -13,7 +13,7 @@ export default function SchedulePage() {
       <PageHero
         title="Technical Programme"
         subtitle="Tentative four-day schedule for iConFIRM 2.0. Detailed session timings will be released closer to the conference."
-        image="/images/campus-october.jpg"
+        image="/images/campus-october-web.jpg"
       />
 
       <section className="section-pad">

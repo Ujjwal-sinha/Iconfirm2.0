@@ -68,7 +68,7 @@ export default function Home() {
           <article className="overflow-hidden rounded-[32px] border border-[var(--line)] bg-white shadow-[0_18px_50px_rgba(7,42,64,0.06)]">
             <div className="relative h-56">
               <Image
-                src="/images/campus-2.jpg"
+                src="/images/campus-2-web.jpg"
                 alt="IIT Ropar campus"
                 fill
                 className="object-cover"
@@ -108,7 +108,7 @@ export default function Home() {
           <article className="overflow-hidden rounded-[32px] border border-[var(--line)] bg-white shadow-[0_18px_50px_rgba(7,42,64,0.06)]">
             <div className="relative h-56">
               <Image
-                src="/images/campus-building.jpg"
+                src="/images/campus-building-web.jpg"
                 alt="Department and campus buildings"
                 fill
                 className="object-cover"

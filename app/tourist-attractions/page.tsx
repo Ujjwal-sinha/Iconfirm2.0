@@ -14,7 +14,7 @@ export default function TouristAttractionsPage() {
       <PageHero
         title="Tourist Attractions"
         subtitle="Explore heritage, spirituality, and the Himalayan foothills around IIT Ropar while attending iConFIRM 2.0."
-        image="/images/campus-3.jpg"
+        image="/images/campus-3-web.jpg"
       />
 
       <section className="section-pad">

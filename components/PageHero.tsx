@@ -9,7 +9,7 @@ type PageHeroProps = {
 export default function PageHero({
   title,
   subtitle,
-  image = "/images/campus-evening.jpg",
+  image = "/images/campus-evening-web.jpg",
 }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden">

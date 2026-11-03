@@ -11,7 +11,7 @@ export default function Footer() {
           <div>
             <div className="mb-5 flex items-center gap-3">
               <Image
-                src="/logos/iconfirm.png"
+                src="/brand/iconfirm.png"
                 alt="iConFIRM 2.0"
                 width={64}
                 height={64}

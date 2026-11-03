@@ -34,7 +34,7 @@ export default function AbstractSubmissionPage() {
       <PageHero
         title="Abstract Submission"
         subtitle={`Present your latest research in metallurgy and materials science at ${site.shortName}.`}
-        image="/images/campus-3.jpg"
+        image="/images/campus-3-web.jpg"
       />
 
       <section className="section-pad">

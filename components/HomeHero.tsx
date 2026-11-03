@@ -36,14 +36,14 @@ export default function HomeHero() {
       <div className="container-site relative flex min-h-[92vh] flex-col items-center justify-center py-24 text-center text-white">
         <div className="mb-8 flex items-center justify-center gap-5 animate-fade-up">
           <Image
-            src="/logos/iit-ropar.png"
+            src="/brand/iit-ropar.png"
             alt="IIT Ropar"
             width={92}
             height={92}
             className="h-20 w-20 rounded-2xl bg-white object-contain p-2 shadow-xl sm:h-24 sm:w-24"
           />
           <Image
-            src="/logos/iconfirm.png"
+            src="/brand/iconfirm.png"
             alt="iConFIRM 2.0"
             width={92}
             height={92}

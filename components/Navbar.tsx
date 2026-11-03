@@ -36,7 +36,7 @@ export default function Navbar() {
       <div className="container-site flex items-center justify-between gap-4 py-3">
         <Link href="/" className="flex items-center gap-3">
           <Image
-            src="/logos/iconfirm.png"
+            src="/brand/iconfirm.png"
             alt="iConFIRM 2.0 logo"
             width={56}
             height={56}

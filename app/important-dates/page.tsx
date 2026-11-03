@@ -14,7 +14,7 @@ export default function ImportantDatesPage() {
       <PageHero
         title="Important Dates"
         subtitle="Stay updated with all key deadlines and milestones of iConFIRM 2.0."
-        image="/images/campus-2.jpg"
+        image="/images/campus-2-web.jpg"
       />
 
       <section className="section-pad">

@@ -36,7 +36,7 @@ export default function RegistrationPage() {
       <PageHero
         title="Registration"
         subtitle={`${site.fullName} (${site.shortName})`}
-        image="/images/campus-entrance.jpg"
+        image="/images/campus-entrance-web.jpg"
       />
 
       <section className="section-pad">

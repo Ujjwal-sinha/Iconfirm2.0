@@ -13,7 +13,7 @@ export default function SpeakersPage() {
       <PageHero
         title="Plenary & Keynote Speakers"
         subtitle="Distinguished researchers from around the world will share advances in materials science."
-        image="/images/campus-aerial.jpg"
+        image="/images/campus-aerial-web.jpg"
       />
 
       <section className="section-pad">

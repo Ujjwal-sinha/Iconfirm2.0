@@ -34,11 +34,11 @@ export const navLinks = [
 ];
 
 export const heroImages = [
-  "/images/campus-aerial.jpg",
-  "/images/campus-entrance.jpg",
-  "/images/campus-evening.jpg",
-  "/images/campus-building.jpg",
-  "/images/campus-2.jpg",
+  "/images/campus-aerial-web.jpg",
+  "/images/campus-entrance-web.jpg",
+  "/images/campus-evening-web.jpg",
+  "/images/campus-building-web.jpg",
+  "/images/campus-2-web.jpg",
 ];
 
 export const themes = [
