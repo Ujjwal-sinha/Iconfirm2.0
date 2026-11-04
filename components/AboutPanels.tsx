@@ -1,9 +1,8 @@
 import Image from "next/image";
-import { site } from "@/lib/content";
 
 export default function AboutPanels() {
   return (
-    <section className="pb-20">
+    <section className="pb-10">
       <div className="container-site grid gap-6 lg:grid-cols-2">
         <article className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-white">
           <div className="relative h-56">
@@ -78,16 +77,6 @@ export default function AboutPanels() {
                 Its academic and research activities span a broad range of areas
                 in metallurgy and materials science, encouraging interdisciplinary
                 research and collaboration with academia and industry.
-              </p>
-            </div>
-            <div className="mt-6 rounded-2xl bg-[var(--primary)] px-5 py-4 text-white">
-              <div className="text-s font-semibold tracking-[0.18em] uppercase text-[var(--accent-soft)]">
-                Celebrating 10 Years of MME
-              </div>
-              <p className="mt-2 text-[0.95rem] leading-7 text-white/88">
-                {site.shortName} also celebrates the Department’s 10th
-                anniversary, marking a decade of progress and a renewed
-                commitment to global research collaboration.
               </p>
             </div>
           </div>

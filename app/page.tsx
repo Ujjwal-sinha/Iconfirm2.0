@@ -1,6 +1,7 @@
 import AboutPanels from "@/components/AboutPanels";
 import CtaButton from "@/components/CtaButton";
 import DatesTable from "@/components/DatesTable";
+import DecadeCelebration from "@/components/DecadeCelebration";
 import HomeHero from "@/components/HomeHero";
 import HomeSpinObserver from "@/components/HomeSpinObserver";
 import IndustryBanner from "@/components/IndustryBanner";
@@ -24,6 +25,10 @@ export default function Home() {
 
       <div data-home-section>
         <AboutPanels />
+      </div>
+
+      <div data-home-section>
+        <DecadeCelebration />
       </div>
 
       <section
