@@ -3,26 +3,37 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { navLinks, site } from "@/lib/content";
 
-const desktopLinks = [
+const primaryLinks = [
   { href: "/", label: "Home" },
   { href: "/speakers", label: "Speakers" },
   { href: "/abstract-submission", label: "Abstracts" },
-  { href: "/registration", label: "Register" },
   { href: "/schedule", label: "Schedule" },
-  { href: "/important-dates", label: "Dates" },
   { href: "/venue-travel", label: "Venue" },
   { href: "/sponsorships", label: "Sponsors" },
+];
+
+const moreLinks = [
   { href: "/committee", label: "Committee" },
+  { href: "/important-dates", label: "Important Dates" },
+  { href: "/registration", label: "Registration" },
+  { href: "/tourist-attractions", label: "Tourist Attractions" },
   { href: "/contact", label: "Contact" },
 ];
+
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname.startsWith(href);
+}
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -33,6 +44,7 @@ export default function Navbar() {
 
   useEffect(() => {
     setOpen(false);
+    setMoreOpen(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -42,64 +54,108 @@ export default function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    const onPointerDown = (event: MouseEvent) => {
+      if (!moreRef.current?.contains(event.target as Node)) {
+        setMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    return () => document.removeEventListener("mousedown", onPointerDown);
+  }, []);
+
+  const moreActive = moreLinks.some((link) => isActive(pathname, link.href));
+
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-300 ${
+      className={`sticky top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
         scrolled || open
-          ? "border-b border-black/[0.08] bg-white/72"
-          : "border-b border-transparent bg-white/55"
+          ? "bg-[rgba(251,251,253,0.82)] shadow-[0_1px_0_rgba(0,0,0,0.08)]"
+          : "bg-[rgba(251,251,253,0.72)]"
       }`}
       style={{
         backdropFilter: "saturate(180%) blur(20px)",
         WebkitBackdropFilter: "saturate(180%) blur(20px)",
       }}
     >
-      <div className="mx-auto flex h-12 max-w-[1080px] items-center justify-between px-4 sm:px-5">
+      <div className="mx-auto grid h-14 max-w-[1200px] grid-cols-[auto_1fr_auto] items-center gap-6 px-5 lg:h-[58px] lg:px-8">
         <Link
           href="/"
           aria-label={`${site.shortName} home`}
-          className="relative z-20 flex shrink-0 items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
+          className="relative z-20 flex items-center gap-2.5"
         >
           <Image
             src="/brand/iconfirm.png"
             alt=""
-            width={28}
-            height={28}
-            className="h-7 w-7 rounded-full object-contain"
+            width={32}
+            height={32}
+            className="h-8 w-8 rounded-full object-contain"
             priority
           />
-          <span className="text-[13px] font-medium tracking-[-0.01em] text-[#1d1d1f]">
+          <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
             {site.shortName}
           </span>
         </Link>
 
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
-          {desktopLinks.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-
+        <nav className="hidden items-center justify-center gap-1 xl:flex">
+          {primaryLinks.map((link) => {
+            const active = isActive(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`px-[11px] py-3 text-[12px] tracking-[-0.01em] transition-opacity ${
+                className={`rounded-full px-3.5 py-2 text-[13px] tracking-[-0.01em] transition-colors ${
                   active
-                    ? "font-medium text-[#1d1d1f] opacity-100"
-                    : "font-normal text-[#1d1d1f] opacity-[0.72] hover:opacity-100"
+                    ? "bg-black/[0.06] font-semibold text-[#1d1d1f]"
+                    : "font-medium text-[#1d1d1f]/[0.72] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
+
+          <div className="relative" ref={moreRef}>
+            <button
+              type="button"
+              aria-expanded={moreOpen}
+              onClick={() => setMoreOpen((value) => !value)}
+              className={`rounded-full px-3.5 py-2 text-[13px] tracking-[-0.01em] transition-colors ${
+                moreOpen || moreActive
+                  ? "bg-black/[0.06] font-semibold text-[#1d1d1f]"
+                  : "font-medium text-[#1d1d1f]/[0.72] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
+              }`}
+            >
+              More
+            </button>
+
+            {moreOpen ? (
+              <div className="absolute left-1/2 top-[calc(100%+10px)] z-30 w-56 -translate-x-1/2 rounded-2xl border border-black/[0.08] bg-white/95 p-2 shadow-[0_18px_40px_rgba(0,0,0,0.12)] backdrop-blur-xl">
+                {moreLinks.map((link) => {
+                  const active = isActive(pathname, link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      className={`block rounded-xl px-3.5 py-2.5 text-[13px] transition-colors ${
+                        active
+                          ? "bg-black/[0.06] font-semibold text-[#1d1d1f]"
+                          : "font-medium text-[#1d1d1f]/[0.78] hover:bg-black/[0.04]"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
         </nav>
 
-        <div className="relative z-20 flex items-center gap-1">
+        <div className="relative z-20 flex items-center justify-end gap-2">
           <Link
             href="/registration"
-            className="hidden rounded-full bg-[#1d1d1f] px-3.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] text-white opacity-90 transition-opacity hover:opacity-100 sm:inline-flex"
+            className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
           >
             Register
           </Link>
@@ -108,23 +164,23 @@ export default function Navbar() {
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="inline-flex h-10 w-10 items-center justify-center lg:hidden"
-            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/[0.05] xl:hidden"
+            onClick={() => setOpen((value) => !value)}
           >
-            <span className="relative block h-3 w-[17px]">
+            <span className="relative block h-3.5 w-[18px]">
               <span
-                className={`absolute left-0 block h-[1.5px] w-full bg-[#1d1d1f] transition-all duration-300 ${
-                  open ? "top-[5px] rotate-45" : "top-0"
+                className={`absolute left-0 block h-[1.5px] w-full rounded-full bg-[#1d1d1f] transition-all duration-300 ${
+                  open ? "top-[6px] rotate-45" : "top-0"
                 }`}
               />
               <span
-                className={`absolute left-0 top-[5px] block h-[1.5px] w-full bg-[#1d1d1f] transition-opacity duration-200 ${
+                className={`absolute left-0 top-[6px] block h-[1.5px] w-full rounded-full bg-[#1d1d1f] transition-opacity duration-200 ${
                   open ? "opacity-0" : "opacity-100"
                 }`}
               />
               <span
-                className={`absolute left-0 block h-[1.5px] w-full bg-[#1d1d1f] transition-all duration-300 ${
-                  open ? "top-[5px] -rotate-45" : "top-[10px]"
+                className={`absolute left-0 block h-[1.5px] w-full rounded-full bg-[#1d1d1f] transition-all duration-300 ${
+                  open ? "top-[6px] -rotate-45" : "top-[12px]"
                 }`}
               />
             </span>
@@ -133,7 +189,7 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`overflow-hidden border-t border-black/[0.06] bg-white/80 transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+        className={`overflow-hidden border-t border-black/[0.06] bg-[rgba(251,251,253,0.94)] transition-[max-height,opacity] duration-300 ease-out xl:hidden ${
           open ? "max-h-[100dvh] opacity-100" : "max-h-0 opacity-0"
         }`}
         style={{
@@ -141,21 +197,17 @@ export default function Navbar() {
           WebkitBackdropFilter: "saturate(180%) blur(20px)",
         }}
       >
-        <nav className="mx-auto flex max-w-[1080px] flex-col px-5 py-3">
+        <nav className="mx-auto flex max-w-[1200px] flex-col px-5 py-2">
           {navLinks.map((link) => {
-            const active =
-              link.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(link.href);
-
+            const active = isActive(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`border-b border-black/[0.06] py-3.5 text-[17px] tracking-[-0.01em] transition-opacity last:border-b-0 ${
+                className={`border-b border-black/[0.06] py-3.5 text-[16px] tracking-[-0.01em] last:border-b-0 ${
                   active
-                    ? "font-medium text-[#1d1d1f] opacity-100"
-                    : "font-normal text-[#1d1d1f] opacity-80 hover:opacity-100"
+                    ? "font-semibold text-[#1d1d1f]"
+                    : "font-medium text-[#1d1d1f]/[0.78]"
                 }`}
               >
                 {link.label}
