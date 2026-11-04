@@ -53,7 +53,7 @@ export const themes = [
       "Research on the design, development, manufacturing, and processing of advanced structural materials, with emphasis on improving material properties and performance for engineering applications.",
     color: "#1B6CA8",
     image: "/images/themes/alloy.jpg",
-    imageAlt: "Industrial metal welding and alloy processing",
+    imageAlt: "Structural metal component being manufactured in an industrial facility",
   },
   {
     id: "b",
@@ -89,7 +89,7 @@ export const themes = [
       "Application of computational modelling, simulation techniques, artificial intelligence, and machine learning for materials design, prediction, and discovery.",
     color: "#B33A3A",
     image: "/images/themes/computational.jpg",
-    imageAlt: "Circuit board representing computational modelling and AI",
+    imageAlt: "Artificial intelligence and machine learning visualisation for materials modelling",
   },
   {
     id: "f",
