@@ -50,7 +50,7 @@ export default function HomeHero() {
             size={420}
             priority
             spinOnRoute
-            className="animate-float h-36 w-auto max-w-[min(78vw,22rem)] rounded-[1.35rem] bg-black shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:h-44 sm:max-w-[26rem] md:h-52"
+            className="animate-float h-36 w-auto max-w-[min(78vw,22rem)] drop-shadow-[0_14px_28px_rgba(0,0,0,0.35)] sm:h-44 sm:max-w-[26rem] md:h-52"
           />
         </div>
 
