@@ -85,7 +85,7 @@ export default function Navbar() {
           className="relative z-20 flex items-center gap-3"
         >
           <BrandLogo
-            src="/brand/iconfirm.png"
+            src="/brand/iconfirm-hero.png"
             size={56}
             className="h-11 w-11 object-contain sm:h-12 sm:w-12"
             priority
