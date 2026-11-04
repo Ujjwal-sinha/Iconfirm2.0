@@ -76,7 +76,11 @@ export default function BrandLogo({
   }, []);
 
   return (
-    <span className={`inline-flex ${spinning ? "logo-spin" : ""}`}>
+    <span
+      className={`inline-flex shrink-0 items-center justify-center ${
+        spinning ? "logo-spin" : ""
+      }`}
+    >
       <Image
         src={src}
         alt={alt}

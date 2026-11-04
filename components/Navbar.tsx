@@ -85,13 +85,13 @@ export default function Navbar() {
           className="relative z-20 flex items-center gap-3"
         >
           <BrandLogo
-            size={56}
-            className="h-12 w-12 sm:h-14 sm:w-14"
+            size={120}
+            className="h-10 w-auto object-contain"
             priority
             spinOnRoute
             spinOnSections
           />
-          <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[16px]">
+          <span className="text-[15px] font-semibold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[16px]">
             {site.shortName}
           </span>
         </Link>
