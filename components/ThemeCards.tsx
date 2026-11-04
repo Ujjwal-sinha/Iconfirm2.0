@@ -1,14 +1,14 @@
-import Image from "next/image";
+
 import { themes } from "@/lib/content";
 import type { CSSProperties } from "react";
 
 const themeColors = [
-  "#0799E5",
-  "#42B900",
-  "#FF8900",
-  "#E60070",
-  "#812BDB",
-  "#00AAA6",
+  "#0799E5", // Blue
+  "#42B900", // Green
+  "#FF8900", // Orange
+  "#E60070", // Pink
+  "#812BDB", // Purple
+  "#00AAA6", // Teal
 ];
 
 export default function ThemeCards() {
@@ -18,7 +18,7 @@ export default function ThemeCards() {
         .theme-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 24px;
+          gap: 18px;
           align-items: stretch;
         }
 
@@ -29,26 +29,29 @@ export default function ThemeCards() {
           position: relative;
           isolation: isolate;
           display: grid;
-          grid-template-columns: 36% minmax(0, 1fr);
+          grid-template-columns: 34% minmax(0, 1fr);
           min-width: 0;
-          min-height: 280px;
+          min-height: 225px;
           overflow: hidden;
 
-          border: 1.5px solid var(--accent);
-          border-radius: 28px;
+          border: 1px solid var(--accent);
+          border-radius: 24px;
 
           background: linear-gradient(
-            115deg,
-            rgba(var(--accent-rgb), 0.04),
-            #ffffff 68%
+            110deg,
+            rgba(var(--accent-rgb), 0.035),
+            #ffffff 70%
           );
 
-          box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.06);
+          box-shadow: 0 5px 15px rgba(var(--accent-rgb), 0.045);
 
           transition:
             transform 0.3s ease,
-            box-shadow 0.3s ease;
+            box-shadow 0.3s ease,
+            border-color 0.3s ease;
         }
+
+        /* Soft coloured hover glow */
 
         .theme-card::before {
           content: "";
@@ -57,10 +60,10 @@ export default function ThemeCards() {
           inset: 0;
 
           background: radial-gradient(
-            ellipse at 68% 48%,
-            rgba(var(--accent-rgb), 0.16),
-            rgba(var(--accent-rgb), 0.05) 45%,
-            transparent 78%
+            ellipse at 65% 50%,
+            rgba(var(--accent-rgb), 0.17),
+            rgba(var(--accent-rgb), 0.07) 42%,
+            transparent 75%
           );
 
           opacity: 0;
@@ -69,16 +72,18 @@ export default function ThemeCards() {
         }
 
         .theme-card:hover {
-          transform: translateY(-5px);
+          transform: translateY(-4px);
 
           box-shadow:
-            0 14px 32px rgba(var(--accent-rgb), 0.14),
-            0 0 20px rgba(var(--accent-rgb), 0.08);
+            0 9px 24px rgba(var(--accent-rgb), 0.13),
+            0 0 17px rgba(var(--accent-rgb), 0.09);
         }
 
         .theme-card:hover::before {
           opacity: 1;
         }
+
+        /* Left placeholder area */
 
         .theme-visual {
           position: relative;
@@ -86,15 +91,17 @@ export default function ThemeCards() {
           align-items: center;
           justify-content: center;
           min-width: 0;
-          padding: 22px 12px;
+          padding: 20px 8px;
         }
+
+        /* Diagonal translucent panel */
 
         .theme-visual::before {
           content: "";
           position: absolute;
-          inset: 0;
+          inset: 0 0 0 0;
 
-          background: rgba(var(--accent-rgb), 0.07);
+          background: rgba(var(--accent-rgb), 0.065);
 
           clip-path: polygon(
             0 0,
@@ -107,52 +114,57 @@ export default function ThemeCards() {
         }
 
         .theme-card:hover .theme-visual::before {
-          background: rgba(var(--accent-rgb), 0.13);
+          background: rgba(var(--accent-rgb), 0.12);
         }
 
-        .theme-image-wrap {
+        /* Empty icon placeholder */
+
+        .theme-icon-placeholder {
           position: relative;
           z-index: 1;
-          width: 140px;
-          height: 140px;
-          max-width: 92%;
-          overflow: hidden;
-          border-radius: 26px;
-          border: 2.5px solid rgba(var(--accent-rgb), 0.4);
-          box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.18);
+
+          width: 105px;
+          height: 105px;
+          max-width: 90%;
+
+          border: 1.5px dashed rgba(var(--accent-rgb), 0.32);
+          border-radius: 22px;
+
+          background: rgba(var(--accent-rgb), 0.035);
+
           transition:
-            transform 0.3s ease,
             border-color 0.3s ease,
-            box-shadow 0.3s ease;
+            background 0.3s ease,
+            transform 0.3s ease;
         }
 
-        .theme-card:hover .theme-image-wrap {
-          transform: scale(1.05);
-          border-color: rgba(var(--accent-rgb), 0.85);
-          box-shadow: 0 14px 28px rgba(var(--accent-rgb), 0.28);
+        .theme-card:hover .theme-icon-placeholder {
+          border-color: rgba(var(--accent-rgb), 0.65);
+          background: rgba(var(--accent-rgb), 0.075);
+          transform: scale(1.035);
         }
 
-        .theme-image {
-          object-fit: cover;
-        }
+        /* Right content */
 
         .theme-content {
           position: relative;
           z-index: 2;
 
           min-width: 0;
-          padding: 52px 22px 28px 10px;
+          padding: 43px 16px 20px 8px;
         }
+
+        /* Number badge */
 
         .theme-number {
           position: absolute;
           top: 0;
-          left: 10px;
+          left: 8px;
 
-          min-width: 78px;
-          padding: 10px 18px;
+          min-width: 68px;
+          padding: 8px 15px;
 
-          border-radius: 0 0 20px 20px;
+          border-radius: 0 0 17px 17px;
 
           background: linear-gradient(
             135deg,
@@ -161,41 +173,46 @@ export default function ThemeCards() {
           );
 
           color: #ffffff;
-          font-size: 26px;
+          font-size: 22px;
           font-weight: 800;
-          line-height: 1.2;
-          letter-spacing: 0.02em;
+          line-height: 1.25;
           text-align: center;
 
-          box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.22);
+          box-shadow: 0 5px 12px rgba(var(--accent-rgb), 0.18);
 
           transition: box-shadow 0.3s ease;
         }
 
         .theme-card:hover .theme-number {
-          box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.4);
+          box-shadow: 0 5px 18px rgba(var(--accent-rgb), 0.35);
         }
 
+        /* Theme heading */
+
         .theme-title {
-          margin: 0 0 12px;
+          margin: 0 0 9px;
 
           color: #071C59;
 
-          font-size: clamp(16px, 1.15vw, 20px);
+          font-size: clamp(14px, 1.05vw, 18px);
           font-weight: 800;
-          line-height: 1.3;
-          letter-spacing: -0.35px;
+          line-height: 1.35;
+          letter-spacing: -0.3px;
         }
+
+        /* Theme description */
 
         .theme-description {
           margin: 0;
 
-          color: #475569;
+          color: #334155;
 
-          font-size: clamp(13px, 0.92vw, 15px);
+          font-size: clamp(12px, 0.88vw, 14px);
           line-height: 1.65;
-          font-weight: 500;
+          font-weight: 400;
         }
+
+        /* Bottom-right curved accent */
 
         .theme-wave {
           position: absolute;
@@ -204,8 +221,8 @@ export default function ThemeCards() {
           right: 0;
           bottom: 0;
 
-          width: 36%;
-          height: 46px;
+          width: 34%;
+          height: 38px;
 
           background: linear-gradient(
             125deg,
@@ -228,78 +245,64 @@ export default function ThemeCards() {
         }
 
         .theme-card:hover .theme-wave {
-          height: 56px;
+          height: 47px;
         }
 
-        @media (max-width: 1100px) {
+        /* Tablet */
+
+        @media (max-width: 1050px) {
           .theme-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
           }
 
           .theme-card {
-            min-height: 268px;
-          }
-
-          .theme-image-wrap {
-            width: 128px;
-            height: 128px;
-          }
-
-          .theme-title {
-            font-size: 17px;
-          }
-
-          .theme-description {
-            font-size: 14px;
-          }
-        }
-
-        @media (max-width: 640px) {
-          .theme-grid {
-            grid-template-columns: 1fr;
-            gap: 18px;
-          }
-
-          .theme-card {
-            min-height: 240px;
-            grid-template-columns: 34% minmax(0, 1fr);
-            border-radius: 24px;
-          }
-
-          .theme-visual {
-            padding: 18px 10px;
-          }
-
-          .theme-image-wrap {
-            width: 100px;
-            height: 100px;
-            border-radius: 20px;
-          }
-
-          .theme-content {
-            padding: 48px 16px 22px 8px;
-          }
-
-          .theme-number {
-            min-width: 68px;
-            padding: 9px 14px;
-            font-size: 22px;
-            border-radius: 0 0 16px 16px;
+            min-height: 225px;
           }
 
           .theme-title {
             font-size: 16px;
-            margin-bottom: 10px;
           }
 
           .theme-description {
             font-size: 13px;
-            line-height: 1.6;
+          }
+        }
+
+        /* Mobile */
+
+        @media (max-width: 640px) {
+          .theme-grid {
+            grid-template-columns: 1fr;
+            gap: 16px;
           }
 
-          .theme-wave {
-            height: 40px;
+          .theme-card {
+            min-height: 205px;
+            grid-template-columns: 31% minmax(0, 1fr);
+          }
+
+          .theme-icon-placeholder {
+            width: 78px;
+            height: 78px;
+            border-radius: 17px;
+          }
+
+          .theme-content {
+            padding: 42px 13px 18px 7px;
+          }
+
+          .theme-number {
+            min-width: 58px;
+            font-size: 19px;
+          }
+
+          .theme-title {
+            font-size: 16px;
+          }
+
+          .theme-description {
+            font-size: 12.5px;
+            line-height: 1.55;
           }
         }
 
@@ -328,29 +331,35 @@ export default function ThemeCards() {
           } as CSSProperties;
 
           return (
-            <article key={theme.id} className="theme-card" style={cardStyle}>
+            <article
+              key={theme.id}
+              className="theme-card"
+              style={cardStyle}
+            >
+              {/* Empty placeholder for future icons */}
               <div className="theme-visual">
-                <div className="theme-image-wrap">
-                  <Image
-                    src={theme.image}
-                    alt={theme.imageAlt}
-                    fill
-                    className="theme-image"
-                    sizes="140px"
-                  />
-                </div>
+                <div
+                  className="theme-icon-placeholder"
+                  aria-hidden="true"
+                />
               </div>
 
+              {/* Theme content */}
               <div className="theme-content">
                 <div className="theme-number">
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
-                <h3 className="theme-title">{theme.title}</h3>
+                <h3 className="theme-title">
+                  {theme.title}
+                </h3>
 
-                <p className="theme-description">{theme.description}</p>
+                <p className="theme-description">
+                  {theme.description}
+                </p>
               </div>
 
+              {/* Bottom colour accent */}
               <div className="theme-wave" />
             </article>
           );

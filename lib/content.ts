@@ -52,8 +52,6 @@ export const themes = [
     description:
       "Research on the design, development, manufacturing, and processing of advanced structural materials, with emphasis on improving material properties and performance for engineering applications.",
     color: "#1B6CA8",
-    image: "/images/themes/alloy.jpg",
-    imageAlt: "Metal manufacturing and structural alloy processing",
   },
   {
     id: "b",
@@ -61,8 +59,6 @@ export const themes = [
     description:
       "Research on extraction, processing, refining, and recycling of ferrous and non-ferrous metals, with an emphasis on efficient resource utilisation and sustainable metallurgical practices.",
     color: "#2E8B57",
-    image: "/images/themes/recycling.jpg",
-    imageAlt: "Metal scrap recycling and resource recovery",
   },
   {
     id: "c",
@@ -70,8 +66,6 @@ export const themes = [
     description:
       "Research focused on mechanical properties, deformation behaviour, failure mechanisms, and defect analysis in engineering materials under different loading and service conditions.",
     color: "#C45C26",
-    image: "/images/themes/mechanical.jpg",
-    imageAlt: "Mechanical testing and materials engineering laboratory",
   },
   {
     id: "d",
@@ -79,8 +73,6 @@ export const themes = [
     description:
       "Advanced techniques for understanding the structure, composition, properties, and behaviour of materials across multiple length scales.",
     color: "#5B4B8A",
-    image: "/images/themes/characterization.jpg",
-    imageAlt: "Scientific microscopy and materials characterization",
   },
   {
     id: "e",
@@ -88,8 +80,6 @@ export const themes = [
     description:
       "Application of computational modelling, simulation techniques, artificial intelligence, and machine learning for materials design, prediction, and discovery.",
     color: "#B33A3A",
-    image: "/images/themes/computational.jpg",
-    imageAlt: "Artificial intelligence and computational modelling",
   },
   {
     id: "f",
@@ -97,8 +87,6 @@ export const themes = [
     description:
       "Research on corrosion, oxidation, environmental degradation, surface modification, protective coatings, and strategies to enhance material durability and service performance.",
     color: "#0F766E",
-    image: "/images/themes/surface.jpg",
-    imageAlt: "Corroded metal surface and environmental degradation",
   },
 ];
 
