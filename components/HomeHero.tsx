@@ -44,13 +44,13 @@ export default function HomeHero() {
             className="h-[4.5rem] w-[4.5rem] rounded-2xl bg-white object-contain p-2 shadow-[0_12px_40px_rgba(0,0,0,0.28)] sm:h-24 sm:w-24"
             priority
           />
-          <Image
+          <BrandLogo
             src="/brand/iconfirm-with-date.png"
             alt={`${site.shortName} — ${site.datesShort}`}
-            width={420}
-            height={420}
-            className="animate-float h-36 w-auto max-w-[min(78vw,22rem)] rounded-[1.35rem] bg-black object-contain shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:h-44 sm:max-w-[26rem] md:h-52"
+            size={420}
             priority
+            spinOnRoute
+            className="animate-float h-36 w-auto max-w-[min(78vw,22rem)] rounded-[1.35rem] bg-black shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:h-44 sm:max-w-[26rem] md:h-52"
           />
         </div>
 

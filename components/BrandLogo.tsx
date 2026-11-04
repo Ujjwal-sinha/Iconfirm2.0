@@ -9,6 +9,8 @@ type BrandLogoProps = {
   size?: number;
   className?: string;
   priority?: boolean;
+  src?: string;
+  alt?: string;
   /** Spin when navigating between pages */
   spinOnRoute?: boolean;
   /** Spin when home sections change while scrolling */
@@ -19,6 +21,8 @@ export default function BrandLogo({
   size = 48,
   className = "",
   priority = false,
+  src = "/brand/iconfirm.png",
+  alt = "iConFIRM 2.0 logo",
   spinOnRoute = false,
   spinOnSections = false,
 }: BrandLogoProps) {
@@ -74,8 +78,8 @@ export default function BrandLogo({
   return (
     <span className={`inline-flex ${spinning ? "logo-spin" : ""}`}>
       <Image
-        src="/brand/iconfirm.png"
-        alt="iConFIRM 2.0 logo"
+        src={src}
+        alt={alt}
         width={size}
         height={size}
         priority={priority}
