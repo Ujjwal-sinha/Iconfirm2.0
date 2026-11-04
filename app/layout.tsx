@@ -23,6 +23,11 @@ export const metadata: Metadata = {
     template: `%s | ${site.shortName}`,
   },
   description: `${site.fullName}. ${site.dates}. Organised by the ${site.department}.`,
+  icons: {
+    icon: [{ url: "/brand/iconfirm.png", type: "image/png" }],
+    apple: [{ url: "/brand/iconfirm.png", type: "image/png" }],
+    shortcut: "/brand/iconfirm.png",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

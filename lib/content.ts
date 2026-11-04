@@ -18,6 +18,8 @@ export const site = {
   deptWebsite: "https://mme.iitrpr.ac.in/",
   address:
     "Department of Metallurgical and Materials Engineering, IIT Ropar, Rupnagar, Punjab – 140001, India",
+  builtBy: "Xstoxservices Technologies Private Limited",
+  builtByUrl: "https://www.xstoxservices.com/",
 };
 
 export const navLinks = [
