@@ -32,7 +32,9 @@ function AttractionRow({
           src={place.image}
           alt={place.name}
           fill
-          className="object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
+          className={`object-cover transition duration-700 ease-out group-hover:scale-[1.04] ${
+            "imageClassName" in place ? (place.imageClassName ?? "") : ""
+          }`}
           sizes="(max-width: 1024px) 100vw, 50vw"
           priority={priority}
         />
