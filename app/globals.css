@@ -145,7 +145,8 @@ body {
 .logo-spin {
   display: inline-flex;
   animation: logo-spin 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-  transform-origin: center;
+  transform-origin: center center;
+  will-change: transform;
 }
 
 .delay-1 {

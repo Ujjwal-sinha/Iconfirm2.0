@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LOGO_SPIN_EVENT } from "@/lib/logoSpin";
 
 type BrandLogoProps = {
@@ -11,7 +11,7 @@ type BrandLogoProps = {
   priority?: boolean;
   /** Spin when navigating between pages */
   spinOnRoute?: boolean;
-  /** Spin when home sections come into view */
+  /** Spin when home sections change while scrolling */
   spinOnSections?: boolean;
 };
 
@@ -23,30 +23,56 @@ export default function BrandLogo({
   spinOnSections = false,
 }: BrandLogoProps) {
   const pathname = usePathname();
-  const [spinKey, setSpinKey] = useState(0);
+  const [spinning, setSpinning] = useState(false);
+  const timeoutRef = useRef<number | null>(null);
+  const skipFirstRoute = useRef(true);
 
-  const triggerSpin = () => {
-    setSpinKey((current) => current + 1);
+  const playSpin = () => {
+    if (timeoutRef.current) {
+      window.clearTimeout(timeoutRef.current);
+    }
+
+    setSpinning(false);
+    window.requestAnimationFrame(() => {
+      window.requestAnimationFrame(() => {
+        setSpinning(true);
+        timeoutRef.current = window.setTimeout(() => {
+          setSpinning(false);
+        }, 850);
+      });
+    });
   };
 
   useEffect(() => {
     if (!spinOnRoute) return;
-    triggerSpin();
+
+    // Avoid an extra spin on first mount; HomeSpinObserver handles first paint.
+    if (skipFirstRoute.current) {
+      skipFirstRoute.current = false;
+      return;
+    }
+
+    playSpin();
   }, [pathname, spinOnRoute]);
 
   useEffect(() => {
     if (!spinOnSections) return;
 
-    const onSpin = () => triggerSpin();
+    const onSpin = () => playSpin();
     window.addEventListener(LOGO_SPIN_EVENT, onSpin);
     return () => window.removeEventListener(LOGO_SPIN_EVENT, onSpin);
   }, [spinOnSections]);
 
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
+
   return (
-    <span
-      key={spinKey}
-      className={`inline-flex ${spinKey > 0 ? "logo-spin" : ""}`}
-    >
+    <span className={`inline-flex ${spinning ? "logo-spin" : ""}`}>
       <Image
         src="/brand/iconfirm.png"
         alt="iConFIRM 2.0 logo"
