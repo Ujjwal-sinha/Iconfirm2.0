@@ -121,6 +121,7 @@ export default function VenueTravelPage() {
               ))}
             </div>
           </div>
+          
 
           <div className="mt-12 rounded-[28px] bg-[var(--primary)] p-8 text-white">
             <h3 className="display-font text-2xl">Important Note</h3>
