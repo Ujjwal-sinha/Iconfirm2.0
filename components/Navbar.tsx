@@ -8,17 +8,17 @@ import { navLinks, site } from "@/lib/content";
 
 const primaryLinks = [
   { href: "/", label: "Home" },
+  { href: "/committee", label: "Committee" },
   { href: "/speakers", label: "Speakers" },
   { href: "/abstract-submission", label: "Abstracts" },
+  { href: "/registration", label: "Registration" },
   { href: "/schedule", label: "Schedule" },
+  { href: "/important-dates", label: "Dates" },
   { href: "/venue-travel", label: "Venue" },
   { href: "/sponsorships", label: "Sponsors" },
 ];
 
 const moreLinks = [
-  { href: "/committee", label: "Committee" },
-  { href: "/important-dates", label: "Important Dates" },
-  { href: "/registration", label: "Registration" },
   { href: "/tourist-attractions", label: "Tourist Attractions" },
   { href: "/contact", label: "Contact" },
 ];
@@ -156,6 +156,7 @@ export default function Navbar() {
           <Link
             href="/registration"
             className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
+            style={{ color: "#ffffff" }}
           >
             Register
           </Link>
