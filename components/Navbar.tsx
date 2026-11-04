@@ -78,14 +78,18 @@ export default function Navbar() {
         WebkitBackdropFilter: "saturate(180%) blur(20px)",
       }}
     >
-      <div className="mx-auto grid h-14 max-w-[1200px] grid-cols-[auto_1fr_auto] items-center gap-6 px-5 lg:h-[58px] lg:px-8">
+      <div className="mx-auto grid h-16 max-w-[1200px] grid-cols-[auto_1fr_auto] items-center gap-5 px-5 lg:h-[68px] lg:px-8">
         <Link
           href="/"
           aria-label={`${site.shortName} home`}
-          className="relative z-20 flex items-center gap-2.5"
+          className="relative z-20 flex items-center gap-3"
         >
-          <BrandLogo size={32} className="h-8 w-8 rounded-full" priority />
-          <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
+          <BrandLogo
+            size={56}
+            className="h-12 w-12 sm:h-14 sm:w-14"
+            priority
+          />
+          <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[16px]">
             {site.shortName}
           </span>
         </Link>

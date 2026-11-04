@@ -127,13 +127,10 @@ body {
 
 @keyframes logo-spin {
   from {
-    transform: rotate(0deg) scale(1);
-  }
-  55% {
-    transform: rotate(200deg) scale(1.06);
+    transform: rotate(0deg);
   }
   to {
-    transform: rotate(360deg) scale(1);
+    transform: rotate(360deg);
   }
 }
 
@@ -146,7 +143,9 @@ body {
 }
 
 .logo-spin {
-  animation: logo-spin 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  display: inline-flex;
+  animation: logo-spin 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
 }
 
 .delay-1 {

@@ -3,50 +3,55 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LOGO_SPIN_EVENT } from "@/lib/logoSpin";
 
 type BrandLogoProps = {
   size?: number;
   className?: string;
   priority?: boolean;
+  /** Spin when navigating between pages */
   spinOnRoute?: boolean;
+  /** Spin when home sections come into view */
+  spinOnSections?: boolean;
 };
 
 export default function BrandLogo({
-  size = 32,
+  size = 48,
   className = "",
   priority = false,
-  spinOnRoute = true,
+  spinOnRoute = false,
+  spinOnSections = false,
 }: BrandLogoProps) {
   const pathname = usePathname();
-  const [spinning, setSpinning] = useState(false);
+  const [spinKey, setSpinKey] = useState(0);
+
+  const triggerSpin = () => {
+    setSpinKey((current) => current + 1);
+  };
 
   useEffect(() => {
     if (!spinOnRoute) return;
-
-    setSpinning(false);
-    const frame = window.requestAnimationFrame(() => {
-      setSpinning(true);
-    });
-
-    const timeout = window.setTimeout(() => {
-      setSpinning(false);
-    }, 700);
-
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.clearTimeout(timeout);
-    };
+    triggerSpin();
   }, [pathname, spinOnRoute]);
 
+  useEffect(() => {
+    if (!spinOnSections) return;
+
+    const onSpin = () => triggerSpin();
+    window.addEventListener(LOGO_SPIN_EVENT, onSpin);
+    return () => window.removeEventListener(LOGO_SPIN_EVENT, onSpin);
+  }, [spinOnSections]);
+
   return (
-    <Image
-      key={spinOnRoute ? pathname : "logo"}
-      src="/brand/iconfirm.png"
-      alt="iConFIRM 2.0 logo"
-      width={size}
-      height={size}
-      priority={priority}
-      className={`object-contain ${spinning ? "logo-spin" : ""} ${className}`}
-    />
+    <span key={spinKey} className="logo-spin inline-flex">
+      <Image
+        src="/brand/iconfirm.png"
+        alt="iConFIRM 2.0 logo"
+        width={size}
+        height={size}
+        priority={priority}
+        className={`object-contain ${className}`}
+      />
+    </span>
   );
 }
