@@ -35,20 +35,22 @@ export default function HomeHero() {
       <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,40,72,0.52)] via-[rgba(6,40,72,0.72)] to-[rgba(6,40,72,0.94)]" />
 
       <div className="container-site relative flex min-h-[92vh] flex-col items-center justify-center py-24 text-center text-white">
-        <div className="mb-8 flex items-center justify-center gap-4 animate-fade-up sm:gap-5">
+        <div className="mb-7 flex flex-wrap items-center justify-center gap-5 animate-fade-up sm:gap-7">
           <Image
             src="/brand/iit-ropar.png"
-            alt="IIT Ropar"
+            alt="Indian Institute of Technology Ropar"
             width={112}
             height={112}
-            className="h-20 w-20 rounded-2xl bg-white object-contain p-2 sm:h-24 sm:w-24"
+            className="h-[4.5rem] w-[4.5rem] rounded-2xl bg-white object-contain p-2 shadow-[0_12px_40px_rgba(0,0,0,0.28)] sm:h-24 sm:w-24"
             priority
           />
-          <BrandLogo
-            size={140}
+          <Image
+            src="/brand/iconfirm-with-date.png"
+            alt={`${site.shortName} — ${site.datesShort}`}
+            width={420}
+            height={420}
+            className="animate-float h-36 w-auto max-w-[min(78vw,22rem)] rounded-[1.35rem] bg-black object-contain shadow-[0_18px_50px_rgba(0,0,0,0.35)] sm:h-44 sm:max-w-[26rem] md:h-52"
             priority
-            spinOnRoute
-            className="animate-float h-20 w-auto rounded-2xl bg-black sm:h-24"
           />
         </div>
 
@@ -56,15 +58,13 @@ export default function HomeHero() {
           Organised by {site.departmentShort}
         </p>
 
-        <h1 className="display-font animate-fade-up delay-1 max-w-5xl text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl">
-          {site.shortName}
-        </h1>
+        <h1 className="sr-only">{site.shortName}</h1>
 
-        <p className="animate-fade-up delay-2 mt-5 max-w-3xl text-lg leading-8 text-white/92 sm:text-xl">
+        <p className="display-font animate-fade-up delay-1 max-w-5xl text-3xl font-semibold tracking-tight text-white sm:text-4xl md:text-5xl">
           {site.fullName}
         </p>
 
-        <p className="animate-fade-up delay-2 mt-4 text-base font-medium text-[var(--accent-soft)] sm:text-lg">
+        <p className="animate-fade-up delay-2 mt-5 text-base font-medium text-[var(--accent-soft)] sm:text-lg">
           {site.dates} · {site.venue}
         </p>
 
