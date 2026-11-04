@@ -338,48 +338,64 @@ export const touristAttractions = [
   {
     name: "Virasat-e-Khalsa",
     distance: "35 km",
+    tag: "Heritage",
+    image: "/images/tourist/virasat-e-khalsa.jpg",
     description:
       "A world-famous museum showcasing Sikh heritage, Punjab history, culture, and architecture.",
   },
   {
     name: "Anandpur Sahib",
     distance: "35 km",
+    tag: "Spiritual",
+    image: "/images/tourist/anandpur-sahib.jpg",
     description:
       "One of the most sacred cities of Sikhism and a major spiritual destination in Punjab.",
   },
   {
     name: "Naina Devi Temple",
     distance: "65 km",
+    tag: "Pilgrimage",
+    image: "/images/tourist/naina-devi.jpg",
     description:
       "A renowned hilltop temple offering spiritual significance and panoramic mountain views.",
   },
   {
     name: "Bhakra Dam",
     distance: "80 km",
+    tag: "Engineering",
+    image: "/images/tourist/bhakra-dam.jpg",
     description:
       "One of India's greatest engineering achievements built across the Sutlej River.",
   },
   {
     name: "Sukhna Lake",
     distance: "45 km",
+    tag: "Leisure",
+    image: "/images/tourist/sukhna-lake.jpg",
     description:
       "A beautiful urban lake in Chandigarh known for boating, sunsets, and leisure activities.",
   },
   {
     name: "Rock Garden",
     distance: "45 km",
+    tag: "Art & Culture",
+    image: "/images/tourist/rock-garden.jpg",
     description:
       "A globally admired sculpture garden created from recycled industrial and urban waste.",
   },
   {
     name: "Kasauli",
     distance: "80 km",
+    tag: "Hill Station",
+    image: "/images/tourist/kasauli.jpg",
     description:
       "A peaceful hill station famous for pine forests, colonial charm, and pleasant weather.",
   },
   {
     name: "Shimla",
     distance: "125 km",
+    tag: "Hill Station",
+    image: "/images/tourist/shimla.jpg",
     description:
       "The Queen of Hills offering spectacular landscapes, heritage buildings, and vibrant local markets.",
   },
