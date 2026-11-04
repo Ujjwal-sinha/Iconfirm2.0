@@ -12,6 +12,7 @@ export default function Footer() {
             <div className="mb-5 flex items-center gap-3">
               <BrandLogo
                 size={64}
+                spinOnRoute
                 className="h-14 w-14 rounded-full bg-white p-1"
               />
               <div>

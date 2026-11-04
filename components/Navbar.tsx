@@ -88,6 +88,8 @@ export default function Navbar() {
             size={56}
             className="h-12 w-12 sm:h-14 sm:w-14"
             priority
+            spinOnRoute
+            spinOnSections
           />
           <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[16px]">
             {site.shortName}

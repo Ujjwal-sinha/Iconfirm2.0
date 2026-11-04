@@ -47,6 +47,7 @@ export default function HomeHero() {
           <BrandLogo
             size={140}
             priority
+            spinOnRoute
             className="animate-float h-20 w-auto rounded-2xl bg-black sm:h-24"
           />
         </div>

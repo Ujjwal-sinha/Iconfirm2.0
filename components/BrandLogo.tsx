@@ -43,7 +43,10 @@ export default function BrandLogo({
   }, [spinOnSections]);
 
   return (
-    <span key={spinKey} className="logo-spin inline-flex">
+    <span
+      key={spinKey}
+      className={`inline-flex ${spinKey > 0 ? "logo-spin" : ""}`}
+    >
       <Image
         src="/brand/iconfirm.png"
         alt="iConFIRM 2.0 logo"

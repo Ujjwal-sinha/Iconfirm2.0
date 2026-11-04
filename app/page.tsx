@@ -2,6 +2,7 @@ import AboutPanels from "@/components/AboutPanels";
 import CtaButton from "@/components/CtaButton";
 import DatesTable from "@/components/DatesTable";
 import HomeHero from "@/components/HomeHero";
+import HomeSpinObserver from "@/components/HomeSpinObserver";
 import IndustryBanner from "@/components/IndustryBanner";
 import SectionHeading from "@/components/SectionHeading";
 import SponsorsSection from "@/components/SponsorsSection";
@@ -12,11 +13,24 @@ import { site } from "@/lib/content";
 export default function Home() {
   return (
     <>
-      <HomeHero />
-      <WelcomeSection />
-      <AboutPanels />
+      <HomeSpinObserver />
+      <div data-home-section>
+        <HomeHero />
+      </div>
 
-      <section id="themes" className="section-pad bg-white/60">
+      <div data-home-section>
+        <WelcomeSection />
+      </div>
+
+      <div data-home-section>
+        <AboutPanels />
+      </div>
+
+      <section
+        id="themes"
+        data-home-section
+        className="section-pad bg-white/60"
+      >
         <div className="container-site">
           <SectionHeading
             eyebrow="Key Thematic Areas"
@@ -27,7 +41,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section-pad">
+      <section data-home-section className="section-pad">
         <div className="container-site">
           <SectionHeading
             eyebrow={site.shortName}
@@ -44,8 +58,13 @@ export default function Home() {
         </div>
       </section>
 
-      <SponsorsSection />
-      <IndustryBanner />
+      <div data-home-section>
+        <SponsorsSection />
+      </div>
+
+      <div data-home-section>
+        <IndustryBanner />
+      </div>
     </>
   );
 }
