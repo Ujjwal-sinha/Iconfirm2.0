@@ -35,22 +35,24 @@ export default function HomeHero() {
       <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,40,72,0.52)] via-[rgba(6,40,72,0.72)] to-[rgba(6,40,72,0.94)]" />
 
       <div className="container-site relative flex min-h-[92vh] flex-col items-center justify-center py-24 text-center text-white">
-        <div className="mb-7 flex flex-wrap items-center justify-center gap-5 animate-fade-up sm:gap-7">
-          <Image
-            src="/brand/iit-ropar.png"
-            alt="Indian Institute of Technology Ropar"
-            width={112}
-            height={112}
-            className="h-[4.5rem] w-[4.5rem] rounded-2xl bg-white object-contain p-2 shadow-[0_12px_40px_rgba(0,0,0,0.28)] sm:h-24 sm:w-24"
-            priority
-          />
+        <div className="mb-7 flex flex-wrap items-center justify-center gap-5 animate-fade-up sm:gap-8">
+          <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-white p-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:h-32 sm:w-32 sm:p-3 md:h-36 md:w-36">
+            <Image
+              src="/brand/iit-ropar.png"
+              alt="Indian Institute of Technology Ropar"
+              width={220}
+              height={220}
+              className="h-full w-full object-contain"
+              priority
+            />
+          </div>
           <BrandLogo
             src="/brand/iconfirm-with-date.png"
             alt={`${site.shortName} — ${site.datesShort}`}
             size={420}
             priority
             spinOnRoute
-            className="animate-float h-36 w-auto max-w-[min(78vw,22rem)] drop-shadow-[0_14px_28px_rgba(0,0,0,0.35)] sm:h-44 sm:max-w-[26rem] md:h-52"
+            className="animate-float h-28 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] sm:h-32 md:h-36"
           />
         </div>
 
