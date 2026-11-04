@@ -92,7 +92,7 @@ export default function Navbar() {
             spinOnRoute
             spinOnSections
           />
-          <span className="text-[15px] font-semibold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[16px]">
+          <span className="text-[16px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[17px]">
             {site.shortName}
           </span>
         </Link>
@@ -104,10 +104,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-3.5 py-2 text-[13px] tracking-[-0.01em] transition-colors ${
+                className={`rounded-full px-3.5 py-2 text-[14px] tracking-[-0.01em] transition-colors ${
                   active
-                    ? "bg-black/[0.06] font-semibold text-[#1d1d1f]"
-                    : "font-medium text-[#1d1d1f]/[0.72] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
+                    ? "bg-black/[0.06] font-bold text-[#1d1d1f]"
+                    : "font-semibold text-[#1d1d1f]/[0.78] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
                 }`}
               >
                 {link.label}
@@ -120,10 +120,10 @@ export default function Navbar() {
               type="button"
               aria-expanded={moreOpen}
               onClick={() => setMoreOpen((value) => !value)}
-              className={`rounded-full px-3.5 py-2 text-[13px] tracking-[-0.01em] transition-colors ${
+              className={`rounded-full px-3.5 py-2 text-[14px] tracking-[-0.01em] transition-colors ${
                 moreOpen || moreActive
-                  ? "bg-black/[0.06] font-semibold text-[#1d1d1f]"
-                  : "font-medium text-[#1d1d1f]/[0.72] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
+                  ? "bg-black/[0.06] font-bold text-[#1d1d1f]"
+                  : "font-semibold text-[#1d1d1f]/[0.78] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
               }`}
             >
               More
@@ -155,7 +155,7 @@ export default function Navbar() {
         <div className="relative z-20 flex items-center justify-end gap-2">
           <Link
             href="/registration"
-            className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[13px] font-semibold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
+            className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[14px] font-bold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
             style={{ color: "#ffffff" }}
           >
             Register

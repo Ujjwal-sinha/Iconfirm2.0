@@ -22,7 +22,7 @@ export default function CtaButton({
           ? "border border-[var(--primary)]/25 bg-white text-[var(--primary)] hover:bg-[var(--primary)]/5"
           : "border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:bg-white/18";
 
-  const className = `inline-flex w-full items-center justify-center rounded-xl px-6 py-3 text-[0.95rem] font-semibold tracking-wide transition sm:w-auto ${classes}`;
+  const className = `inline-flex w-full items-center justify-center rounded-xl px-6 py-3 text-base font-bold tracking-wide transition sm:w-auto ${classes}`;
 
   if (external || href.startsWith("mailto:")) {
     return (

@@ -69,19 +69,19 @@ export default function HomeHero() {
           Organised by {site.departmentShort}
         </p>
 
-        <h1 className="display-font animate-fade-up delay-1 max-w-5xl text-4xl font-semibold tracking-tight sm:text-5xl md:text-6xl">
+        <h1 className="display-font animate-fade-up delay-1 max-w-5xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
           {site.shortName}
         </h1>
 
-        <p className="animate-fade-up delay-2 mt-3 max-w-3xl text-base leading-7 text-white/90 sm:text-lg sm:leading-8">
+        <p className="animate-fade-up delay-2 mt-3 max-w-3xl text-lg leading-7 text-white/90 sm:text-xl sm:leading-8">
           {site.fullName}
         </p>
 
-        <p className="animate-fade-up delay-2 mt-2 text-sm font-medium text-[var(--accent-soft)] sm:text-base">
+        <p className="animate-fade-up delay-2 mt-2 text-base font-semibold text-[var(--accent-soft)] sm:text-lg">
           {site.dates} · {site.venue}
         </p>
 
-        <p className="animate-fade-up delay-3 mt-3 max-w-2xl text-sm leading-7 text-white/75 sm:text-base sm:leading-8">
+        <p className="animate-fade-up delay-3 mt-3 max-w-2xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
           {site.tagline}
         </p>
 
