@@ -1,14 +1,14 @@
-
+import Image from "next/image";
 import { themes } from "@/lib/content";
 import type { CSSProperties } from "react";
 
 const themeColors = [
-  "#0799E5", // Blue
-  "#42B900", // Green
-  "#FF8900", // Orange
-  "#E60070", // Pink
-  "#812BDB", // Purple
-  "#00AAA6", // Teal
+  "#0799E5",
+  "#42B900",
+  "#FF8900",
+  "#E60070",
+  "#812BDB",
+  "#00AAA6",
 ];
 
 export default function ThemeCards() {
@@ -51,8 +51,6 @@ export default function ThemeCards() {
             border-color 0.3s ease;
         }
 
-        /* Soft coloured hover glow */
-
         .theme-card::before {
           content: "";
           position: absolute;
@@ -83,83 +81,61 @@ export default function ThemeCards() {
           opacity: 1;
         }
 
-        /* Left placeholder area */
-
         .theme-visual {
           position: relative;
-          display: flex;
-          align-items: center;
-          justify-content: center;
           min-width: 0;
-          padding: 20px 8px;
+          min-height: 100%;
+          overflow: hidden;
         }
-
-        /* Diagonal translucent panel */
 
         .theme-visual::before {
           content: "";
           position: absolute;
-          inset: 0 0 0 0;
-
-          background: rgba(var(--accent-rgb), 0.065);
-
-          clip-path: polygon(
-            0 0,
-            100% 0,
-            68% 100%,
-            0 100%
-          );
-
-          transition: background 0.3s ease;
-        }
-
-        .theme-card:hover .theme-visual::before {
-          background: rgba(var(--accent-rgb), 0.12);
-        }
-
-        /* Empty icon placeholder */
-
-        .theme-icon-placeholder {
-          position: relative;
+          inset: 0;
           z-index: 1;
-
-          width: 105px;
-          height: 105px;
-          max-width: 90%;
-
-          border: 1.5px dashed rgba(var(--accent-rgb), 0.32);
-          border-radius: 22px;
-
-          background: rgba(var(--accent-rgb), 0.035);
-
-          transition:
-            border-color 0.3s ease,
-            background 0.3s ease,
-            transform 0.3s ease;
+          background: linear-gradient(
+            100deg,
+            rgba(var(--accent-rgb), 0.28),
+            rgba(var(--accent-rgb), 0.08) 55%,
+            transparent 78%
+          );
+          pointer-events: none;
         }
 
-        .theme-card:hover .theme-icon-placeholder {
-          border-color: rgba(var(--accent-rgb), 0.65);
-          background: rgba(var(--accent-rgb), 0.075);
-          transform: scale(1.035);
+        .theme-visual::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: 2;
+          background: linear-gradient(
+            to right,
+            transparent 55%,
+            rgba(255, 255, 255, 0.92) 100%
+          );
+          pointer-events: none;
         }
 
-        /* Right content */
+        .theme-image {
+          object-fit: cover;
+          transition: transform 0.45s ease;
+        }
+
+        .theme-card:hover .theme-image {
+          transform: scale(1.06);
+        }
 
         .theme-content {
           position: relative;
-          z-index: 2;
-
+          z-index: 3;
           min-width: 0;
           padding: 43px 16px 20px 8px;
         }
-
-        /* Number badge */
 
         .theme-number {
           position: absolute;
           top: 0;
           left: 8px;
+          z-index: 4;
 
           min-width: 68px;
           padding: 8px 15px;
@@ -179,57 +155,37 @@ export default function ThemeCards() {
           text-align: center;
 
           box-shadow: 0 5px 12px rgba(var(--accent-rgb), 0.18);
-
-          transition: box-shadow 0.3s ease;
         }
-
-        .theme-card:hover .theme-number {
-          box-shadow: 0 5px 18px rgba(var(--accent-rgb), 0.35);
-        }
-
-        /* Theme heading */
 
         .theme-title {
           margin: 0 0 9px;
-
           color: #071C59;
-
           font-size: clamp(14px, 1.05vw, 18px);
           font-weight: 800;
           line-height: 1.35;
           letter-spacing: -0.3px;
         }
 
-        /* Theme description */
-
         .theme-description {
           margin: 0;
-
           color: #334155;
-
           font-size: clamp(12px, 0.88vw, 14px);
           line-height: 1.65;
           font-weight: 400;
         }
 
-        /* Bottom-right curved accent */
-
         .theme-wave {
           position: absolute;
-          z-index: 0;
-
+          z-index: 2;
           right: 0;
           bottom: 0;
-
           width: 34%;
           height: 38px;
-
           background: linear-gradient(
             125deg,
             rgba(var(--accent-rgb), 0.55),
             var(--accent)
           );
-
           clip-path: polygon(
             0 100%,
             38% 100%,
@@ -238,17 +194,13 @@ export default function ThemeCards() {
             100% 0,
             100% 100%
           );
-
           pointer-events: none;
-
           transition: height 0.3s ease;
         }
 
         .theme-card:hover .theme-wave {
           height: 47px;
         }
-
-        /* Tablet */
 
         @media (max-width: 1050px) {
           .theme-grid {
@@ -268,8 +220,6 @@ export default function ThemeCards() {
           }
         }
 
-        /* Mobile */
-
         @media (max-width: 640px) {
           .theme-grid {
             grid-template-columns: 1fr;
@@ -279,12 +229,6 @@ export default function ThemeCards() {
           .theme-card {
             min-height: 205px;
             grid-template-columns: 31% minmax(0, 1fr);
-          }
-
-          .theme-icon-placeholder {
-            width: 78px;
-            height: 78px;
-            border-radius: 17px;
           }
 
           .theme-content {
@@ -331,35 +275,27 @@ export default function ThemeCards() {
           } as CSSProperties;
 
           return (
-            <article
-              key={theme.id}
-              className="theme-card"
-              style={cardStyle}
-            >
-              {/* Empty placeholder for future icons */}
+            <article key={theme.id} className="theme-card" style={cardStyle}>
               <div className="theme-visual">
-                <div
-                  className="theme-icon-placeholder"
-                  aria-hidden="true"
+                <Image
+                  src={theme.image}
+                  alt={theme.imageAlt}
+                  fill
+                  className="theme-image"
+                  sizes="(max-width: 640px) 35vw, (max-width: 1050px) 25vw, 180px"
                 />
               </div>
 
-              {/* Theme content */}
               <div className="theme-content">
                 <div className="theme-number">
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
-                <h3 className="theme-title">
-                  {theme.title}
-                </h3>
+                <h3 className="theme-title">{theme.title}</h3>
 
-                <p className="theme-description">
-                  {theme.description}
-                </p>
+                <p className="theme-description">{theme.description}</p>
               </div>
 
-              {/* Bottom colour accent */}
               <div className="theme-wave" />
             </article>
           );
