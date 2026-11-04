@@ -6,10 +6,10 @@ export default function ThemeCards() {
       {themes.map((theme, index) => (
         <article
           key={theme.id}
-          className="surface-card group rounded-[28px] p-6 shadow-[0_18px_50px_rgba(7,42,64,0.06)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(7,42,64,0.12)]"
+          className="surface-card group rounded-[24px] p-6 transition duration-300 hover:-translate-y-1 hover:border-[var(--primary)]/25"
         >
           <div
-            className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl text-lg font-bold text-white"
+            className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl text-base font-bold text-white"
             style={{ background: theme.color }}
           >
             {theme.id.toUpperCase()}
@@ -20,7 +20,7 @@ export default function ThemeCards() {
           <h3 className="text-xl font-semibold leading-snug text-[var(--primary)]">
             {theme.title}
           </h3>
-          <p className="mt-4 text-sm leading-7 text-[var(--muted)]">
+          <p className="mt-4 text-[0.98rem] leading-8 text-[var(--muted)]">
             {theme.description}
           </p>
         </article>

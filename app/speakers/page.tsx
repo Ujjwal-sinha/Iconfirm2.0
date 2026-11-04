@@ -33,7 +33,7 @@ export default function SpeakersPage() {
                 key={`${speaker.name}-plenary`}
                 className="surface-card rounded-[28px] p-6 shadow-[0_18px_50px_rgba(7,42,64,0.06)]"
               >
-                <div className="mb-4 h-40 rounded-2xl bg-[linear-gradient(135deg,#0b3d5c,#1b6ca8)]" />
+                <div className="mb-4 h-40 rounded-2xl bg-[linear-gradient(135deg,#0a3d62,#1b6ca8)]" />
                 <h3 className="text-xl font-semibold text-[var(--primary)]">
                   {speaker.name}
                 </h3>
@@ -58,7 +58,7 @@ export default function SpeakersPage() {
                 key={`${speaker.name}-keynote`}
                 className="surface-card rounded-[28px] p-6 shadow-[0_18px_50px_rgba(7,42,64,0.06)]"
               >
-                <div className="mb-4 h-40 rounded-2xl bg-[linear-gradient(135deg,#c45c26,#e2a174)]" />
+                <div className="mb-4 h-40 rounded-2xl bg-[linear-gradient(135deg,#8a6a12,#d4b45b)]" />
                 <h3 className="text-xl font-semibold text-[var(--primary)]">
                   {speaker.name}
                 </h3>

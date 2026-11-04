@@ -4,6 +4,8 @@ export const site = {
     "2nd International Conference on Fundamental and Industrial Research in Materials",
   tagline:
     "Bridging Fundamental Discoveries and Industrial Applications in Metallurgy and Materials Science",
+  industryHeadline: "Your Industry · Our Research Community",
+  industrySubline: "Explore collaboration · Exchange expertise · Evolve together",
   dates: "December 6–9, 2027",
   datesShort: "6–9 Dec 2027",
   venue: "Indian Institute of Technology Ropar, India",
@@ -16,7 +18,6 @@ export const site = {
   deptWebsite: "https://mme.iitrpr.ac.in/",
   address:
     "Department of Metallurgical and Materials Engineering, IIT Ropar, Rupnagar, Punjab – 140001, India",
-  phone: "01881-23XXXX",
 };
 
 export const navLinks = [
@@ -202,7 +203,7 @@ export const sponsorshipPackages = [
   {
     tier: "Platinum Sponsor",
     amount: "₹ 12,00,000",
-    accent: "#7A8A99",
+    accent: "#5B6B7A",
     benefits: [
       "Display of logo and name as Platinum Sponsor",
       "One exhibition stall",
@@ -216,7 +217,7 @@ export const sponsorshipPackages = [
   {
     tier: "Diamond Sponsor",
     amount: "₹ 9,00,000",
-    accent: "#4A90B8",
+    accent: "#0A3D62",
     benefits: [
       "Display of logo and name as Diamond Sponsor",
       "One exhibition stall",
@@ -228,7 +229,7 @@ export const sponsorshipPackages = [
   {
     tier: "Gold Sponsor",
     amount: "₹ 6,00,000",
-    accent: "#C9A227",
+    accent: "#B8860B",
     benefits: [
       "Display of logo and name as Gold Sponsor",
       "One exhibition stall",
@@ -240,7 +241,7 @@ export const sponsorshipPackages = [
   {
     tier: "Silver Sponsor",
     amount: "₹ 4,00,000",
-    accent: "#9AA3AD",
+    accent: "#8A96A3",
     benefits: [
       "Display of logo and name as Silver Sponsor",
       "One exhibition stall",
@@ -250,7 +251,7 @@ export const sponsorshipPackages = [
   {
     tier: "Bronze Sponsor",
     amount: "₹ 2,00,000",
-    accent: "#B87333",
+    accent: "#8B5E3C",
     benefits: [
       "Display of logo and name as Bronze Sponsor",
       "One small exhibition stall",

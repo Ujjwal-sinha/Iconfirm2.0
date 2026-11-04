@@ -79,7 +79,7 @@ export default function RegistrationPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-[24px] border border-[var(--accent)]/20 bg-[var(--accent-soft)] px-6 py-5 text-sm leading-7 text-[var(--primary)]">
+          <div className="mt-6 rounded-[20px] border border-[var(--accent)]/25 bg-[var(--accent-soft)] px-6 py-5 text-[0.98rem] leading-8 text-[var(--primary)]">
             Early bird registration is available until 15 July 2027. Final
             registration closes on 31 October 2027. Fee updates for
             international delegates will be announced if applicable.

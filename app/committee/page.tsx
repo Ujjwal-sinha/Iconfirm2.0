@@ -30,10 +30,10 @@ export default function CommitteePage() {
                 key={person.role}
                 className="surface-card rounded-[28px] p-7 text-center shadow-[0_18px_50px_rgba(7,42,64,0.06)]"
               >
-                <div className="mb-5 inline-flex rounded-full bg-[var(--primary)] px-4 py-2 text-xs font-bold tracking-[0.16em] uppercase text-white">
+                <div className="mb-5 inline-flex rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-bold tracking-[0.16em] uppercase text-white">
                   {person.role}
                 </div>
-                <div className="mx-auto mb-5 flex h-28 w-28 items-center justify-center rounded-full bg-[linear-gradient(135deg,#0b3d5c,#c45c26)] text-3xl font-semibold text-white">
+                <div className="mx-auto mb-5 flex h-28 w-28 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#0a3d62,#b8860b)] text-3xl font-semibold text-white">
                   {person.name.charAt(0)}
                 </div>
                 <h3 className="display-font text-2xl text-[var(--primary)]">

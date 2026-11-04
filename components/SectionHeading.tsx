@@ -36,7 +36,7 @@ export default function SectionHeading({
       />
       {description ? (
         <p
-          className={`mx-auto mt-5 max-w-3xl text-base leading-8 ${
+          className={`mx-auto mt-5 max-w-3xl text-[1.05rem] leading-8 ${
             light ? "text-white/75" : "text-[var(--muted)]"
           } ${align === "left" ? "mx-0" : ""}`}
         >

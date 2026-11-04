@@ -15,18 +15,23 @@ export default function CtaButton({
 }: CtaButtonProps) {
   const classes =
     variant === "primary"
-      ? "bg-[var(--accent)] text-white hover:bg-[#a84c1e]"
+      ? "bg-[var(--accent)] text-white hover:bg-[#9a7009]"
       : variant === "secondary"
         ? "bg-white text-[var(--primary)] hover:bg-[var(--accent-soft)]"
         : variant === "outline"
-          ? "border border-[var(--primary)]/20 bg-white text-[var(--primary)] hover:bg-[var(--primary)]/5"
-        : "border border-white/40 bg-white/10 text-white backdrop-blur hover:bg-white/20";
+          ? "border border-[var(--primary)]/25 bg-white text-[var(--primary)] hover:bg-[var(--primary)]/5"
+          : "border border-white/35 bg-white/10 text-white backdrop-blur-sm hover:bg-white/18";
 
-  const className = `inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition ${classes}`;
+  const className = `inline-flex items-center justify-center rounded-xl px-6 py-3 text-[0.95rem] font-semibold tracking-wide transition ${classes}`;
 
-  if (external) {
+  if (external || href.startsWith("mailto:")) {
     return (
-      <a href={href} target="_blank" rel="noreferrer" className={className}>
+      <a
+        href={href}
+        target={external ? "_blank" : undefined}
+        rel={external ? "noreferrer" : undefined}
+        className={className}
+      >
         {children}
       </a>
     );

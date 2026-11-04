@@ -31,7 +31,7 @@ export default function TouristAttractionsPage() {
                 key={place.name}
                 className="surface-card rounded-[28px] p-6 shadow-[0_18px_50px_rgba(7,42,64,0.06)]"
               >
-                <div className="mb-4 inline-flex rounded-full bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold tracking-[0.14em] uppercase text-[var(--accent)]">
+                <div className="mb-4 inline-flex rounded-lg bg-[var(--accent-soft)] px-3 py-1 text-xs font-bold tracking-[0.14em] uppercase text-[var(--accent)]">
                   {place.distance}
                 </div>
                 <h3 className="text-xl font-semibold text-[var(--primary)]">

@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f6f9;
-  --foreground: #102033;
-  --primary: #0b3d5c;
-  --primary-deep: #072a40;
-  --accent: #c45c26;
-  --accent-soft: #f3e0d4;
+  --background: #f4f7fb;
+  --foreground: #12263a;
+  --primary: #0a3d62;
+  --primary-deep: #062848;
+  --accent: #b8860b;
+  --accent-soft: #f4e8c4;
   --surface: #ffffff;
-  --muted: #5a6b7c;
-  --line: rgba(11, 61, 92, 0.12);
-  --glow: rgba(196, 92, 38, 0.18);
+  --muted: #4d6174;
+  --line: rgba(10, 61, 98, 0.12);
+  --glow: rgba(184, 134, 11, 0.16);
 }
 
 @theme inline {
@@ -38,12 +38,17 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at top left, rgba(196, 92, 38, 0.08), transparent 28%),
-    radial-gradient(circle at top right, rgba(11, 61, 92, 0.1), transparent 32%),
-    linear-gradient(180deg, #eef3f7 0%, #f7f9fb 42%, #f3f6f9 100%);
+    radial-gradient(circle at 0% 0%, rgba(10, 61, 98, 0.08), transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(184, 134, 11, 0.08), transparent 24%),
+    linear-gradient(180deg, #eef3f8 0%, #f7f9fc 48%, #f4f7fb 100%);
   color: var(--foreground);
-  font-family: var(--font-body), sans-serif;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
   min-height: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -51,12 +56,16 @@ a {
   text-decoration: none;
 }
 
+img {
+  max-width: 100%;
+}
+
 ::selection {
-  background: rgba(196, 92, 38, 0.22);
+  background: rgba(184, 134, 11, 0.24);
 }
 
 .container-site {
-  width: min(1180px, calc(100% - 2rem));
+  width: min(1160px, calc(100% - 2rem));
   margin-inline: auto;
 }
 
@@ -65,38 +74,38 @@ a {
 }
 
 .display-font {
-  font-family: var(--font-display), serif;
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  letter-spacing: -0.02em;
 }
 
 .surface-card {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--line);
-  backdrop-filter: blur(10px);
 }
 
 .mesh-panel {
   background:
-    linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(243, 246, 249, 0.88)),
+    linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(238, 243, 248, 0.9)),
     repeating-linear-gradient(
       -45deg,
-      rgba(11, 61, 92, 0.03) 0,
-      rgba(11, 61, 92, 0.03) 1px,
+      rgba(10, 61, 98, 0.035) 0,
+      rgba(10, 61, 98, 0.035) 1px,
       transparent 1px,
-      transparent 14px
+      transparent 16px
     );
 }
 
 .accent-rule {
-  width: 4.5rem;
-  height: 4px;
+  width: 4.25rem;
+  height: 3px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), #e2a174);
+  background: linear-gradient(90deg, var(--accent), #d4b45b);
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -110,35 +119,37 @@ a {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes slide-glow {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 100% 50%;
+    transform: translateY(-6px);
   }
 }
 
 .animate-fade-up {
-  animation: fade-up 0.8s ease both;
+  animation: fade-up 0.75s ease both;
 }
 
 .animate-float {
-  animation: float-soft 5s ease-in-out infinite;
+  animation: float-soft 5.5s ease-in-out infinite;
 }
 
 .delay-1 {
-  animation-delay: 0.12s;
+  animation-delay: 0.1s;
 }
 
 .delay-2 {
-  animation-delay: 0.24s;
+  animation-delay: 0.2s;
 }
 
 .delay-3 {
-  animation-delay: 0.36s;
+  animation-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-float {
+    animation: none;
+  }
 }

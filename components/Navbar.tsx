@@ -29,8 +29,8 @@ export default function Navbar() {
     <header
       className={`sticky top-0 z-50 border-b transition-all ${
         scrolled
-          ? "border-[var(--line)] bg-white/90 shadow-[0_10px_40px_rgba(7,42,64,0.08)] backdrop-blur-xl"
-          : "border-transparent bg-white/70 backdrop-blur-md"
+          ? "border-[var(--line)] bg-white/95 shadow-[0_8px_24px_rgba(6,40,72,0.08)] backdrop-blur-xl"
+          : "border-transparent bg-white/80 backdrop-blur-md"
       }`}
     >
       <div className="container-site flex items-center justify-between gap-4 py-3">
@@ -40,11 +40,11 @@ export default function Navbar() {
             alt="iConFIRM 2.0 logo"
             width={56}
             height={56}
-            className="h-12 w-12 rounded-full object-contain bg-white"
+            className="h-11 w-11 rounded-full object-contain bg-white"
             priority
           />
           <div className="leading-tight">
-            <div className="display-font text-xl font-semibold tracking-tight text-[var(--primary)]">
+            <div className="display-font text-lg font-semibold tracking-tight text-[var(--primary)] sm:text-xl">
               {site.shortName}
             </div>
             <div className="hidden text-xs text-[var(--muted)] sm:block">
@@ -53,14 +53,14 @@ export default function Navbar() {
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 xl:flex">
+        <nav className="hidden items-center gap-0.5 xl:flex">
           {primary.map((link) => {
             const active = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-3 py-2 text-sm font-medium transition ${
+                className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
                   active
                     ? "bg-[var(--primary)] text-white"
                     : "text-[var(--foreground)] hover:bg-[var(--primary)]/8"
@@ -71,15 +71,18 @@ export default function Navbar() {
             );
           })}
           <div className="relative group">
-            <button className="rounded-full px-3 py-2 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--primary)]/8">
+            <button
+              type="button"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--primary)]/8"
+            >
               More
             </button>
-            <div className="invisible absolute right-0 top-full z-20 mt-2 w-52 rounded-2xl border border-[var(--line)] bg-white p-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100">
+            <div className="invisible absolute right-0 top-full z-20 mt-2 w-52 rounded-xl border border-[var(--line)] bg-white p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
               {more.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className="block rounded-xl px-3 py-2 text-sm hover:bg-[var(--primary)]/8"
+                  className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[var(--primary)]/8"
                 >
                   {link.label}
                 </Link>
@@ -91,7 +94,8 @@ export default function Navbar() {
         <button
           type="button"
           aria-label="Toggle menu"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--line)] bg-white xl:hidden"
+          aria-expanded={open}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line)] bg-white xl:hidden"
           onClick={() => setOpen((v) => !v)}
         >
           <span className="sr-only">Menu</span>
@@ -103,7 +107,7 @@ export default function Navbar() {
         </button>
       </div>
 
-      {open && (
+      {open ? (
         <div className="border-t border-[var(--line)] bg-white xl:hidden">
           <div className="container-site grid gap-1 py-3">
             {navLinks.map((link) => {
@@ -112,7 +116,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-xl px-3 py-3 text-sm font-medium ${
+                  className={`rounded-lg px-3 py-3 text-sm font-semibold ${
                     active
                       ? "bg-[var(--primary)] text-white"
                       : "hover:bg-[var(--primary)]/8"
@@ -124,7 +128,7 @@ export default function Navbar() {
             })}
           </div>
         </div>
-      )}
+      ) : null}
     </header>
   );
 }
