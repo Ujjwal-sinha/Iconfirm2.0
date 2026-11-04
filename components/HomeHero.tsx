@@ -35,37 +35,35 @@ export default function HomeHero() {
       <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,40,72,0.55)] via-[rgba(6,40,72,0.74)] to-[rgba(6,40,72,0.95)]" />
 
       <div className="container-site relative flex min-h-[92vh] flex-col items-center justify-center px-4 py-20 text-center text-white sm:py-24">
-        <div className="animate-fade-up mb-8 flex w-full max-w-3xl flex-col items-center gap-5 sm:mb-10 sm:gap-6">
-          <div
-            className="flex w-full max-w-[34rem] flex-col items-center justify-center gap-4 rounded-[1.75rem] border border-white/18 bg-white/[0.08] px-5 py-5 shadow-[0_20px_60px_rgba(0,0,0,0.22)] backdrop-blur-md sm:flex-row sm:gap-6 sm:px-7 sm:py-6"
-            style={{ WebkitBackdropFilter: "blur(16px)" }}
-          >
-            <div className="flex h-[5.5rem] w-[5.5rem] shrink-0 items-center justify-center rounded-full bg-white sm:h-24 sm:w-24 md:h-[6.5rem] md:w-[6.5rem]">
-              <Image
-                src="/brand/iit-ropar.png"
-                alt="Indian Institute of Technology Ropar"
-                width={180}
-                height={180}
-                className="h-[82%] w-[82%] object-contain"
-                priority
-              />
-            </div>
-
-            <div
-              className="hidden h-16 w-px bg-white/25 sm:block"
-              aria-hidden
-            />
-
-            <BrandLogo
-              src="/brand/iconfirm-with-date.png"
-              alt={`${site.shortName} — ${site.datesShort}`}
-              size={420}
+        <div className="animate-fade-up mb-6 flex items-center gap-3 sm:mb-7 sm:gap-3.5">
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white p-1.5 sm:h-12 sm:w-12">
+            <Image
+              src="/brand/iit-ropar.png"
+              alt="Indian Institute of Technology Ropar"
+              width={96}
+              height={96}
+              className="h-full w-full object-contain"
               priority
-              spinOnRoute
-              className="animate-float h-[5.5rem] w-auto max-w-[min(70vw,16rem)] object-contain sm:h-24 sm:max-w-[18rem] md:h-[6.5rem] md:max-w-[20rem]"
             />
           </div>
+          <div className="text-left">
+            <div className="text-[0.65rem] font-semibold tracking-[0.18em] uppercase text-white/55 sm:text-[0.7rem]">
+              Host Institute
+            </div>
+            <div className="text-sm font-semibold tracking-[-0.01em] text-white sm:text-[0.95rem]">
+              {site.institute}
+            </div>
+          </div>
         </div>
+
+        <BrandLogo
+          src="/brand/iconfirm-with-date.png"
+          alt={`${site.shortName} — ${site.datesShort}`}
+          size={520}
+          priority
+          spinOnRoute
+          className="animate-float mb-8 h-40 w-auto max-w-[min(88vw,22rem)] object-contain sm:mb-9 sm:h-48 sm:max-w-[26rem] md:h-56 md:max-w-[30rem]"
+        />
 
         <p className="animate-fade-up delay-1 mb-3 text-[0.7rem] font-semibold tracking-[0.22em] uppercase text-[var(--accent-soft)] sm:text-xs sm:tracking-[0.24em]">
           Organised by {site.departmentShort}
