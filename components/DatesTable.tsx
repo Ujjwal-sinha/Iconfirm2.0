@@ -1,8 +1,9 @@
+
 import { importantDates } from "@/lib/content";
 
 export default function DatesTable() {
   return (
-    <div className="overflow-hidden rounded-[24px] border border-white/15 bg-[var(--primary)]">
+    <div className="mx-auto w-full max-w-4xl overflow-hidden rounded-[24px] border border-white/15 bg-[var(--primary)]">
       <table className="w-full border-collapse text-left">
         <tbody>
           {importantDates.map((item) => (
