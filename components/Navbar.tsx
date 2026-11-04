@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import BrandLogo from "@/components/BrandLogo";
 import { navLinks, site } from "@/lib/content";
 
 const primaryLinks = [
@@ -84,14 +84,7 @@ export default function Navbar() {
           aria-label={`${site.shortName} home`}
           className="relative z-20 flex items-center gap-2.5"
         >
-          <Image
-            src="/brand/iconfirm.png"
-            alt=""
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-full object-contain"
-            priority
-          />
+          <BrandLogo size={32} className="h-8 w-8" priority />
           <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
             {site.shortName}
           </span>
