@@ -35,8 +35,8 @@ export default function HomeHero() {
       <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,40,72,0.52)] via-[rgba(6,40,72,0.72)] to-[rgba(6,40,72,0.94)]" />
 
       <div className="container-site relative flex min-h-[92vh] flex-col items-center justify-center py-24 text-center text-white">
-        <div className="mb-7 flex flex-wrap items-center justify-center gap-5 animate-fade-up sm:gap-8">
-          <div className="flex h-28 w-28 shrink-0 items-center justify-center rounded-full bg-white p-2.5 shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:h-32 sm:w-32 sm:p-3 md:h-36 md:w-36">
+        <div className="mb-7 flex flex-wrap items-center justify-center gap-4 animate-fade-up sm:gap-6 md:gap-8">
+          <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-white p-2 shadow-[0_12px_28px_rgba(0,0,0,0.28)] sm:h-36 sm:w-36 md:h-40 md:w-40 md:p-2.5">
             <Image
               src="/brand/iit-ropar.png"
               alt="Indian Institute of Technology Ropar"
@@ -52,7 +52,7 @@ export default function HomeHero() {
             size={420}
             priority
             spinOnRoute
-            className="animate-float h-28 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] sm:h-32 md:h-36"
+            className="animate-float h-32 w-auto object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.35)] sm:h-36 md:h-40"
           />
         </div>
 
