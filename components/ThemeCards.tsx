@@ -1,14 +1,14 @@
-
+import Image from "next/image";
 import { themes } from "@/lib/content";
 import type { CSSProperties } from "react";
 
 const themeColors = [
-  "#0799E5", // Blue
-  "#42B900", // Green
-  "#FF8900", // Orange
-  "#E60070", // Pink
-  "#812BDB", // Purple
-  "#00AAA6", // Teal
+  "#0799E5",
+  "#42B900",
+  "#FF8900",
+  "#E60070",
+  "#812BDB",
+  "#00AAA6",
 ];
 
 export default function ThemeCards() {
@@ -51,8 +51,6 @@ export default function ThemeCards() {
             border-color 0.3s ease;
         }
 
-        /* Soft coloured hover glow */
-
         .theme-card::before {
           content: "";
           position: absolute;
@@ -83,23 +81,19 @@ export default function ThemeCards() {
           opacity: 1;
         }
 
-        /* Left placeholder area */
-
         .theme-visual {
           position: relative;
           display: flex;
           align-items: center;
           justify-content: center;
           min-width: 0;
-          padding: 20px 8px;
+          padding: 16px 10px;
         }
-
-        /* Diagonal translucent panel */
 
         .theme-visual::before {
           content: "";
           position: absolute;
-          inset: 0 0 0 0;
+          inset: 0;
 
           background: rgba(var(--accent-rgb), 0.065);
 
@@ -117,34 +111,31 @@ export default function ThemeCards() {
           background: rgba(var(--accent-rgb), 0.12);
         }
 
-        /* Empty icon placeholder */
-
-        .theme-icon-placeholder {
+        .theme-image-wrap {
           position: relative;
           z-index: 1;
-
-          width: 105px;
-          height: 105px;
+          width: 112px;
+          height: 112px;
           max-width: 90%;
-
-          border: 1.5px dashed rgba(var(--accent-rgb), 0.32);
+          overflow: hidden;
           border-radius: 22px;
-
-          background: rgba(var(--accent-rgb), 0.035);
-
+          border: 2px solid rgba(var(--accent-rgb), 0.35);
+          box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.16);
           transition:
+            transform 0.3s ease,
             border-color 0.3s ease,
-            background 0.3s ease,
-            transform 0.3s ease;
+            box-shadow 0.3s ease;
         }
 
-        .theme-card:hover .theme-icon-placeholder {
-          border-color: rgba(var(--accent-rgb), 0.65);
-          background: rgba(var(--accent-rgb), 0.075);
-          transform: scale(1.035);
+        .theme-card:hover .theme-image-wrap {
+          transform: scale(1.04);
+          border-color: rgba(var(--accent-rgb), 0.7);
+          box-shadow: 0 10px 22px rgba(var(--accent-rgb), 0.25);
         }
 
-        /* Right content */
+        .theme-image {
+          object-fit: cover;
+        }
 
         .theme-content {
           position: relative;
@@ -153,8 +144,6 @@ export default function ThemeCards() {
           min-width: 0;
           padding: 43px 16px 20px 8px;
         }
-
-        /* Number badge */
 
         .theme-number {
           position: absolute;
@@ -187,8 +176,6 @@ export default function ThemeCards() {
           box-shadow: 0 5px 18px rgba(var(--accent-rgb), 0.35);
         }
 
-        /* Theme heading */
-
         .theme-title {
           margin: 0 0 9px;
 
@@ -200,8 +187,6 @@ export default function ThemeCards() {
           letter-spacing: -0.3px;
         }
 
-        /* Theme description */
-
         .theme-description {
           margin: 0;
 
@@ -211,8 +196,6 @@ export default function ThemeCards() {
           line-height: 1.65;
           font-weight: 400;
         }
-
-        /* Bottom-right curved accent */
 
         .theme-wave {
           position: absolute;
@@ -248,8 +231,6 @@ export default function ThemeCards() {
           height: 47px;
         }
 
-        /* Tablet */
-
         @media (max-width: 1050px) {
           .theme-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -268,8 +249,6 @@ export default function ThemeCards() {
           }
         }
 
-        /* Mobile */
-
         @media (max-width: 640px) {
           .theme-grid {
             grid-template-columns: 1fr;
@@ -281,9 +260,9 @@ export default function ThemeCards() {
             grid-template-columns: 31% minmax(0, 1fr);
           }
 
-          .theme-icon-placeholder {
-            width: 78px;
-            height: 78px;
+          .theme-image-wrap {
+            width: 82px;
+            height: 82px;
             border-radius: 17px;
           }
 
@@ -331,35 +310,29 @@ export default function ThemeCards() {
           } as CSSProperties;
 
           return (
-            <article
-              key={theme.id}
-              className="theme-card"
-              style={cardStyle}
-            >
-              {/* Empty placeholder for future icons */}
+            <article key={theme.id} className="theme-card" style={cardStyle}>
               <div className="theme-visual">
-                <div
-                  className="theme-icon-placeholder"
-                  aria-hidden="true"
-                />
+                <div className="theme-image-wrap">
+                  <Image
+                    src={theme.image}
+                    alt={theme.imageAlt}
+                    fill
+                    className="theme-image"
+                    sizes="112px"
+                  />
+                </div>
               </div>
 
-              {/* Theme content */}
               <div className="theme-content">
                 <div className="theme-number">
                   {String(index + 1).padStart(2, "0")}
                 </div>
 
-                <h3 className="theme-title">
-                  {theme.title}
-                </h3>
+                <h3 className="theme-title">{theme.title}</h3>
 
-                <p className="theme-description">
-                  {theme.description}
-                </p>
+                <p className="theme-description">{theme.description}</p>
               </div>
 
-              {/* Bottom colour accent */}
               <div className="theme-wave" />
             </article>
           );
