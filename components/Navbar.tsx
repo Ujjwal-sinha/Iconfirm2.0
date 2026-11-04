@@ -85,8 +85,9 @@ export default function Navbar() {
           className="relative z-20 flex items-center gap-3"
         >
           <BrandLogo
-            size={120}
-            className="h-10 w-auto object-contain"
+            src="/brand/iconfirm.png"
+            size={56}
+            className="h-11 w-11 object-contain sm:h-12 sm:w-12"
             priority
             spinOnRoute
             spinOnSections

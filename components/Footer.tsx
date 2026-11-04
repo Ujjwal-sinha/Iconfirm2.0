@@ -34,9 +34,10 @@ export default function Footer() {
             <div>
               <div className="mb-6 flex items-center gap-3">
                 <BrandLogo
+                  src="/brand/iconfirm.png"
                   size={64}
                   spinOnRoute
-                  className="h-14 w-14 rounded-2xl bg-white p-1"
+                  className="h-12 w-12 rounded-xl bg-white object-contain sm:h-14 sm:w-14"
                 />
                 <div>
                   <div className="display-font text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
