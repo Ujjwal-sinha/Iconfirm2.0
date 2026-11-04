@@ -6,15 +6,28 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { navLinks, site } from "@/lib/content";
 
+const desktopLinks = [
+  { href: "/", label: "Home" },
+  { href: "/speakers", label: "Speakers" },
+  { href: "/abstract-submission", label: "Abstracts" },
+  { href: "/registration", label: "Register" },
+  { href: "/schedule", label: "Schedule" },
+  { href: "/important-dates", label: "Dates" },
+  { href: "/venue-travel", label: "Venue" },
+  { href: "/sponsorships", label: "Sponsors" },
+  { href: "/committee", label: "Committee" },
+  { href: "/contact", label: "Contact" },
+];
+
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -22,113 +35,135 @@ export default function Navbar() {
     setOpen(false);
   }, [pathname]);
 
-  const primary = navLinks.slice(0, 8);
-  const more = navLinks.slice(8);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b transition-all ${
-        scrolled
-          ? "border-[var(--line)] bg-white/95 shadow-[0_8px_24px_rgba(6,40,72,0.08)] backdrop-blur-xl"
-          : "border-transparent bg-white/80 backdrop-blur-md"
+      className={`sticky top-0 z-50 transition-[background-color,border-color] duration-300 ${
+        scrolled || open
+          ? "border-b border-black/[0.08] bg-white/72"
+          : "border-b border-transparent bg-white/55"
       }`}
+      style={{
+        backdropFilter: "saturate(180%) blur(20px)",
+        WebkitBackdropFilter: "saturate(180%) blur(20px)",
+      }}
     >
-      <div className="container-site flex items-center justify-between gap-4 py-3">
-        <Link href="/" className="flex items-center gap-3">
+      <div className="mx-auto flex h-12 max-w-[1080px] items-center justify-between px-4 sm:px-5">
+        <Link
+          href="/"
+          aria-label={`${site.shortName} home`}
+          className="relative z-20 flex shrink-0 items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
+        >
           <Image
             src="/brand/iconfirm.png"
-            alt="iConFIRM 2.0 logo"
-            width={56}
-            height={56}
-            className="h-11 w-11 rounded-full object-contain bg-white"
+            alt=""
+            width={28}
+            height={28}
+            className="h-7 w-7 rounded-full object-contain"
             priority
           />
-          <div className="leading-tight">
-            <div className="display-font text-lg font-semibold tracking-tight text-[var(--primary)] sm:text-xl">
-              {site.shortName}
-            </div>
-            <div className="hidden text-xs text-[var(--muted)] sm:block">
-              MME · IIT Ropar · Dec 2027
-            </div>
-          </div>
+          <span className="text-[13px] font-medium tracking-[-0.01em] text-[#1d1d1f]">
+            {site.shortName}
+          </span>
         </Link>
 
-        <nav className="hidden items-center gap-0.5 xl:flex">
-          {primary.map((link) => {
-            const active = pathname === link.href;
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center lg:flex">
+          {desktopLinks.map((link) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${
+                className={`px-[11px] py-3 text-[12px] tracking-[-0.01em] transition-opacity ${
                   active
-                    ? "bg-[var(--primary)] text-white"
-                    : "text-[var(--foreground)] hover:bg-[var(--primary)]/8"
+                    ? "font-medium text-[#1d1d1f] opacity-100"
+                    : "font-normal text-[#1d1d1f] opacity-[0.72] hover:opacity-100"
                 }`}
               >
                 {link.label}
               </Link>
             );
           })}
-          <div className="relative group">
-            <button
-              type="button"
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--foreground)] hover:bg-[var(--primary)]/8"
-            >
-              More
-            </button>
-            <div className="invisible absolute right-0 top-full z-20 mt-2 w-52 rounded-xl border border-[var(--line)] bg-white p-2 opacity-0 shadow-lg transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              {more.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="block rounded-lg px-3 py-2 text-sm font-medium hover:bg-[var(--primary)]/8"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
         </nav>
 
-        <button
-          type="button"
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--line)] bg-white xl:hidden"
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span className="sr-only">Menu</span>
-          <div className="space-y-1.5">
-            <span className="block h-0.5 w-5 bg-[var(--primary)]" />
-            <span className="block h-0.5 w-5 bg-[var(--primary)]" />
-            <span className="block h-0.5 w-5 bg-[var(--primary)]" />
-          </div>
-        </button>
+        <div className="relative z-20 flex items-center gap-1">
+          <Link
+            href="/registration"
+            className="hidden rounded-full bg-[#1d1d1f] px-3.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] text-white opacity-90 transition-opacity hover:opacity-100 sm:inline-flex"
+          >
+            Register
+          </Link>
+
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            className="inline-flex h-10 w-10 items-center justify-center lg:hidden"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span className="relative block h-3 w-[17px]">
+              <span
+                className={`absolute left-0 block h-[1.5px] w-full bg-[#1d1d1f] transition-all duration-300 ${
+                  open ? "top-[5px] rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 top-[5px] block h-[1.5px] w-full bg-[#1d1d1f] transition-opacity duration-200 ${
+                  open ? "opacity-0" : "opacity-100"
+                }`}
+              />
+              <span
+                className={`absolute left-0 block h-[1.5px] w-full bg-[#1d1d1f] transition-all duration-300 ${
+                  open ? "top-[5px] -rotate-45" : "top-[10px]"
+                }`}
+              />
+            </span>
+          </button>
+        </div>
       </div>
 
-      {open ? (
-        <div className="border-t border-[var(--line)] bg-white xl:hidden">
-          <div className="container-site grid gap-1 py-3">
-            {navLinks.map((link) => {
-              const active = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`rounded-lg px-3 py-3 text-sm font-semibold ${
-                    active
-                      ? "bg-[var(--primary)] text-white"
-                      : "hover:bg-[var(--primary)]/8"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-        </div>
-      ) : null}
+      <div
+        className={`overflow-hidden border-t border-black/[0.06] bg-white/80 transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
+          open ? "max-h-[100dvh] opacity-100" : "max-h-0 opacity-0"
+        }`}
+        style={{
+          backdropFilter: "saturate(180%) blur(20px)",
+          WebkitBackdropFilter: "saturate(180%) blur(20px)",
+        }}
+      >
+        <nav className="mx-auto flex max-w-[1080px] flex-col px-5 py-3">
+          {navLinks.map((link) => {
+            const active =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
+
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`border-b border-black/[0.06] py-3.5 text-[17px] tracking-[-0.01em] transition-opacity last:border-b-0 ${
+                  active
+                    ? "font-medium text-[#1d1d1f] opacity-100"
+                    : "font-normal text-[#1d1d1f] opacity-80 hover:opacity-100"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
     </header>
   );
 }
