@@ -363,7 +363,7 @@ export const touristAttractions = [
     name: "Bhakra Dam",
     distance: "80 km",
     tag: "Engineering",
-    image: "/images/tourist/bhakra-dam-new.jpg",
+    image: "/images/tourist/bhakra-dam1.jpg",
     imageClassName: "object-[center_28%]",
     description:
       "One of India's greatest engineering achievements built across the Sutlej River.",
