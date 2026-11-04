@@ -23,11 +23,11 @@ function AttractionRow({
 }) {
   return (
     <article
-      className={`group surface-card overflow-hidden rounded-[32px] shadow-[0_22px_60px_rgba(7,42,64,0.08)] lg:grid lg:min-h-[340px] lg:grid-cols-2 ${
+      className={`group surface-card overflow-hidden rounded-[32px] shadow-[0_22px_60px_rgba(7,42,64,0.08)] lg:grid lg:min-h-[300px] lg:grid-cols-2 ${
         reverse ? "lg:[&>*:first-child]:order-2" : ""
       }`}
     >
-      <div className="relative min-h-64 overflow-hidden lg:min-h-full">
+      <div className="relative min-h-72 overflow-hidden sm:min-h-80 lg:min-h-full">
         <Image
           src={place.image}
           alt={place.name}
@@ -40,20 +40,20 @@ function AttractionRow({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,40,72,0.45)] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[rgba(6,40,72,0.12)]" />
       </div>
-      <div className="flex flex-col justify-center p-8 sm:p-10 lg:p-12">
-        <div className="mb-5 flex flex-wrap items-center gap-3">
+      <div className="flex flex-col justify-center px-7 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+        <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-[var(--accent-soft)] px-3.5 py-1 text-[0.68rem] font-bold tracking-[0.16em] text-[var(--accent)] uppercase">
             {place.tag}
           </span>
-          <span className="text-xs font-semibold tracking-[0.14em] text-[var(--muted)] uppercase">
+          <span className="text-xs font-bold tracking-[0.14em] text-[var(--muted)] uppercase">
             {place.distance} from campus
           </span>
         </div>
         <h3 className="display-font text-3xl font-bold text-[var(--primary)] sm:text-4xl">
           {place.name}
         </h3>
-        <div className="accent-rule mt-5" />
-        <p className="mt-5 max-w-md text-[1.02rem] leading-8 text-[var(--muted)]">
+        <div className="accent-rule mt-4" />
+        <p className="mt-4 max-w-md text-base font-medium leading-8 text-[var(--muted)] sm:text-lg">
           {place.description}
         </p>
       </div>
