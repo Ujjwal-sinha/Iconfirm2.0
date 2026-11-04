@@ -22,6 +22,7 @@ export default function ThemeCards() {
           </h3>
           <p className="mt-4 text-[0.98rem] leading-8 text-[var(--muted)]">
             {theme.description}
+            
           </p>
         </article>
       ))}
