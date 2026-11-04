@@ -18,7 +18,7 @@ export default function ThemeCards() {
         .theme-grid {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
-          gap: 22px;
+          gap: 24px;
           align-items: stretch;
         }
 
@@ -28,185 +28,285 @@ export default function ThemeCards() {
 
           position: relative;
           isolation: isolate;
-          display: flex;
-          flex-direction: column;
+          display: grid;
+          grid-template-columns: 36% minmax(0, 1fr);
           min-width: 0;
-          height: 100%;
+          min-height: 280px;
           overflow: hidden;
 
-          border: 1px solid rgba(7, 28, 89, 0.08);
-          border-radius: 22px;
-          background: #ffffff;
-          box-shadow: 0 10px 28px rgba(7, 28, 89, 0.05);
+          border: 1.5px solid var(--accent);
+          border-radius: 28px;
+
+          background: linear-gradient(
+            115deg,
+            rgba(var(--accent-rgb), 0.04),
+            #ffffff 68%
+          );
+
+          box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.06);
 
           transition:
             transform 0.3s ease,
-            box-shadow 0.3s ease,
-            border-color 0.3s ease;
+            box-shadow 0.3s ease;
+        }
+
+        .theme-card::before {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+
+          background: radial-gradient(
+            ellipse at 68% 48%,
+            rgba(var(--accent-rgb), 0.16),
+            rgba(var(--accent-rgb), 0.05) 45%,
+            transparent 78%
+          );
+
+          opacity: 0;
+          transition: opacity 0.35s ease;
+          pointer-events: none;
         }
 
         .theme-card:hover {
           transform: translateY(-5px);
-          border-color: rgba(var(--accent-rgb), 0.45);
+
           box-shadow:
-            0 16px 36px rgba(7, 28, 89, 0.08),
-            0 0 0 1px rgba(var(--accent-rgb), 0.12);
+            0 14px 32px rgba(var(--accent-rgb), 0.14),
+            0 0 20px rgba(var(--accent-rgb), 0.08);
         }
 
-        .theme-media {
+        .theme-card:hover::before {
+          opacity: 1;
+        }
+
+        .theme-visual {
           position: relative;
-          height: 168px;
-          overflow: hidden;
-          background: rgba(var(--accent-rgb), 0.08);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          min-width: 0;
+          padding: 22px 12px;
         }
 
-        .theme-media::after {
+        .theme-visual::before {
           content: "";
           position: absolute;
-          inset: auto 0 0;
-          height: 42%;
-          background: linear-gradient(
-            to top,
-            rgba(7, 28, 89, 0.42),
-            transparent
+          inset: 0;
+
+          background: rgba(var(--accent-rgb), 0.07);
+
+          clip-path: polygon(
+            0 0,
+            100% 0,
+            68% 100%,
+            0 100%
           );
-          pointer-events: none;
+
+          transition: background 0.3s ease;
+        }
+
+        .theme-card:hover .theme-visual::before {
+          background: rgba(var(--accent-rgb), 0.13);
+        }
+
+        .theme-image-wrap {
+          position: relative;
           z-index: 1;
+          width: 140px;
+          height: 140px;
+          max-width: 92%;
+          overflow: hidden;
+          border-radius: 26px;
+          border: 2.5px solid rgba(var(--accent-rgb), 0.4);
+          box-shadow: 0 10px 24px rgba(var(--accent-rgb), 0.18);
+          transition:
+            transform 0.3s ease,
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
+        }
+
+        .theme-card:hover .theme-image-wrap {
+          transform: scale(1.05);
+          border-color: rgba(var(--accent-rgb), 0.85);
+          box-shadow: 0 14px 28px rgba(var(--accent-rgb), 0.28);
         }
 
         .theme-image {
           object-fit: cover;
-          transition: transform 0.45s ease;
         }
 
-        .theme-card:hover .theme-image {
-          transform: scale(1.05);
-        }
-
-        .theme-accent-bar {
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          height: 4px;
+        .theme-content {
+          position: relative;
           z-index: 2;
-          background: linear-gradient(
-            90deg,
-            var(--accent),
-            rgba(var(--accent-rgb), 0.72)
-          );
+
+          min-width: 0;
+          padding: 52px 22px 28px 10px;
         }
 
         .theme-number {
           position: absolute;
-          left: 14px;
-          bottom: 14px;
-          z-index: 2;
+          top: 0;
+          left: 10px;
 
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          min-width: 48px;
-          height: 36px;
-          padding: 0 12px;
+          min-width: 78px;
+          padding: 10px 18px;
 
-          border-radius: 999px;
-          background: var(--accent);
+          border-radius: 0 0 20px 20px;
+
+          background: linear-gradient(
+            135deg,
+            var(--accent),
+            rgba(var(--accent-rgb), 0.82)
+          );
+
           color: #ffffff;
-          font-size: 15px;
+          font-size: 26px;
           font-weight: 800;
+          line-height: 1.2;
           letter-spacing: 0.02em;
-          box-shadow: 0 8px 18px rgba(var(--accent-rgb), 0.35);
+          text-align: center;
+
+          box-shadow: 0 6px 16px rgba(var(--accent-rgb), 0.22);
+
+          transition: box-shadow 0.3s ease;
         }
 
-        .theme-content {
-          display: flex;
-          flex-direction: column;
-          gap: 10px;
-          flex: 1;
-          padding: 18px 18px 20px;
-          border-top: 1px solid rgba(var(--accent-rgb), 0.12);
+        .theme-card:hover .theme-number {
+          box-shadow: 0 8px 22px rgba(var(--accent-rgb), 0.4);
         }
 
         .theme-title {
-          margin: 0;
-          color: #071c59;
-          font-size: clamp(15px, 1.05vw, 17px);
+          margin: 0 0 12px;
+
+          color: #071C59;
+
+          font-size: clamp(16px, 1.15vw, 20px);
           font-weight: 800;
-          line-height: 1.35;
-          letter-spacing: -0.25px;
+          line-height: 1.3;
+          letter-spacing: -0.35px;
         }
 
         .theme-description {
           margin: 0;
+
           color: #475569;
-          font-size: 13.5px;
+
+          font-size: clamp(13px, 0.92vw, 15px);
           line-height: 1.65;
-          font-weight: 400;
+          font-weight: 500;
         }
 
-        .theme-footer-line {
-          margin-top: auto;
-          padding-top: 14px;
-          display: flex;
-          align-items: center;
-          gap: 8px;
+        .theme-wave {
+          position: absolute;
+          z-index: 0;
+
+          right: 0;
+          bottom: 0;
+
+          width: 36%;
+          height: 46px;
+
+          background: linear-gradient(
+            125deg,
+            rgba(var(--accent-rgb), 0.55),
+            var(--accent)
+          );
+
+          clip-path: polygon(
+            0 100%,
+            38% 100%,
+            66% 76%,
+            84% 40%,
+            100% 0,
+            100% 100%
+          );
+
+          pointer-events: none;
+
+          transition: height 0.3s ease;
         }
 
-        .theme-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 999px;
-          background: var(--accent);
-          flex-shrink: 0;
+        .theme-card:hover .theme-wave {
+          height: 56px;
         }
 
-        .theme-label {
-          color: rgba(var(--accent-rgb), 1);
-          font-size: 11px;
-          font-weight: 700;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-
-        @media (max-width: 1050px) {
+        @media (max-width: 1100px) {
           .theme-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
           }
 
-          .theme-media {
-            height: 150px;
+          .theme-card {
+            min-height: 268px;
+          }
+
+          .theme-image-wrap {
+            width: 128px;
+            height: 128px;
+          }
+
+          .theme-title {
+            font-size: 17px;
+          }
+
+          .theme-description {
+            font-size: 14px;
           }
         }
 
         @media (max-width: 640px) {
           .theme-grid {
             grid-template-columns: 1fr;
-            gap: 16px;
+            gap: 18px;
           }
 
-          .theme-media {
-            height: 160px;
+          .theme-card {
+            min-height: 240px;
+            grid-template-columns: 34% minmax(0, 1fr);
+            border-radius: 24px;
+          }
+
+          .theme-visual {
+            padding: 18px 10px;
+          }
+
+          .theme-image-wrap {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
           }
 
           .theme-content {
-            padding: 16px 16px 18px;
+            padding: 48px 16px 22px 8px;
+          }
+
+          .theme-number {
+            min-width: 68px;
+            padding: 9px 14px;
+            font-size: 22px;
+            border-radius: 0 0 16px 16px;
           }
 
           .theme-title {
             font-size: 16px;
+            margin-bottom: 10px;
           }
 
           .theme-description {
             font-size: 13px;
             line-height: 1.6;
           }
+
+          .theme-wave {
+            height: 40px;
+          }
         }
 
         @media (prefers-reduced-motion: reduce) {
           .theme-card,
           .theme-card *,
-          .theme-image {
+          .theme-card::before {
             transition: none !important;
           }
         }
@@ -229,28 +329,29 @@ export default function ThemeCards() {
 
           return (
             <article key={theme.id} className="theme-card" style={cardStyle}>
-              <div className="theme-media">
-                <div className="theme-accent-bar" />
-                <Image
-                  src={theme.image}
-                  alt={theme.imageAlt}
-                  fill
-                  className="theme-image"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1050px) 50vw, 33vw"
-                />
-                <div className="theme-number">
-                  {String(index + 1).padStart(2, "0")}
+              <div className="theme-visual">
+                <div className="theme-image-wrap">
+                  <Image
+                    src={theme.image}
+                    alt={theme.imageAlt}
+                    fill
+                    className="theme-image"
+                    sizes="140px"
+                  />
                 </div>
               </div>
 
               <div className="theme-content">
-                <h3 className="theme-title">{theme.title}</h3>
-                <p className="theme-description">{theme.description}</p>
-                <div className="theme-footer-line">
-                  <span className="theme-dot" aria-hidden />
-                  <span className="theme-label">Theme {index + 1}</span>
+                <div className="theme-number">
+                  {String(index + 1).padStart(2, "0")}
                 </div>
+
+                <h3 className="theme-title">{theme.title}</h3>
+
+                <p className="theme-description">{theme.description}</p>
               </div>
+
+              <div className="theme-wave" />
             </article>
           );
         })}
