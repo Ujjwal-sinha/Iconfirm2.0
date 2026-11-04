@@ -8,7 +8,7 @@ export default function AboutPanels() {
         <article className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-white">
           <div className="relative h-56">
             <Image
-              src="/images/campus-2-web.jpg"
+              src="/Img 4.jpg"
               alt="IIT Ropar campus"
               fill
               className="object-cover"
@@ -48,7 +48,7 @@ export default function AboutPanels() {
         <article className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-white">
           <div className="relative h-56">
             <Image
-              src="/images/campus-building-web.jpg"
+              src="/images/campus-entrance-web.jpg"
               alt="Department and campus buildings"
               fill
               className="object-cover"
@@ -81,7 +81,7 @@ export default function AboutPanels() {
               </p>
             </div>
             <div className="mt-6 rounded-2xl bg-[var(--primary)] px-5 py-4 text-white">
-              <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--accent-soft)]">
+              <div className="text-s font-semibold tracking-[0.18em] uppercase text-[var(--accent-soft)]">
                 Celebrating 10 Years of MME
               </div>
               <p className="mt-2 text-[0.95rem] leading-7 text-white/88">
