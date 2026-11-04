@@ -84,7 +84,7 @@ export default function Navbar() {
           aria-label={`${site.shortName} home`}
           className="relative z-20 flex items-center gap-2.5"
         >
-          <BrandLogo size={32} className="h-8 w-8" priority />
+          <BrandLogo size={32} className="h-8 w-8 rounded-full" priority />
           <span className="text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
             {site.shortName}
           </span>

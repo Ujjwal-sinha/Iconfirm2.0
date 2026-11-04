@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { heroImages, site } from "@/lib/content";
+import BrandLogo from "./BrandLogo";
 import CtaButton from "./CtaButton";
 
 export default function HomeHero() {
@@ -43,13 +44,10 @@ export default function HomeHero() {
             className="h-20 w-20 rounded-2xl bg-white object-contain p-2 sm:h-24 sm:w-24"
             priority
           />
-          <Image
-            src="/brand/iconfirm.png"
-            alt="iConFIRM 2.0"
-            width={140}
-            height={105}
-            className="animate-float h-20 w-auto rounded-2xl bg-black object-contain sm:h-24"
+          <BrandLogo
+            size={140}
             priority
+            className="animate-float h-20 w-auto rounded-2xl bg-black sm:h-24"
           />
         </div>
 

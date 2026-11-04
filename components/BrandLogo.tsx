@@ -46,7 +46,7 @@ export default function BrandLogo({
       width={size}
       height={size}
       priority={priority}
-      className={`rounded-full object-contain ${spinning ? "logo-spin" : ""} ${className}`}
+      className={`object-contain ${spinning ? "logo-spin" : ""} ${className}`}
     />
   );
 }

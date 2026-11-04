@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import { navLinks, site } from "@/lib/content";
 
 export default function Footer() {
@@ -10,12 +10,9 @@ export default function Footer() {
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
           <div>
             <div className="mb-5 flex items-center gap-3">
-              <Image
-                src="/brand/iconfirm.png"
-                alt="iConFIRM 2.0"
-                width={64}
-                height={64}
-                className="h-14 w-14 rounded-full bg-white object-contain p-1"
+              <BrandLogo
+                size={64}
+                className="h-14 w-14 rounded-full bg-white p-1"
               />
               <div>
                 <div className="display-font text-3xl font-semibold">
