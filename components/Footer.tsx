@@ -3,69 +3,60 @@ import BrandLogo from "@/components/BrandLogo";
 import { navLinks, site } from "@/lib/content";
 
 export default function Footer() {
+  const exploreLinks = navLinks.slice(0, 6);
+  const moreLinks = navLinks.slice(6);
+
   return (
-    <footer className="relative mt-8 text-white">
-      {/* Curved top edge */}
-      <div className="relative -mb-px h-16 w-full overflow-hidden sm:h-20 lg:h-24">
-        <svg
-          className="absolute inset-0 h-full w-full"
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M0,64 C240,120 480,0 720,40 C960,80 1200,120 1440,48 L1440,120 L0,120 Z"
-            fill="var(--primary-deep)"
-          />
-          <path
-            d="M0,80 C300,20 540,110 780,70 C1020,30 1260,10 1440,64 L1440,120 L0,120 Z"
-            fill="var(--primary-deep)"
-            opacity="0.55"
-          />
-        </svg>
-      </div>
+    <footer className="relative px-3 pb-3 pt-10 sm:px-5 sm:pb-5 lg:px-8">
+      <div className="relative overflow-hidden rounded-t-[2.5rem] rounded-b-[1.75rem] bg-[#0b1220] text-white shadow-[0_24px_80px_rgba(6,40,72,0.18)] sm:rounded-t-[3rem] lg:rounded-t-[3.5rem]">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(184,134,11,0.18),transparent_32%),radial-gradient(circle_at_90%_20%,rgba(56,189,248,0.08),transparent_28%)]" />
 
-      <div className="relative overflow-hidden bg-[var(--primary-deep)]">
-        <div className="pointer-events-none absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_18%_18%,rgba(184,134,11,0.35),transparent_34%),radial-gradient(circle_at_82%_0%,rgba(255,255,255,0.1),transparent_24%)]" />
-
-        {/* Soft bottom curve accent */}
-        <div className="pointer-events-none absolute -bottom-16 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-[100%] bg-white/[0.03]" />
-
-        <div className="container-site relative pb-10 pt-2 sm:pb-12">
-          <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr_1fr]">
+        <div className="container-site relative px-6 py-12 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
+          <div className="grid gap-12 lg:grid-cols-[1.35fr_1fr_1fr]">
             <div>
               <div className="mb-5 flex items-center gap-3">
                 <BrandLogo
                   size={64}
                   spinOnRoute
-                  className="h-14 w-14 rounded-full bg-white p-1"
+                  className="h-14 w-14 rounded-2xl bg-white p-1"
                 />
                 <div>
-                  <div className="display-font text-3xl font-semibold">
+                  <div className="text-2xl font-semibold tracking-[-0.02em]">
                     {site.shortName}
                   </div>
-                  <div className="text-sm text-white/70">{site.dates}</div>
+                  <div className="text-sm text-white/60">{site.dates}</div>
                 </div>
               </div>
-              <p className="max-w-md text-[0.98rem] leading-8 text-white/75">
+
+              <p className="max-w-md text-[0.98rem] leading-8 text-white/70">
                 {site.fullName}. Organised by the {site.department},{" "}
                 {site.institute}.
               </p>
-              <p className="mt-4 text-sm font-medium text-[var(--accent-soft)]">
+
+              <p className="mt-5 text-sm font-medium text-sky-300">
                 {site.industryHeadline}
               </p>
+
+              <div className="mt-8">
+                <div className="mb-3 text-xs font-semibold tracking-[0.2em] uppercase text-white/45">
+                  Location
+                </div>
+                <p className="max-w-sm text-sm leading-7 text-white/70">
+                  {site.address}
+                </p>
+              </div>
             </div>
 
             <div>
-              <h3 className="mb-4 text-sm font-semibold tracking-[0.18em] uppercase text-[var(--accent-soft)]">
-                Quick Links
+              <h3 className="mb-5 text-base font-semibold text-white">
+                Explore
               </h3>
-              <div className="grid gap-2 text-[0.95rem] text-white/82">
-                {navLinks.slice(0, 7).map((link) => (
+              <div className="grid gap-3 text-[0.95rem] text-white/70">
+                {exploreLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="hover:text-white"
+                    className="transition hover:text-sky-300"
                   >
                     {link.label}
                   </Link>
@@ -74,16 +65,25 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="mb-4 text-sm font-semibold tracking-[0.18em] uppercase text-[var(--accent-soft)]">
-                Contact
+              <h3 className="mb-5 text-base font-semibold text-white">
+                More
               </h3>
-              <div className="space-y-3 text-[0.95rem] leading-7 text-white/82">
-                <p>{site.departmentShort}</p>
-                <p>{site.institute}</p>
-                <p>Rupnagar, Punjab – 140001, India</p>
+              <div className="grid gap-3 text-[0.95rem] text-white/70">
+                {moreLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="transition hover:text-sky-300"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="mt-8 space-y-2 text-sm text-white/70">
                 <a
                   href={`mailto:${site.email}`}
-                  className="block hover:text-white"
+                  className="block transition hover:text-sky-300"
                 >
                   {site.email}
                 </a>
@@ -91,47 +91,55 @@ export default function Footer() {
                   href={site.deptWebsite}
                   target="_blank"
                   rel="noreferrer"
-                  className="block hover:text-white"
+                  className="block transition hover:text-sky-300"
                 >
                   {site.deptWebsite}
-                </a>
-                <a
-                  href={site.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="block hover:text-white"
-                >
-                  {site.website}
                 </a>
               </div>
             </div>
           </div>
 
-          <div className="mt-12 rounded-[28px] border border-white/10 bg-white/[0.04] px-6 py-6 text-center sm:px-8">
-            <p className="text-sm text-white/65">
-              © 2027 {site.shortName} | {site.institute}
-            </p>
-            <p className="mt-1 text-sm text-white/55">
-              Organised by {site.departmentShort}
-            </p>
-            <p className="mt-4 text-[0.95rem] text-white/80">
-              Built by{" "}
-              <a
-                href={site.builtByUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-[var(--accent-soft)] underline decoration-white/20 underline-offset-4 transition hover:text-white hover:decoration-white/50"
-              >
+          <div className="mt-12 flex flex-col gap-5 rounded-[1.75rem] border border-white/10 bg-white/[0.04] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <div>
+              <div className="text-xs font-semibold tracking-[0.18em] uppercase text-sky-300">
+                Built By
+              </div>
+              <p className="mt-2 text-base font-semibold text-white">
                 {site.builtBy}
-              </a>
-            </p>
+              </p>
+              <p className="mt-1 text-sm text-white/55">
+                © 2027 {site.shortName} | {site.institute}
+              </p>
+            </div>
+
             <a
               href={site.builtByUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-1 inline-block text-sm text-white/55 transition hover:text-white"
+              className="inline-flex items-center justify-center rounded-full bg-sky-400 px-5 py-3 text-sm font-semibold text-[#0b1220] transition hover:bg-sky-300"
             >
-              {site.builtByUrl}
+              Visit XstoxServices
+            </a>
+          </div>
+
+          <div className="mt-6 text-center text-sm text-white/45">
+            Built by{" "}
+            <a
+              href={site.builtByUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-sky-300 transition hover:text-white"
+            >
+              Xstoxservices Technologies Private Limited
+            </a>
+            {" · "}
+            <a
+              href={site.builtByUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="transition hover:text-white"
+            >
+              www.xstoxservices.com
             </a>
           </div>
         </div>
