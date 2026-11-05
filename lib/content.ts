@@ -79,7 +79,7 @@ export const themes = [
     description:
       "Advanced techniques for understanding the structure, composition, properties, and behaviour of materials across multiple length scales.",
     color: "#5B4B8A",
-    image: "/images/themes/characterization.jpg",
+    image: "/images/themes/theme_4.png",
     imageAlt: "Scanning electron microscopy of layered nanomaterials",
   },
   {
@@ -88,7 +88,7 @@ export const themes = [
     description:
       "Application of computational modelling, simulation techniques, artificial intelligence, and machine learning for materials design, prediction, and discovery.",
     color: "#B33A3A",
-    image: "/images/themes/computational.jpg",
+    image: "/images/themes/theme-5.png",
     imageAlt: "Artificial intelligence and machine learning visualisation for materials modelling",
   },
   {
@@ -97,7 +97,7 @@ export const themes = [
     description:
       "Research on corrosion, oxidation, environmental degradation, surface modification, protective coatings, and strategies to enhance material durability and service performance.",
     color: "#0F766E",
-    image: "/images/themes/surface.jpg",
+    image: "/images/themes/theme-6.png",
     imageAlt: "Weathered metal surface showing corrosion and oxidation",
   },
 ];
