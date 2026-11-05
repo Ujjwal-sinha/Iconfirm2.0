@@ -52,7 +52,7 @@ export const themes = [
     description:
       "Research on the design, development, manufacturing, and processing of advanced structural materials, with emphasis on improving material properties and performance for engineering applications.",
     color: "#1B6CA8",
-    image: "/images/themes/alloy.jpg",
+    image: "/images/themes/theme1.png",
     imageAlt: "Structural metal component being manufactured in an industrial facility",
   },
   {
@@ -61,7 +61,7 @@ export const themes = [
     description:
       "Research on extraction, processing, refining, and recycling of ferrous and non-ferrous metals, with an emphasis on efficient resource utilisation and sustainable metallurgical practices.",
     color: "#2E8B57",
-    image: "/images/themes/recycling.jpg",
+    image: "/images/themes/theme2.png",
     imageAlt: "Scrap metal ready for recycling and recovery",
   },
   {
@@ -70,7 +70,7 @@ export const themes = [
     description:
       "Research focused on mechanical properties, deformation behaviour, failure mechanisms, and defect analysis in engineering materials under different loading and service conditions.",
     color: "#C45C26",
-    image: "/images/themes/mechanical.jpg",
+    image: "/images/themes/theme3.png",
     imageAlt: "Universal testing machine for mechanical behaviour analysis",
   },
   {
