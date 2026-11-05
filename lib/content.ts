@@ -138,7 +138,7 @@ export const importantDates = [
     date: "9 December 2027",
     status: "upcoming" as const,
   },
-];
+]; 
 
 export const registrationFees = [
   {
