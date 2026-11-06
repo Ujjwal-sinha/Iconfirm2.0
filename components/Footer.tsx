@@ -118,48 +118,28 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col gap-5 rounded-[1.75rem] border border-white/10 bg-white/[0.06] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <div>
-              <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--accent-soft)]">
-                Built By
-              </div>
-              <p className="mt-2 text-base font-semibold text-white">
-                {site.builtBy}
-              </p>
-              <p className="mt-1 text-sm text-white/55">
-                © 2027 {site.shortName} | {site.institute}
-              </p>
-            </div>
-
-            <a
-              href={site.builtByUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#9a7009]"
-            >
-              Visit XstoxServices
-            </a>
-          </div>
-
-          <div className="mt-7 text-center text-sm text-white/50">
-            Built by{" "}
-            <a
-              href={site.builtByUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-[var(--accent-soft)] transition hover:text-white"
-            >
-              Xstoxservices Technologies Private Limited
-            </a>
-            {" · "}
-            <a
-              href={site.builtByUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="transition hover:text-white"
-            >
-              www.xstoxservices.com
-            </a>
+          <div className="mt-14 border-t border-white/10 pt-6 text-center text-sm text-white/55">
+            <p>© 2027 {site.shortName} | {site.institute}</p>
+            <p className="mt-2">
+              Built by{" "}
+              <a
+                href={site.builtByUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="font-medium text-[var(--accent-soft)] transition hover:text-white"
+              >
+                Xstoxservices Technologies Private Limited
+              </a>
+              {" · "}
+              <a
+                href={site.builtByUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="transition hover:text-white"
+              >
+                www.xstoxservices.com
+              </a>
+            </p>
           </div>
         </div>
       </div>
