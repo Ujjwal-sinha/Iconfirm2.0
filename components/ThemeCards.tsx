@@ -18,21 +18,16 @@ export default function ThemeCards() {
           position: relative;
           isolation: isolate;
           display: grid;
-          grid-template-columns: 36% minmax(0, 1fr);
+          grid-template-columns: 34% minmax(0, 1fr);
           min-width: 0;
-          min-height: 250px;
+          min-height: 100%;
           overflow: hidden;
-          border: 1px solid rgba(9, 43, 89, 0.13);
-          border-radius: 22px;
-          background: linear-gradient(
-            115deg,
-            #ffffff 0%,
-            #ffffff 65%,
-            #f8fafc 100%
-          );
+          border: 1px solid rgba(9, 43, 89, 0.12);
+          border-radius: 28px;
+          background: #ffffff;
           box-shadow:
-            0 5px 16px rgba(9, 43, 89, 0.075),
-            0 1px 3px rgba(9, 43, 89, 0.04);
+            0 16px 40px rgba(9, 43, 89, 0.07),
+            0 1px 2px rgba(9, 43, 89, 0.04);
           transition:
             transform 0.35s ease,
             box-shadow 0.35s ease,
@@ -93,9 +88,8 @@ export default function ThemeCards() {
           inset: 0;
           background: linear-gradient(
             90deg,
-            transparent 65%,
-            rgba(255, 255, 255, 0.12) 82%,
-            rgba(255, 255, 255, 0.95) 100%
+            transparent 72%,
+            rgba(255, 255, 255, 0.35) 100%
           );
           pointer-events: none;
         }
@@ -114,84 +108,72 @@ export default function ThemeCards() {
         .theme-image-accent {
           position: absolute;
           z-index: 3;
-          top: 0;
+          top: 18px;
+          bottom: 18px;
           right: 0;
-          width: 4px;
-          height: 100%;
+          width: 3px;
+          border-radius: 999px;
           background: linear-gradient(
             to bottom,
-            rgba(201, 149, 32, 0.2),
+            rgba(201, 149, 32, 0.15),
             #c99520,
-            rgba(201, 149, 32, 0.4)
+            rgba(201, 149, 32, 0.15)
           );
-          transform: skewX(-8deg);
-          transform-origin: bottom;
         }
 
         /* Content */
         .theme-content {
           position: relative;
           z-index: 2;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
           min-width: 0;
-          padding: 53px 17px 20px 10px;
+          padding: 22px 20px 22px 18px;
         }
 
         /* Number badge */
         .theme-number {
-          position: absolute;
-          top: 0;
-          left: 10px;
-          display: flex;
+          display: inline-flex;
           align-items: center;
           justify-content: center;
-          min-width: 66px;
-          height: 43px;
-          padding: 0 15px;
-          border-radius: 0 0 15px 15px;
-          background: linear-gradient(
-            135deg,
-            #092b59,
-            #17477f
-          );
+          width: fit-content;
+          margin-bottom: 12px;
+          padding: 6px 12px;
+          border-radius: 999px;
+          background: #092b59;
           color: #ffffff;
-          font-size: 20px;
+          font-size: 13px;
           font-weight: 800;
+          letter-spacing: 0.12em;
           line-height: 1;
-          box-shadow: 3px 4px 0 rgba(201, 149, 32, 0.75);
+          box-shadow: 3px 3px 0 rgba(201, 149, 32, 0.85);
         }
 
         .theme-title {
-          margin: 0 0 10px;
+          margin: 0;
           color: #092b59;
-          font-size: clamp(14px, 1.02vw, 17px);
-          font-weight: 800;
+          font-family: var(--font-display), var(--font-body), sans-serif;
+          font-size: clamp(16px, 1.05vw, 18px);
+          font-weight: 700;
           line-height: 1.35;
-          letter-spacing: -0.25px;
+          letter-spacing: -0.02em;
+        }
+
+        .theme-rule {
+          width: 42px;
+          height: 3px;
+          margin: 12px 0 12px;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #c99520, #e4c56a);
         }
 
         .theme-description {
           margin: 0;
           color: #3e4d63;
-          font-size: clamp(12px, 0.85vw, 14px);
-          font-weight: 400;
-          line-height: 1.65;
-        }
-
-        /* Gold bottom detail */
-        .theme-bottom-line {
-          position: absolute;
-          z-index: 2;
-          right: 17px;
-          bottom: 0;
-          width: 65px;
-          height: 3px;
-          border-radius: 5px 5px 0 0;
-          background: #c99520;
-          transition: width 0.35s ease;
-        }
-
-        .theme-card:hover .theme-bottom-line {
-          width: 105px;
+          font-size: clamp(14px, 0.92vw, 15.5px);
+          font-weight: 500;
+          line-height: 1.6;
         }
 
         /* Tablet */
@@ -201,16 +183,12 @@ export default function ThemeCards() {
             gap: 18px;
           }
 
-          .theme-card {
-            min-height: 235px;
-          }
-
           .theme-title {
-            font-size: 16px;
+            font-size: 17px;
           }
 
           .theme-description {
-            font-size: 13px;
+            font-size: 14.5px;
           }
         }
 
@@ -222,49 +200,30 @@ export default function ThemeCards() {
           }
 
           .theme-card {
-            grid-template-columns: 34% minmax(0, 1fr);
-            min-height: 215px;
-            border-radius: 18px;
+            grid-template-columns: 1fr;
+            border-radius: 22px;
+          }
+
+          .theme-visual {
+            min-height: 180px;
           }
 
           .theme-content {
-            padding: 49px 13px 17px 9px;
+            padding: 18px 16px 20px;
           }
 
           .theme-number {
-            left: 9px;
-            min-width: 57px;
-            height: 39px;
-            font-size: 18px;
-          }
-
-          .theme-title {
-            font-size: 15px;
-            line-height: 1.35;
-          }
-
-          .theme-description {
+            margin-bottom: 10px;
             font-size: 12px;
-            line-height: 1.55;
-          }
-        }
-
-        @media (max-width: 380px) {
-          .theme-card {
-            grid-template-columns: 30% minmax(0, 1fr);
-            min-height: 225px;
-          }
-
-          .theme-content {
-            padding-right: 10px;
           }
 
           .theme-title {
-            font-size: 14px;
+            font-size: 16px;
           }
 
           .theme-description {
-            font-size: 11.5px;
+            font-size: 14px;
+            line-height: 1.55;
           }
         }
 
@@ -310,13 +269,12 @@ export default function ThemeCards() {
               <h3 className="theme-title">
                 {theme.title}
               </h3>
+              <div className="theme-rule" />
 
               <p className="theme-description">
                 {theme.description}
               </p>
             </div>
-
-            <div className="theme-bottom-line" />
           </article>
         ))}
       </div>
