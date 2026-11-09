@@ -31,7 +31,7 @@ export default function PageHero({
           </div>
           <h1 className="display-font text-4xl font-bold text-white sm:text-5xl md:text-6xl">
             {title}
-          </h1>
+          </h1> 
           {subtitle ? (
             <p className="mt-4 max-w-2xl text-lg leading-8 text-white/82">
               {subtitle}
