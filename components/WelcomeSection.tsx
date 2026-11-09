@@ -1,4 +1,5 @@
 import { site } from "@/lib/content";
+import BrandName from "./BrandName";
 import CtaButton from "./CtaButton";
 import SectionHeading from "./SectionHeading";
 
@@ -14,25 +15,25 @@ export default function WelcomeSection() {
 
         <div className="mesh-panel rounded-[28px] border border-[var(--line)] p-8 sm:p-10">
           <h3 className="display-font text-2xl font-semibold text-[var(--primary)] sm:text-3xl">
-            About {site.shortName}
+            About <BrandName />
           </h3>
           <div className="mt-5 space-y-5 text-[1.05rem] leading-8 text-[var(--muted)]">
             <p>
               The Department of Metallurgical and Materials Engineering, IIT
               Ropar, warmly invites researchers, academicians, industry
-              professionals, and students to {site.shortName} — the{" "}
+              professionals, and students to <BrandName /> — the{" "}
               {site.fullName}, to be held at IIT Ropar, India, from{" "}
               {site.dates}.
             </p>
             <p>
               With confirmed speakers from Japan, South Korea, the USA, Europe,
-              and beyond, {site.shortName} will bring together the global
+              and beyond, <BrandName /> will bring together the global
               materials research community to exchange ideas, showcase scientific
               advances, and foster international collaborations and industry
               partnerships.
             </p>
             <p>
-              {site.shortName} provides a platform to bridge fundamental
+              <BrandName /> provides a platform to bridge fundamental
               discoveries and industrial applications in metallurgy and materials
               science, encouraging interdisciplinary research, technological
               innovation, and sustainable solutions to emerging challenges. The
