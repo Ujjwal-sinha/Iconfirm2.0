@@ -14,7 +14,7 @@ export default function SponsorshipsPage() {
     <>
       <PageHero
         title="Sponsorship Opportunities"
-        subtitle="Partner with iConFIRM 2.0 and connect with the materials research community."
+        subtitle={`Partner with ${site.shortName} and connect with the materials research community.`}
         image="/images/campus-building-web.jpg"
       />
 
@@ -23,7 +23,7 @@ export default function SponsorshipsPage() {
           <SectionHeading
             eyebrow="Industry Partnership"
             title="Proposed Sponsorship Packages"
-            description="iConFIRM 2.0 welcomes industry organisations, corporate partners, and institutions to support the conference through the following sponsorship opportunities. The sponsorship packages offer opportunities for brand visibility, exhibition participation, academic and industrial engagement, and interaction with the materials research community."
+            description={`${site.shortName} welcomes industry organisations, corporate partners, and institutions to support the conference through the following sponsorship opportunities. The sponsorship packages offer opportunities for brand visibility, exhibition participation, academic and industrial engagement, and interaction with the materials research community.`}
           />
 
           <SponsorPackages />

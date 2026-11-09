@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
-import { programme } from "@/lib/content";
+import { programme, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Schedule",
@@ -12,7 +12,7 @@ export default function SchedulePage() {
     <>
       <PageHero
         title="Technical Programme"
-        subtitle="Tentative four-day schedule for iConFIRM 2.0. Detailed session timings will be released closer to the conference."
+        subtitle={`Tentative four-day schedule for ${site.shortName}. Detailed session timings will be released closer to the conference.`}
         image="/images/campus-october-web.jpg"
       />
 

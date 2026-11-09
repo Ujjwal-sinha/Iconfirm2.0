@@ -44,7 +44,7 @@ export default function RegistrationPage() {
           <SectionHeading
             eyebrow="Participation"
             title="Registration Categories"
-            description="Early bird and regular registration fees for iConFIRM 2.0."
+            description={`Early bird and regular registration fees for ${site.shortName}.`}
           />
 
           <div className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-white shadow-[0_18px_50px_rgba(7,42,64,0.06)]">

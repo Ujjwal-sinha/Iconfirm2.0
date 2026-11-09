@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
-import { committee } from "@/lib/content";
+import { committee, site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Committee",
@@ -12,7 +12,7 @@ export default function CommitteePage() {
     <>
       <PageHero
         title="Organizing Committee"
-        subtitle="Leadership and committees guiding iConFIRM 2.0 at IIT Ropar."
+        subtitle={`Leadership and committees guiding ${site.shortName} at IIT Ropar.`}
         image="/images/campus-building-web.jpg"
       />
 
@@ -21,7 +21,7 @@ export default function CommitteePage() {
           <SectionHeading
             eyebrow="Leadership"
             title="Conference Leadership"
-            description="Key organising roles for iConFIRM 2.0. Additional committee members will be announced shortly."
+            description={`Key organising roles for ${site.shortName}. Additional committee members will be announced shortly.`}
           />
 
           <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
