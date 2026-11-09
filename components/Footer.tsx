@@ -70,12 +70,12 @@ export default function Footer() {
               <h3 className="mb-5 text-xs font-semibold tracking-[0.22em] uppercase text-[var(--accent-soft)]">
                 Explore
               </h3>
-              <div className="grid gap-3.5 text-[0.98rem] text-white/80">
+              <div className="grid gap-1 text-[0.98rem] text-white/80">
                 {exploreLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="transition hover:text-[var(--accent-soft)]"
+                    className="flex min-h-11 items-center transition hover:text-[var(--accent-soft)]"
                   >
                     {link.label}
                   </Link>
@@ -87,12 +87,12 @@ export default function Footer() {
               <h3 className="mb-5 text-xs font-semibold tracking-[0.22em] uppercase text-[var(--accent-soft)]">
                 More
               </h3>
-              <div className="grid gap-3.5 text-[0.98rem] text-white/80">
+              <div className="grid gap-1 text-[0.98rem] text-white/80">
                 {moreLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="transition hover:text-[var(--accent-soft)]"
+                    className="flex min-h-11 items-center transition hover:text-[var(--accent-soft)]"
                   >
                     {link.label}
                   </Link>
