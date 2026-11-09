@@ -40,16 +40,16 @@ function AttractionRow({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,40,72,0.45)] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[rgba(6,40,72,0.12)]" />
       </div>
-      <div className="flex flex-col justify-center px-7 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
+      <div className="flex flex-col justify-center px-5 py-7 sm:px-10 sm:py-10 lg:px-12 lg:py-12">
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="rounded-full bg-[var(--accent-soft)] px-3.5 py-1 text-[0.68rem] font-bold tracking-[0.16em] text-[var(--accent)] uppercase">
             {place.tag}
           </span>
-          <span className="text-xs font-bold tracking-[0.14em] text-[var(--muted)] uppercase">
+          <span className="text-[0.65rem] font-bold tracking-[0.14em] text-[var(--muted)] uppercase sm:text-xs">
             {place.distance} from campus
           </span>
         </div>
-        <h3 className="display-font text-3xl font-bold text-[var(--primary)] sm:text-4xl">
+        <h3 className="display-font text-2xl font-bold text-[var(--primary)] sm:text-3xl md:text-4xl">
           {place.name}
         </h3>
         <div className="accent-rule mt-4" />
@@ -83,33 +83,33 @@ function IntroMosaic({
         description={description}
       />
 
-      <div className="grid h-full min-h-64 grid-cols-[1.15fr_0.85fr] gap-3">
-        <div className="relative overflow-hidden rounded-[22px]">
+      <div className="grid h-full min-h-56 grid-cols-1 gap-3 sm:min-h-64 sm:grid-cols-[1.15fr_0.85fr]">
+        <div className="relative aspect-[4/5] min-h-48 overflow-hidden rounded-[22px] sm:aspect-auto sm:min-h-0">
           <Image
             src={primary.src}
             alt={primary.alt}
             fill
             className="object-cover transition duration-700 ease-out hover:scale-105"
-            sizes="(max-width: 1024px) 55vw, 280px"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 280px"
           />
         </div>
-        <div className="grid gap-3">
-          <div className="relative min-h-28 overflow-hidden rounded-[22px]">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
+          <div className="relative min-h-28 overflow-hidden rounded-[22px] sm:min-h-28">
             <Image
               src={secondary.src}
               alt={secondary.alt}
               fill
               className="object-cover transition duration-700 ease-out hover:scale-105"
-              sizes="(max-width: 1024px) 40vw, 200px"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 40vw, 200px"
             />
           </div>
-          <div className="relative min-h-28 overflow-hidden rounded-[22px]">
+          <div className="relative min-h-28 overflow-hidden rounded-[22px] sm:min-h-28">
             <Image
               src={tertiary.src}
               alt={tertiary.alt}
               fill
               className="object-cover transition duration-700 ease-out hover:scale-105"
-              sizes="(max-width: 1024px) 40vw, 200px"
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 40vw, 200px"
             />
           </div>
         </div>

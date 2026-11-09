@@ -93,7 +93,7 @@ export default function Navbar() {
             spinOnRoute
             spinOnSections
           />
-          <BrandName className="whitespace-nowrap text-[16px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[17px]" />
+          <BrandName className="max-w-[42vw] truncate whitespace-nowrap text-[15px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:max-w-none sm:text-[17px]" />
         </Link>
 
         <nav className="hidden items-center justify-center gap-0.5 justify-self-center xl:flex">
@@ -164,7 +164,7 @@ export default function Navbar() {
             type="button"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-black/[0.05] xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-black/[0.05] xl:hidden"
             onClick={() => setOpen((value) => !value)}
           >
             <span className="relative block h-3.5 w-[18px]">
@@ -197,14 +197,14 @@ export default function Navbar() {
           WebkitBackdropFilter: "saturate(180%) blur(20px)",
         }}
       >
-        <nav className="mx-auto flex max-w-[1200px] flex-col px-5 py-2">
+        <nav className="mx-auto flex max-h-[calc(100dvh-4.5rem)] max-w-[1200px] flex-col overflow-y-auto overscroll-contain px-5 py-2">
           {navLinks.map((link) => {
             const active = isActive(pathname, link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`border-b border-black/[0.06] py-3.5 text-[17px] font-bold tracking-[-0.01em] last:border-b-0 ${
+                className={`flex min-h-11 items-center border-b border-black/[0.06] py-3.5 text-[16px] font-bold tracking-[-0.01em] last:border-b-0 sm:text-[17px] ${
                   active
                     ? "text-[#1d1d1f]"
                     : "text-[#1d1d1f]/[0.78]"
@@ -214,6 +214,13 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <Link
+            href="/registration"
+            className="mt-3 mb-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1d1d1f] px-4 py-3 text-[15px] font-bold text-white"
+            style={{ color: "#ffffff" }}
+          >
+            Register
+          </Link>
         </nav>
       </div>
     </header>

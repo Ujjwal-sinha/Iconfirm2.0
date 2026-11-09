@@ -21,9 +21,9 @@ const milestones: { label: string; value: ReactNode }[] = [
 
 export default function DecadeCelebration() {
   return (
-    <section className="pb-20">
+    <section className="pb-12 sm:pb-16 lg:pb-20">
       <div className="container-site">
-        <div className="relative isolate overflow-hidden rounded-[36px] bg-[var(--primary-deep)] text-white shadow-[0_28px_80px_rgba(6,40,72,0.28)]">
+        <div className="relative isolate overflow-hidden rounded-[28px] bg-[var(--primary-deep)] text-white shadow-[0_28px_80px_rgba(6,40,72,0.28)] sm:rounded-[36px]">
           <Image
             src="/images/campus-evening-web.jpg"
             alt=""
@@ -35,14 +35,14 @@ export default function DecadeCelebration() {
           <div className="absolute -right-16 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(184,134,11,0.28),transparent_68%)] blur-2xl" />
           <div className="absolute -left-10 bottom-0 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12),transparent_70%)] blur-xl" />
 
-          <div className="relative grid items-center gap-10 px-8 py-12 sm:px-10 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:px-14 lg:py-16">
+          <div className="relative grid items-center gap-8 px-5 py-10 sm:gap-10 sm:px-10 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:px-14 lg:py-16">
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/8 px-4 py-2 text-[0.68rem] font-bold tracking-[0.22em] text-[var(--accent-soft)] uppercase backdrop-blur-sm">
                 Department Milestone
               </div>
 
               <div className="mt-6 flex items-end justify-center gap-3 lg:justify-start">
-                <span className="display-font text-[7.5rem] leading-none font-semibold tracking-[-0.06em] text-white sm:text-[9rem]">
+                <span className="display-font text-[4.75rem] leading-none font-semibold tracking-[-0.06em] text-white sm:text-[7.5rem] lg:text-[9rem]">
                   10
                 </span>
                 <div className="mb-4 text-left">
@@ -83,7 +83,7 @@ export default function DecadeCelebration() {
                 advancing materials science worldwide.
               </p>
 
-              <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              <div className="mt-8 grid gap-3 md:grid-cols-3">
                 {milestones.map((item) => (
                   <div
                     key={item.label}

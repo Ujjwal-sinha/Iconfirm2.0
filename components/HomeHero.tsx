@@ -18,7 +18,7 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section className="relative isolate h-[calc(100svh-4.25rem)] max-h-[900px] min-h-[580px] overflow-hidden">
+    <section className="relative isolate min-h-[min(100svh-4.25rem,900px)] overflow-x-hidden py-8 sm:py-10 lg:py-12">
       {heroImages.map((src, i) => (
         <Image
           key={src}
@@ -35,24 +35,24 @@ export default function HomeHero() {
 
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,72,0.58)_0%,rgba(6,40,72,0.74)_45%,rgba(6,40,72,0.93)_100%)]" />
 
-      <div className="container-site relative flex h-full flex-col items-center justify-center gap-2 px-4 pt-8 pb-14 text-center text-white sm:gap-2.5 sm:pt-10 sm:pb-16">
-        <div className="animate-fade-up inline-flex max-w-full items-center gap-3 rounded-full border border-[rgba(184,134,11,0.45)] bg-[linear-gradient(135deg,rgba(184,134,11,0.22),rgba(255,255,255,0.08)_45%,rgba(184,134,11,0.14))] px-4 py-2 shadow-[0_0_28px_rgba(184,134,11,0.18)] backdrop-blur-md sm:gap-3.5 sm:px-5 sm:py-2.5">
-          <span className="display-font bg-[linear-gradient(180deg,#f4e8c4_0%,#d4af37_42%,#b8860b_100%)] bg-clip-text text-2xl leading-none font-bold text-transparent sm:text-3xl [filter:drop-shadow(0_1px_8px_rgba(184,134,11,0.55))]">
+      <div className="container-site relative flex min-h-[min(100svh-6rem,820px)] flex-col items-center justify-center gap-1.5 px-4 pt-6 pb-10 text-center text-white sm:gap-2.5 sm:pt-8 sm:pb-14">
+        <div className="animate-fade-up flex max-w-full flex-wrap items-center justify-center gap-3 rounded-full border border-[rgba(184,134,11,0.45)] bg-[linear-gradient(135deg,rgba(184,134,11,0.22),rgba(255,255,255,0.08)_45%,rgba(184,134,11,0.14))] px-3.5 py-2 shadow-[0_0_28px_rgba(184,134,11,0.18)] backdrop-blur-md sm:gap-3.5 sm:px-5 sm:py-2.5">
+          <span className="display-font bg-[linear-gradient(180deg,#f4e8c4_0%,#d4af37_42%,#b8860b_100%)] bg-clip-text text-xl leading-none font-bold text-transparent sm:text-3xl [filter:drop-shadow(0_1px_8px_rgba(184,134,11,0.55))]">
             10
           </span>
-          <span className="h-7 w-px bg-[linear-gradient(180deg,transparent,rgba(212,175,55,0.85),transparent)] sm:h-8" />
+          <span className="h-6 w-px bg-[linear-gradient(180deg,transparent,rgba(212,175,55,0.85),transparent)] sm:h-8" />
           <span className="text-left">
-            <span className="block text-[0.68rem] font-bold tracking-[0.2em] text-[#f4e8c4] uppercase sm:text-[0.75rem]">
+            <span className="block text-[0.65rem] font-bold tracking-[0.18em] text-[#f4e8c4] uppercase sm:text-[0.75rem] sm:tracking-[0.2em]">
               Years of MME
             </span>
-            <span className="mt-0.5 block text-[0.62rem] font-semibold tracking-[0.16em] text-white/75 uppercase sm:text-[0.68rem]">
+            <span className="mt-0.5 block text-[0.6rem] font-semibold tracking-[0.14em] text-white/75 uppercase sm:text-[0.68rem] sm:tracking-[0.16em]">
               Celebrating 2017–2027
             </span>
           </span>
         </div>
 
-        <div className="animate-fade-up flex items-center justify-center gap-3 sm:gap-3.5">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/40 sm:h-11 sm:w-11">
+        <div className="animate-fade-up flex max-w-full items-center justify-center gap-2.5 sm:gap-3.5">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/40 sm:h-11 sm:w-11">
             <Image
               src="/brand/iit-ropar.png"
               alt="Indian Institute of Technology Ropar"
@@ -62,11 +62,11 @@ export default function HomeHero() {
               priority
             />
           </div>
-          <div className="text-left">
-            <div className="text-[0.62rem] font-bold tracking-[0.18em] text-white/55 uppercase sm:text-[0.68rem]">
+          <div className="min-w-0 text-left">
+            <div className="text-[0.6rem] font-bold tracking-[0.16em] text-white/55 uppercase sm:text-[0.68rem] sm:tracking-[0.18em]">
               Host Institute
             </div>
-            <div className="mt-0.5 text-sm font-bold tracking-[-0.015em] text-white sm:text-[0.95rem]">
+            <div className="mt-0.5 text-balance text-sm font-bold tracking-[-0.015em] text-white sm:text-[0.95rem]">
               {site.institute}
             </div>
           </div>
@@ -78,26 +78,26 @@ export default function HomeHero() {
           size={480}
           priority
           spinOnRoute
-          className="animate-float h-[clamp(6.75rem,15vh,11rem)] w-[clamp(6.75rem,15vh,11rem)] object-contain"
+          className="animate-float h-[clamp(5.5rem,14vh,11rem)] w-[clamp(5.5rem,14vh,11rem)] object-contain"
         />
 
-        <p className="animate-fade-up delay-1 max-w-[24rem] text-[0.65rem] font-bold tracking-[0.18em] text-[var(--accent-soft)] uppercase sm:max-w-none sm:text-[0.72rem] sm:tracking-[0.2em]">
+        <p className="animate-fade-up delay-1 max-w-[20rem] text-[0.62rem] font-bold tracking-[0.14em] text-[var(--accent-soft)] uppercase sm:max-w-none sm:text-[0.72rem] sm:tracking-[0.2em]">
           Organised by {site.departmentShort}
         </p>
 
-        <h1 className="display-font animate-fade-up delay-1 text-[clamp(1.85rem,4.6vw,3.25rem)] font-bold tracking-tight">
+        <h1 className="display-font animate-fade-up delay-1 text-[clamp(1.7rem,5vw,3.25rem)] font-bold tracking-tight">
           <BrandName />
         </h1>
 
-        <p className="animate-fade-up delay-2 mx-auto max-w-3xl text-[clamp(0.9rem,1.4vw,1.08rem)] leading-7 text-white/90">
+        <p className="animate-fade-up delay-2 mx-auto max-w-3xl text-balance text-[clamp(0.88rem,2.4vw,1.08rem)] leading-7 text-white/90">
           {site.fullName}
         </p>
 
-        <div className="animate-fade-up delay-2 flex flex-wrap items-center justify-center gap-2 text-sm font-semibold sm:gap-2.5">
-          <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[var(--accent-soft)] backdrop-blur-sm">
+        <div className="animate-fade-up delay-2 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold sm:gap-2.5 sm:text-sm">
+          <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-[var(--accent-soft)] backdrop-blur-sm sm:px-3.5">
             {site.dates}
           </span>
-          <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-white/90 backdrop-blur-sm">
+          <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-white/90 backdrop-blur-sm sm:px-3.5">
             {site.venueShort}
           </span>
         </div>
@@ -106,7 +106,7 @@ export default function HomeHero() {
           {site.tagline}
         </p>
 
-        <div className="animate-fade-up delay-3 mt-0.5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-1 sm:gap-3">
+        <div className="animate-fade-up delay-3 mt-1 flex w-full max-w-md flex-col items-stretch justify-center gap-2.5 sm:mt-1.5 sm:max-w-none sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
           <CtaButton href="/registration">Register</CtaButton>
           <CtaButton href="/#themes" variant="secondary">
             Explore Themes

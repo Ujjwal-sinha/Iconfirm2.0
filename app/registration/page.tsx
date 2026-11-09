@@ -48,8 +48,8 @@ export default function RegistrationPage() {
           />
 
           <div className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-white shadow-[0_18px_50px_rgba(7,42,64,0.06)]">
-            <div className="overflow-x-auto">
-              <table className="min-w-full text-left">
+            <div className="overflow-x-auto [-webkit-overflow-scrolling:touch]">
+              <table className="w-full min-w-[28rem] text-left">
                 <thead className="bg-[var(--primary)] text-white">
                   <tr>
                     <th className="px-5 py-4 text-sm font-semibold">Category</th>

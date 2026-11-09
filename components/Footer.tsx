@@ -99,13 +99,13 @@ export default function Footer() {
                 ))}
               </div>
 
-              <div className="mt-8 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                <p className="block">{site.email}</p>
+              <div className="mt-8 space-y-1 border-t border-white/10 pt-6 text-sm text-white/70">
+                <p className="break-all py-2">{site.email}</p>
                 <a
                   href={site.deptWebsite}
                   target="_blank"
                   rel="noreferrer"
-                  className="block transition hover:text-[var(--accent-soft)]"
+                  className="block min-h-11 break-all py-2 transition hover:text-[var(--accent-soft)]"
                 >
                   {site.deptWebsite}
                 </a>
@@ -113,8 +113,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="mt-14 border-t border-white/10 pt-6 text-center text-sm text-white/55">
-            <p>
+          <div className="mt-14 border-t border-white/10 px-2 pt-6 text-center text-sm text-white/55">
+            <p className="text-pretty">
               © 2027 <BrandName /> | {site.institute}
             </p>
             <p className="mt-2">
