@@ -17,7 +17,7 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section className="relative isolate min-h-[min(100svh,920px)] overflow-hidden">
+    <section className="relative isolate min-h-[min(100svh,880px)] overflow-hidden">
       {heroImages.map((src, i) => (
         <Image
           key={src}
@@ -32,25 +32,36 @@ export default function HomeHero() {
         />
       ))}
 
-      <div className="absolute inset-0 bg-gradient-to-b from-[rgba(6,40,72,0.52)] via-[rgba(6,40,72,0.72)] to-[rgba(6,40,72,0.94)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,72,0.55)_0%,rgba(6,40,72,0.72)_42%,rgba(6,40,72,0.92)_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[rgba(6,40,72,0.55)] to-transparent" />
 
-      <div className="container-site relative flex min-h-[min(100svh,920px)] flex-col items-center justify-start pt-8 pb-14 text-center text-white sm:pt-10 sm:pb-16">
-        <div className="animate-fade-up mb-4 flex items-center justify-center gap-3.5 sm:mb-5 sm:gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/40 sm:h-14 sm:w-14">
+      <div className="container-site relative flex min-h-[min(100svh,880px)] flex-col items-center justify-center px-4 py-16 text-center text-white sm:py-20">
+        <div className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 backdrop-blur-md sm:gap-3 sm:px-5">
+          <span className="display-font text-lg font-bold text-[var(--accent-soft)] sm:text-xl">
+            10
+          </span>
+          <span className="h-4 w-px bg-white/25" />
+          <span className="text-[0.72rem] font-bold tracking-[0.16em] text-white uppercase sm:text-xs">
+            Years of MME · Celebrating 2017–2027
+          </span>
+        </div>
+
+        <div className="animate-fade-up mb-5 flex items-center justify-center gap-3 sm:mb-6 sm:gap-3.5">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/35 sm:h-12 sm:w-12">
             <Image
               src="/brand/iit-ropar.png"
               alt="Indian Institute of Technology Ropar"
-              width={112}
-              height={112}
+              width={96}
+              height={96}
               className="h-[86%] w-[86%] object-contain"
               priority
             />
           </div>
           <div className="text-left">
-            <div className="text-[0.65rem] font-semibold tracking-[0.2em] uppercase text-white/55">
+            <div className="text-[0.62rem] font-bold tracking-[0.2em] text-white/55 uppercase">
               Host Institute
             </div>
-            <div className="mt-0.5 text-sm font-semibold tracking-[-0.015em] text-white sm:text-[0.95rem]">
+            <div className="mt-0.5 text-sm font-semibold tracking-[-0.015em] text-white">
               {site.institute}
             </div>
           </div>
@@ -59,39 +70,44 @@ export default function HomeHero() {
         <BrandLogo
           src="/brand/iconfirm-hero.png"
           alt={site.shortName}
-          size={520}
+          size={420}
           priority
           spinOnRoute
-          className="animate-float mb-4 h-32 w-32 object-contain sm:mb-5 sm:h-40 sm:w-40 md:h-44 md:w-44"
+          className="animate-float mb-5 h-28 w-28 object-contain sm:mb-6 sm:h-36 sm:w-36 md:h-40 md:w-40"
         />
 
-        <p className="animate-fade-up delay-1 mb-2 text-xs font-semibold tracking-[0.24em] uppercase text-[var(--accent-soft)]">
+        <p className="animate-fade-up delay-1 mb-3 text-[0.7rem] font-bold tracking-[0.22em] text-[var(--accent-soft)] uppercase sm:text-xs">
           Organised by {site.departmentShort}
         </p>
 
-        <h1 className="display-font animate-fade-up delay-1 max-w-5xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+        <h1 className="display-font animate-fade-up delay-1 max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
           {site.shortName}
         </h1>
 
-        <p className="animate-fade-up delay-2 mt-3 max-w-3xl text-lg leading-7 text-white/90 sm:text-xl sm:leading-8">
+        <p className="animate-fade-up delay-2 mx-auto mt-4 max-w-3xl text-base leading-7 text-white/88 sm:text-lg sm:leading-8">
           {site.fullName}
         </p>
 
-        <p className="animate-fade-up delay-2 mt-2 text-base font-semibold text-[var(--accent-soft)] sm:text-lg">
-          {site.dates} · {site.venue}
-        </p>
+        <div className="animate-fade-up delay-2 mt-5 flex flex-wrap items-center justify-center gap-2.5 text-sm font-semibold sm:gap-3 sm:text-base">
+          <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[var(--accent-soft)] backdrop-blur-sm">
+            {site.dates}
+          </span>
+          <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-white/90 backdrop-blur-sm">
+            {site.venueShort}
+          </span>
+        </div>
 
-        <p className="animate-fade-up delay-3 mt-3 max-w-2xl text-base leading-7 text-white/75 sm:text-lg sm:leading-8">
+        <p className="animate-fade-up delay-3 mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/72 sm:text-base sm:leading-8">
           {site.tagline}
         </p>
 
-        <div className="animate-fade-up delay-3 mt-6 flex flex-wrap items-center justify-center gap-3">
-          <CtaButton href="/#themes">Explore Conference Themes</CtaButton>
-          <CtaButton href="/sponsorships" variant="ghost">
-            Sponsorship Opportunities
+        <div className="animate-fade-up delay-3 mt-8 flex flex-wrap items-center justify-center gap-3">
+          <CtaButton href="/#themes">Explore Themes</CtaButton>
+          <CtaButton href="/registration" variant="secondary">
+            Register
           </CtaButton>
-          <CtaButton href="/contact" variant="secondary">
-            Contact Us
+          <CtaButton href="/sponsorships" variant="ghost">
+            Sponsor
           </CtaButton>
         </div>
       </div>
