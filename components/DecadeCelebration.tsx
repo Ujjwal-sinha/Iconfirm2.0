@@ -1,9 +1,10 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import BrandName from "@/components/BrandName";
 import CtaButton from "@/components/CtaButton";
 import { site } from "@/lib/content";
 
-const milestones = [
+const milestones: { label: string; value: ReactNode }[] = [
   {
     label: "Established",
     value: "Nov 2017",
@@ -14,7 +15,7 @@ const milestones = [
   },
   {
     label: "Celebrated at",
-    value: "brand",
+    value: <BrandName />,
   },
 ];
 
@@ -92,7 +93,7 @@ export default function DecadeCelebration() {
                       {item.label}
                     </div>
                     <div className="mt-2 text-lg font-semibold text-white">
-                      {item.value === "brand" ? <BrandName /> : item.value}
+                      {item.value}
                     </div>
                   </div>
                 ))}
