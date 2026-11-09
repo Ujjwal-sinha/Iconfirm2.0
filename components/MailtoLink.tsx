@@ -18,13 +18,13 @@ export default function MailtoLink({
   const params = new URLSearchParams({
     view: "cm",
     fs: "1",
+    tf: "cm",
     to: email,
     su: subject,
   });
 
-  // Direct Gmail compose URL — opens a draft in the browser reliably.
-  // mailto: alone often does nothing when no desktop mail app is configured.
-  const href = `https://mail.google.com/mail/?${params.toString()}`;
+  // Opens a Gmail compose draft in a new tab (works even without a desktop mail app).
+  const href = `https://mail.google.com/mail/u/0/?${params.toString()}`;
 
   return (
     <a
