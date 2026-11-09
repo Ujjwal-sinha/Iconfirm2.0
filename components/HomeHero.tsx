@@ -74,10 +74,10 @@ export default function HomeHero() {
         <BrandLogo
           src="/brand/iconfirm-hero.png"
           alt={site.shortName}
-          size={340}
+          size={560}
           priority
           spinOnRoute
-          className="animate-float mb-3 h-24 w-24 object-contain sm:mb-4 sm:h-32 sm:w-32 md:h-36 md:w-36"
+          className="animate-float mb-3 h-36 w-36 object-contain sm:mb-4 sm:h-44 sm:w-44 md:h-52 md:w-52"
         />
 
         <p className="animate-fade-up delay-1 mb-2 max-w-[24rem] text-[0.68rem] font-bold tracking-[0.18em] text-[var(--accent-soft)] uppercase sm:mb-2.5 sm:max-w-none sm:text-xs sm:tracking-[0.2em]">
