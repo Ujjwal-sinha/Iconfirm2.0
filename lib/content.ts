@@ -1,4 +1,5 @@
 export const site = {
+  brand: "iConFIRM",
   shortName: "iConFIRM 2.0",
   fullName:
     "2nd International Conference on Fundamental and Industrial Research in Materials",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import BrandLogo from "@/components/BrandLogo";
+import BrandName from "@/components/BrandName";
 import { navLinks, site } from "@/lib/content";
 
 const primaryLinks = [
