@@ -35,7 +35,7 @@ export default function HomeHero() {
 
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,72,0.58)_0%,rgba(6,40,72,0.74)_45%,rgba(6,40,72,0.93)_100%)]" />
 
-      <div className="container-site relative flex h-full flex-col items-center justify-center gap-2.5 px-4 py-5 text-center text-white sm:gap-3 sm:py-6">
+      <div className="container-site relative flex h-full flex-col items-center justify-center gap-2 px-4 pt-8 pb-14 text-center text-white sm:gap-2.5 sm:pt-10 sm:pb-16">
         <div className="animate-fade-up inline-flex max-w-full items-center gap-3 rounded-full border border-[rgba(184,134,11,0.45)] bg-[linear-gradient(135deg,rgba(184,134,11,0.22),rgba(255,255,255,0.08)_45%,rgba(184,134,11,0.14))] px-4 py-2 shadow-[0_0_28px_rgba(184,134,11,0.18)] backdrop-blur-md sm:gap-3.5 sm:px-5 sm:py-2.5">
           <span className="display-font bg-[linear-gradient(180deg,#f4e8c4_0%,#d4af37_42%,#b8860b_100%)] bg-clip-text text-2xl leading-none font-bold text-transparent sm:text-3xl [filter:drop-shadow(0_1px_8px_rgba(184,134,11,0.55))]">
             10
@@ -78,18 +78,18 @@ export default function HomeHero() {
           size={480}
           priority
           spinOnRoute
-          className="animate-float h-[clamp(7.5rem,18vh,12.5rem)] w-[clamp(7.5rem,18vh,12.5rem)] object-contain"
+          className="animate-float h-[clamp(6.75rem,15vh,11rem)] w-[clamp(6.75rem,15vh,11rem)] object-contain"
         />
 
         <p className="animate-fade-up delay-1 max-w-[24rem] text-[0.65rem] font-bold tracking-[0.18em] text-[var(--accent-soft)] uppercase sm:max-w-none sm:text-[0.72rem] sm:tracking-[0.2em]">
           Organised by {site.departmentShort}
         </p>
 
-        <h1 className="display-font animate-fade-up delay-1 text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-tight">
+        <h1 className="display-font animate-fade-up delay-1 text-[clamp(1.85rem,4.6vw,3.25rem)] font-bold tracking-tight">
           <BrandName />
         </h1>
 
-        <p className="animate-fade-up delay-2 mx-auto max-w-3xl text-[clamp(0.92rem,1.5vw,1.125rem)] leading-7 text-white/90">
+        <p className="animate-fade-up delay-2 mx-auto max-w-3xl text-[clamp(0.9rem,1.4vw,1.08rem)] leading-7 text-white/90">
           {site.fullName}
         </p>
 
@@ -102,11 +102,11 @@ export default function HomeHero() {
           </span>
         </div>
 
-        <p className="animate-fade-up delay-3 mx-auto hidden max-w-2xl text-[0.95rem] leading-7 text-white/72 md:block">
+        <p className="animate-fade-up delay-3 mx-auto hidden max-w-2xl text-[0.92rem] leading-7 text-white/72 lg:block">
           {site.tagline}
         </p>
 
-        <div className="animate-fade-up delay-3 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <div className="animate-fade-up delay-3 mt-0.5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-1 sm:gap-3">
           <CtaButton href="/registration">Register</CtaButton>
           <CtaButton href="/#themes" variant="secondary">
             Explore Themes
