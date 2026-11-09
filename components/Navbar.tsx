@@ -93,7 +93,7 @@ export default function Navbar() {
             spinOnRoute
             spinOnSections
           />
-          <BrandName className="text-[16px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[17px]" />
+          <BrandName className="whitespace-nowrap text-[16px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[17px]" />
 
         </Link>
 
