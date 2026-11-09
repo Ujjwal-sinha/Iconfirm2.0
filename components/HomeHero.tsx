@@ -18,7 +18,7 @@ export default function HomeHero() {
   }, []);
 
   return (
-    <section className="relative isolate min-h-[min(100svh-4.25rem,900px)] overflow-x-hidden py-8 sm:py-10 lg:py-12">
+    <section className="relative isolate min-h-[min(100svh-4.25rem,900px)] overflow-x-hidden">
       {heroImages.map((src, i) => (
         <Image
           key={src}
@@ -35,7 +35,7 @@ export default function HomeHero() {
 
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,72,0.58)_0%,rgba(6,40,72,0.74)_45%,rgba(6,40,72,0.93)_100%)]" />
 
-      <div className="container-site relative flex min-h-[min(100svh-6rem,820px)] flex-col items-center justify-center gap-1.5 px-4 pt-6 pb-10 text-center text-white sm:gap-2.5 sm:pt-8 sm:pb-14">
+      <div className="container-site relative flex min-h-[min(100svh-4.25rem,900px)] flex-col items-center justify-start gap-1.5 px-4 pt-4 pb-10 text-center text-white sm:gap-2.5 sm:pt-5 sm:pb-12 lg:pt-6">
         <div className="animate-fade-up flex max-w-full flex-wrap items-center justify-center gap-3 rounded-full border border-[rgba(184,134,11,0.45)] bg-[linear-gradient(135deg,rgba(184,134,11,0.22),rgba(255,255,255,0.08)_45%,rgba(184,134,11,0.14))] px-3.5 py-2 shadow-[0_0_28px_rgba(184,134,11,0.18)] backdrop-blur-md sm:gap-3.5 sm:px-5 sm:py-2.5">
           <span className="display-font bg-[linear-gradient(180deg,#f4e8c4_0%,#d4af37_42%,#b8860b_100%)] bg-clip-text text-xl leading-none font-bold text-transparent sm:text-3xl [filter:drop-shadow(0_1px_8px_rgba(184,134,11,0.55))]">
             10
