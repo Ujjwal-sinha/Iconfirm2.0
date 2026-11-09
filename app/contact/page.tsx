@@ -97,7 +97,10 @@ export default function ContactPage() {
                 latest information.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <CtaButton href={`mailto:${site.email}`} variant="secondary" external>
+                <CtaButton
+                  href={`mailto:${site.email}?subject=${encodeURIComponent(`${site.shortName} Enquiry`)}`}
+                  variant="secondary"
+                >
                   Email Organisers
                 </CtaButton>
                 <CtaButton href="/sponsorships" variant="ghost">

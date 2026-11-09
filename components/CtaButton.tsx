@@ -24,12 +24,14 @@ export default function CtaButton({
 
   const className = `inline-flex w-full items-center justify-center rounded-xl px-6 py-3 text-base font-bold tracking-wide transition sm:w-auto ${classes}`;
 
-  if (external || href.startsWith("mailto:")) {
+  const isMail = href.startsWith("mailto:");
+
+  if (external || isMail) {
     return (
       <a
         href={href}
-        target={external ? "_blank" : undefined}
-        rel={external ? "noreferrer" : undefined}
+        target={external && !isMail ? "_blank" : undefined}
+        rel={external && !isMail ? "noreferrer" : undefined}
         className={className}
       >
         {children}
