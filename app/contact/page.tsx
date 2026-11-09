@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CtaButton from "@/components/CtaButton";
+import MailtoLink from "@/components/MailtoLink";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import { site } from "@/lib/content";
@@ -43,12 +44,12 @@ export default function ContactPage() {
               <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--accent)]">
                 Email
               </div>
-              <a
-                href={`mailto:${site.email}`}
+              <MailtoLink
+                subject={`${site.shortName} Enquiry`}
                 className="mt-4 block text-lg font-semibold text-[var(--primary)]"
               >
                 {site.email}
-              </a>
+              </MailtoLink>
               <p className="mt-2 text-sm text-[var(--muted)]">
                 For all conference communications
               </p>
@@ -97,12 +98,9 @@ export default function ContactPage() {
                 latest information.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <CtaButton
-                  href={`mailto:${site.email}?subject=${encodeURIComponent(`${site.shortName} Enquiry`)}`}
-                  variant="secondary"
-                >
+                <MailtoLink className="inline-flex w-full items-center justify-center rounded-xl bg-white px-6 py-3 text-base font-bold tracking-wide text-[var(--primary)] transition hover:bg-[var(--accent-soft)] sm:w-auto">
                   Email Organisers
-                </CtaButton>
+                </MailtoLink>
                 <CtaButton href="/sponsorships" variant="ghost">
                   Sponsorship Enquiries
                 </CtaButton>

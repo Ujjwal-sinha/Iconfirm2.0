@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CtaButton from "@/components/CtaButton";
+import MailtoLink from "@/components/MailtoLink";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
 import SponsorPackages from "@/components/SponsorPackages";
@@ -46,9 +47,12 @@ export default function SponsorshipsPage() {
                   <p>{site.departmentShort}</p>
                   <p>{site.institute}</p>
                   <p>Rupnagar, Punjab, India</p>
-                  <a href={`mailto:${site.email}`} className="block hover:text-white">
+                  <MailtoLink
+                    subject={`${site.shortName} Sponsorship Enquiry`}
+                    className="block hover:text-white"
+                  >
                     Email: {site.email}
-                  </a>
+                  </MailtoLink>
                   <a
                     href={site.deptWebsite}
                     target="_blank"
@@ -59,7 +63,10 @@ export default function SponsorshipsPage() {
                   </a>
                 </div>
                 <div className="mt-8">
-                  <CtaButton href={`mailto:${site.email}`} variant="secondary">
+                  <CtaButton
+                    href={`mailto:${site.email}?subject=${encodeURIComponent(`${site.shortName} Sponsorship Enquiry`)}`}
+                    variant="secondary"
+                  >
                     Sponsorship Enquiries
                   </CtaButton>
                 </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MailtoLink from "@/components/MailtoLink";
 
 type CtaButtonProps = {
   href: string;
@@ -24,14 +25,25 @@ export default function CtaButton({
 
   const className = `inline-flex w-full items-center justify-center rounded-xl px-6 py-3 text-base font-bold tracking-wide transition sm:w-auto ${classes}`;
 
-  const isMail = href.startsWith("mailto:");
+  if (href.startsWith("mailto:")) {
+    const raw = href.slice("mailto:".length);
+    const [emailPart, query = ""] = raw.split("?");
+    const email = decodeURIComponent(emailPart);
+    const subject = new URLSearchParams(query).get("subject") || undefined;
 
-  if (external || isMail) {
+    return (
+      <MailtoLink email={email} subject={subject} className={className}>
+        {children}
+      </MailtoLink>
+    );
+  }
+
+  if (external) {
     return (
       <a
         href={href}
-        target={external && !isMail ? "_blank" : undefined}
-        rel={external && !isMail ? "noreferrer" : undefined}
+        target="_blank"
+        rel="noreferrer"
         className={className}
       >
         {children}

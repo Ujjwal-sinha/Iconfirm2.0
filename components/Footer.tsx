@@ -1,6 +1,7 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import BrandName from "@/components/BrandName";
+import MailtoLink from "@/components/MailtoLink";
 import { navLinks, site } from "@/lib/content";
 
 export default function Footer() {
@@ -100,12 +101,9 @@ export default function Footer() {
               </div>
 
               <div className="mt-8 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                <a
-                  href={`mailto:${site.email}`}
-                  className="block transition hover:text-[var(--accent-soft)]"
-                >
+                <MailtoLink className="block transition hover:text-[var(--accent-soft)]">
                   {site.email}
-                </a>
+                </MailtoLink>
                 <a
                   href={site.deptWebsite}
                   target="_blank"
