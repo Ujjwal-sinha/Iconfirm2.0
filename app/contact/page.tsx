@@ -26,7 +26,7 @@ export default function ContactPage() {
             description="Reach the organising team at the Department of Metallurgical and Materials Engineering, IIT Ropar."
           />
 
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <article className="surface-card rounded-[28px] p-6 shadow-[0_18px_50px_rgba(7,42,64,0.06)]">
               <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--accent)]">
                 Conference Venue
@@ -71,7 +71,7 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-10 grid gap-5 lg:grid-cols-2">
-            <article className="rounded-[28px] border border-[var(--line)] bg-white p-8">
+            <article className="rounded-[28px] border border-[var(--line)] bg-white p-5 sm:p-8">
               <h3 className="display-font text-2xl text-[var(--primary)]">
                 Organising Department
               </h3>
@@ -87,7 +87,7 @@ export default function ContactPage() {
               </p>
             </article>
 
-            <article className="rounded-[28px] bg-[var(--primary)] p-8 text-white">
+            <article className="rounded-[28px] bg-[var(--primary)] p-5 text-white sm:p-8">
               <h3 className="display-font text-2xl">Need Assistance?</h3>
               <p className="mt-4 text-sm leading-7 text-white/80">
                 For registration, sponsorship, and general queries, write to the

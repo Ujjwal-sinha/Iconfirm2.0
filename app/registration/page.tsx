@@ -87,7 +87,7 @@ export default function RegistrationPage() {
 
           <div className="mt-16">
             <SectionHeading eyebrow="Why Register" title="Registration Benefits" />
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {benefits.map((item) => (
                 <article
                   key={item.title}
@@ -106,7 +106,7 @@ export default function RegistrationPage() {
 
           <div className="mt-16">
             <SectionHeading eyebrow="Process" title="How to Register" />
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step, index) => (
                 <div
                   key={step}

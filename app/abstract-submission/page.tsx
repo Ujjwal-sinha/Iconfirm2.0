@@ -128,7 +128,7 @@ export default function AbstractSubmissionPage() {
 
           <div className="mt-12">
             <SectionHeading eyebrow="Process" title="Submission Workflow" />
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+            <div className="grid gap-4 grid-cols-2 md:grid-cols-3 2xl:grid-cols-6">
               {workflow.map((step, index) => (
                 <div
                   key={step}

@@ -82,7 +82,7 @@ export default function VenueTravelPage() {
               title="Accommodation Facilities"
               description="Comfortable accommodation options are available for delegates and invited speakers during the symposium."
             />
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {stay.map((item) => (
                 <article
                   key={item.title}
@@ -105,7 +105,7 @@ export default function VenueTravelPage() {
               title="Travel Information"
               description="IIT Ropar is well connected by air, rail, and road networks from major cities across India."
             />
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {travel.map((item) => (
                 <article
                   key={item.title}
