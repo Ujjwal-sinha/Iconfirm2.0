@@ -35,13 +35,18 @@ export default function HomeHero() {
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,72,0.58)_0%,rgba(6,40,72,0.74)_45%,rgba(6,40,72,0.93)_100%)]" />
 
       <div className="container-site relative flex h-full flex-col items-center justify-center px-4 py-6 text-center text-white sm:py-8">
-        <div className="animate-fade-up mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-white/15 bg-white/10 px-4 py-2 backdrop-blur-md sm:mb-5 sm:px-5">
-          <span className="display-font text-lg font-bold text-[var(--accent)] sm:text-xl [text-shadow:0_0_18px_rgba(184,134,11,0.45)]">
+        <div className="animate-fade-up mb-4 inline-flex max-w-full items-center gap-3 rounded-full border border-[rgba(184,134,11,0.45)] bg-[linear-gradient(135deg,rgba(184,134,11,0.22),rgba(255,255,255,0.08)_45%,rgba(184,134,11,0.14))] px-4 py-2 shadow-[0_0_28px_rgba(184,134,11,0.18)] backdrop-blur-md sm:mb-5 sm:gap-3.5 sm:px-5 sm:py-2.5">
+          <span className="display-font bg-[linear-gradient(180deg,#f4e8c4_0%,#d4af37_42%,#b8860b_100%)] bg-clip-text text-2xl leading-none font-bold text-transparent sm:text-3xl [filter:drop-shadow(0_1px_8px_rgba(184,134,11,0.55))]">
             10
           </span>
-          <span className="hidden h-4 w-px bg-white/25 sm:block" />
-          <span className="text-[0.72rem] font-bold tracking-[0.14em] text-white uppercase sm:text-xs sm:tracking-[0.16em]">
-            Years of MME · 2017–2027
+          <span className="h-7 w-px bg-[linear-gradient(180deg,transparent,rgba(212,175,55,0.85),transparent)] sm:h-8" />
+          <span className="text-left">
+            <span className="block text-[0.68rem] font-bold tracking-[0.2em] text-[#f4e8c4] uppercase sm:text-[0.75rem]">
+              Years of MME
+            </span>
+            <span className="mt-0.5 block text-[0.62rem] font-semibold tracking-[0.16em] text-white/75 uppercase sm:text-[0.68rem]">
+              Celebrating 2017–2027
+            </span>
           </span>
         </div>
 
