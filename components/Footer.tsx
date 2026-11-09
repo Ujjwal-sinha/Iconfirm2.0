@@ -100,9 +100,7 @@ export default function Footer() {
               </div>
 
               <div className="mt-8 space-y-2 border-t border-white/10 pt-6 text-sm text-white/70">
-                <MailtoLink className="block transition hover:text-[var(--accent-soft)]">
-                  {site.email}
-                </MailtoLink>
+                <p className="block">{site.email}</p>
                 <a
                   href={site.deptWebsite}
                   target="_blank"
