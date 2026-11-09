@@ -90,8 +90,8 @@ export default function HomeHero() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute right-4 bottom-4 z-10 sm:right-6 sm:bottom-5 lg:right-8 lg:bottom-6">
-        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-white shadow-[0_10px_30px_rgba(6,40,72,0.25)] backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-3">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center px-4 pb-4 sm:pb-5 lg:pb-6">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-2.5 text-white shadow-[0_10px_30px_rgba(6,40,72,0.25)] backdrop-blur-md sm:gap-3.5 sm:px-5 sm:py-3">
           <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/40 sm:h-12 sm:w-12">
             <Image
               src="/brand/iit-ropar.png"
