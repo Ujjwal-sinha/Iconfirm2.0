@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { site } from "@/lib/content";
 import { LOGO_SPIN_EVENT } from "@/lib/logoSpin";
 
 type BrandLogoProps = {
@@ -83,7 +84,7 @@ export default function BrandLogo({
     >
       <Image
         src={src}
-        alt={alt}
+        alt={alt ?? `${site.shortName} logo`}
         width={size}
         height={size}
         priority={priority}

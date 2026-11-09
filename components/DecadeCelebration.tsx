@@ -1,4 +1,5 @@
 import Image from "next/image";
+import BrandName from "@/components/BrandName";
 import CtaButton from "@/components/CtaButton";
 import { site } from "@/lib/content";
 
@@ -13,7 +14,7 @@ const milestones = [
   },
   {
     label: "Celebrated at",
-    value: site.shortName,
+    value: "brand",
   },
 ];
 

@@ -1,3 +1,5 @@
+import { site } from "@/lib/content";
+
 type SectionHeadingProps = {
   eyebrow?: string;
   title: string;
@@ -13,7 +15,9 @@ export default function SectionHeading({
   align = "center",
   light = false,
 }: SectionHeadingProps) {
-  const preserveBrandCase = Boolean(eyebrow?.includes("iConFIRM"));
+  const preserveBrandCase = Boolean(
+    eyebrow?.includes(site.brand) || eyebrow?.includes(site.shortName),
+  );
 
   return (
     <div className={`mb-10 ${align === "center" ? "text-center" : "text-left"}`}>
