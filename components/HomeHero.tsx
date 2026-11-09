@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { heroImages, site } from "@/lib/content";
 import BrandLogo from "./BrandLogo";
+import BrandName from "./BrandName";
 import CtaButton from "./CtaButton";
 
 export default function HomeHero() {
@@ -85,7 +86,7 @@ export default function HomeHero() {
         </p>
 
         <h1 className="display-font animate-fade-up delay-1 text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-tight">
-          {site.shortName}
+          <BrandName />
         </h1>
 
         <p className="animate-fade-up delay-2 mx-auto max-w-3xl text-[clamp(0.92rem,1.5vw,1.125rem)] leading-7 text-white/90">

@@ -93,9 +93,8 @@ export default function Navbar() {
             spinOnRoute
             spinOnSections
           />
-          <span className="text-[16px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[17px]">
-            {site.shortName}
-          </span>
+          <BrandName className="text-[16px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[17px]" />
+
         </Link>
 
         <nav className="hidden items-center justify-center gap-1 xl:flex">

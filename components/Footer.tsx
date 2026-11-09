@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import BrandName from "@/components/BrandName";
 import { navLinks, site } from "@/lib/content";
 
 export default function Footer() {
@@ -40,9 +41,8 @@ export default function Footer() {
                   className="h-12 w-12 rounded-xl bg-white object-contain sm:h-14 sm:w-14"
                 />
                 <div>
-                  <div className="display-font text-2xl font-semibold tracking-[-0.02em] sm:text-3xl">
-                    {site.shortName}
-                  </div>
+                  <BrandName className="display-font text-2xl font-semibold tracking-[-0.02em] sm:text-3xl" />
+
                   <div className="mt-1 text-sm text-white/65">{site.dates}</div>
                 </div>
               </div>
@@ -119,7 +119,9 @@ export default function Footer() {
           </div>
 
           <div className="mt-14 border-t border-white/10 pt-6 text-center text-sm text-white/55">
-            <p>© 2027 {site.shortName} | {site.institute}</p>
+            <p>
+              © 2027 <BrandName /> | {site.institute}
+            </p>
             <p className="mt-2">
               Built by{" "}
               <a

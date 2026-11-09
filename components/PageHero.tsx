@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { site } from "@/lib/content";
+import BrandName from "@/components/BrandName";
 
 type PageHeroProps = {
   title: string;
@@ -26,7 +26,7 @@ export default function PageHero({
       <div className="container-site relative py-20 sm:py-24">
         <div className="max-w-3xl animate-fade-up">
           <div className="mb-3 text-sm font-bold tracking-[0.12em] text-[var(--accent-soft)]">
-            {site.shortName}
+            <BrandName />
             <span className="tracking-[0.24em] uppercase"> · IIT Ropar</span>
           </div>
           <h1 className="display-font text-4xl font-bold text-white sm:text-5xl md:text-6xl">
