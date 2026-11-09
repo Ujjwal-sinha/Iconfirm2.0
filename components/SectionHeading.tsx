@@ -13,13 +13,17 @@ export default function SectionHeading({
   align = "center",
   light = false,
 }: SectionHeadingProps) {
+  const preserveBrandCase = Boolean(eyebrow?.includes("iConFIRM"));
+
   return (
     <div className={`mb-10 ${align === "center" ? "text-center" : "text-left"}`}>
       {eyebrow ? (
         <div
-          className={`mb-3 text-sm font-bold tracking-[0.22em] uppercase ${
-            light ? "text-white/70" : "text-[var(--accent)]"
-          }`}
+          className={`mb-3 text-sm font-bold ${
+            preserveBrandCase
+              ? "tracking-[0.12em] normal-case"
+              : "tracking-[0.22em] uppercase"
+          } ${light ? "text-white/70" : "text-[var(--accent)]"}`}
         >
           {eyebrow}
         </div>
