@@ -93,7 +93,7 @@ export default function Navbar() {
             spinOnRoute
             spinOnSections
           />
-          <BrandName className="whitespace-nowrap text-[15px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[16px]" />
+          <BrandName className="whitespace-nowrap text-[16px] font-bold leading-none tracking-[-0.02em] text-[#1d1d1f] sm:text-[17px]" />
         </Link>
 
         <nav className="hidden items-center justify-center gap-0.5 justify-self-center xl:flex">
@@ -103,7 +103,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`rounded-full px-2.5 py-2 text-[14px] font-bold tracking-[-0.01em] transition-colors 2xl:px-3 ${
+                className={`rounded-full px-2.5 py-2 text-[15px] font-bold tracking-[-0.01em] transition-colors 2xl:px-3 2xl:text-[16px] ${
                   active
                     ? "bg-black/[0.06] text-[#1d1d1f]"
                     : "text-[#1d1d1f]/[0.82] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
@@ -119,7 +119,7 @@ export default function Navbar() {
               type="button"
               aria-expanded={moreOpen}
               onClick={() => setMoreOpen((value) => !value)}
-              className={`rounded-full px-2.5 py-2 text-[14px] font-bold tracking-[-0.01em] transition-colors 2xl:px-3 ${
+              className={`rounded-full px-2.5 py-2 text-[15px] font-bold tracking-[-0.01em] transition-colors 2xl:px-3 2xl:text-[16px] ${
                 moreOpen || moreActive
                   ? "bg-black/[0.06] text-[#1d1d1f]"
                   : "text-[#1d1d1f]/[0.82] hover:bg-black/[0.04] hover:text-[#1d1d1f]"
@@ -136,7 +136,7 @@ export default function Navbar() {
                     <Link
                       key={link.href}
                       href={link.href}
-                      className={`block rounded-xl px-3.5 py-2.5 text-[14px] font-bold transition-colors ${
+                      className={`block rounded-xl px-3.5 py-2.5 text-[15px] font-bold transition-colors ${
                         active
                           ? "bg-black/[0.06] text-[#1d1d1f]"
                           : "text-[#1d1d1f]/[0.82] hover:bg-black/[0.04]"
@@ -154,7 +154,7 @@ export default function Navbar() {
         <div className="relative z-20 flex items-center justify-end justify-self-end gap-2">
           <Link
             href="/registration"
-            className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[14px] font-bold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
+            className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[15px] font-bold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
             style={{ color: "#ffffff" }}
           >
             Register
@@ -204,10 +204,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`border-b border-black/[0.06] py-3.5 text-[16px] tracking-[-0.01em] last:border-b-0 ${
+                className={`border-b border-black/[0.06] py-3.5 text-[17px] font-bold tracking-[-0.01em] last:border-b-0 ${
                   active
-                    ? "font-semibold text-[#1d1d1f]"
-                    : "font-medium text-[#1d1d1f]/[0.78]"
+                    ? "text-[#1d1d1f]"
+                    : "text-[#1d1d1f]/[0.78]"
                 }`}
               >
                 {link.label}
