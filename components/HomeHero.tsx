@@ -34,73 +34,52 @@ export default function HomeHero() {
 
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,72,0.58)_0%,rgba(6,40,72,0.74)_45%,rgba(6,40,72,0.93)_100%)]" />
 
-      <div className="container-site relative flex h-full flex-col items-center justify-center px-4 py-6 text-center text-white sm:py-8">
-        <div className="animate-fade-up mb-3 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 backdrop-blur-md sm:mb-4 sm:gap-x-2.5 sm:px-4 sm:py-2">
-          <span className="display-font text-base font-bold text-[var(--accent-soft)] sm:text-lg">
+      <div className="container-site relative flex h-full flex-col items-center justify-center px-4 py-6 pb-20 text-center text-white sm:py-8 sm:pb-24">
+        <div className="animate-fade-up mb-4 inline-flex max-w-full flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-full border border-white/15 bg-white/10 px-4 py-2 backdrop-blur-md sm:mb-5 sm:px-5">
+          <span className="display-font text-lg font-bold text-[var(--accent-soft)] sm:text-xl">
             10
           </span>
-          <span className="hidden h-3.5 w-px bg-white/25 sm:block" />
-          <span className="text-[0.65rem] font-bold tracking-[0.14em] text-white uppercase sm:text-[0.72rem] sm:tracking-[0.16em]">
+          <span className="hidden h-4 w-px bg-white/25 sm:block" />
+          <span className="text-[0.72rem] font-bold tracking-[0.14em] text-white uppercase sm:text-xs sm:tracking-[0.16em]">
             Years of MME · 2017–2027
           </span>
-        </div>
-
-        <div className="animate-fade-up mb-3 flex items-center justify-center gap-2.5 sm:mb-4 sm:gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/35 sm:h-10 sm:w-10">
-            <Image
-              src="/brand/iit-ropar.png"
-              alt="Indian Institute of Technology Ropar"
-              width={80}
-              height={80}
-              className="h-[86%] w-[86%] object-contain"
-              priority
-            />
-          </div>
-          <div className="text-left">
-            <div className="text-[0.58rem] font-bold tracking-[0.18em] text-white/55 uppercase">
-              Host Institute
-            </div>
-            <div className="mt-0.5 text-[0.82rem] font-semibold tracking-[-0.015em] text-white sm:text-sm">
-              {site.institute}
-            </div>
-          </div>
         </div>
 
         <BrandLogo
           src="/brand/iconfirm-hero.png"
           alt={site.shortName}
-          size={320}
+          size={340}
           priority
           spinOnRoute
-          className="animate-float mb-3 h-20 w-20 object-contain sm:mb-4 sm:h-28 sm:w-28 md:h-32 md:w-32"
+          className="animate-float mb-3 h-24 w-24 object-contain sm:mb-4 sm:h-32 sm:w-32 md:h-36 md:w-36"
         />
 
-        <p className="animate-fade-up delay-1 mb-1.5 max-w-[22rem] text-[0.62rem] font-bold tracking-[0.18em] text-[var(--accent-soft)] uppercase sm:mb-2 sm:max-w-none sm:text-[0.7rem] sm:tracking-[0.2em]">
+        <p className="animate-fade-up delay-1 mb-2 max-w-[24rem] text-[0.68rem] font-bold tracking-[0.18em] text-[var(--accent-soft)] uppercase sm:mb-2.5 sm:max-w-none sm:text-xs sm:tracking-[0.2em]">
           Organised by {site.departmentShort}
         </p>
 
-        <h1 className="display-font animate-fade-up delay-1 text-3xl font-bold tracking-tight sm:text-5xl md:text-[3.4rem]">
+        <h1 className="display-font animate-fade-up delay-1 text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
           {site.shortName}
         </h1>
 
-        <p className="animate-fade-up delay-2 mx-auto mt-2 max-w-2xl text-sm leading-6 text-white/88 sm:mt-3 sm:text-base sm:leading-7 md:text-lg md:leading-8">
+        <p className="animate-fade-up delay-2 mx-auto mt-2.5 max-w-3xl text-base leading-7 text-white/90 sm:mt-3 sm:text-lg sm:leading-8">
           {site.fullName}
         </p>
 
-        <div className="animate-fade-up delay-2 mt-3 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold sm:mt-4 sm:gap-2.5 sm:text-sm">
-          <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[var(--accent-soft)] backdrop-blur-sm">
+        <div className="animate-fade-up delay-2 mt-3.5 flex flex-wrap items-center justify-center gap-2.5 text-sm font-semibold sm:mt-4 sm:gap-3 sm:text-base">
+          <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[var(--accent-soft)] backdrop-blur-sm">
             {site.dates}
           </span>
-          <span className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-white/90 backdrop-blur-sm">
+          <span className="rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-white/90 backdrop-blur-sm">
             {site.venueShort}
           </span>
         </div>
 
-        <p className="animate-fade-up delay-3 mx-auto mt-3 hidden max-w-xl text-sm leading-6 text-white/70 sm:mt-4 sm:block sm:text-[0.95rem] sm:leading-7">
+        <p className="animate-fade-up delay-3 mx-auto mt-3.5 hidden max-w-2xl text-base leading-7 text-white/72 sm:mt-4 sm:block">
           {site.tagline}
         </p>
 
-        <div className="animate-fade-up delay-3 mt-4 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6 sm:gap-3">
+        <div className="animate-fade-up delay-3 mt-5 flex flex-wrap items-center justify-center gap-2.5 sm:mt-6 sm:gap-3">
           <CtaButton href="/#themes">Explore Themes</CtaButton>
           <CtaButton href="/registration" variant="secondary">
             Register
@@ -108,6 +87,29 @@ export default function HomeHero() {
           <CtaButton href="/sponsorships" variant="ghost">
             Sponsor
           </CtaButton>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute right-4 bottom-4 z-10 sm:right-6 sm:bottom-5 lg:right-8 lg:bottom-6">
+        <div className="pointer-events-auto flex items-center gap-3 rounded-2xl border border-white/15 bg-white/10 px-3.5 py-2.5 text-white shadow-[0_10px_30px_rgba(6,40,72,0.25)] backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/40 sm:h-12 sm:w-12">
+            <Image
+              src="/brand/iit-ropar.png"
+              alt="Indian Institute of Technology Ropar"
+              width={96}
+              height={96}
+              className="h-[86%] w-[86%] object-contain"
+              priority
+            />
+          </div>
+          <div className="min-w-0 text-left">
+            <div className="text-[0.65rem] font-bold tracking-[0.18em] text-white/60 uppercase sm:text-[0.7rem]">
+              Host Institute
+            </div>
+            <div className="mt-0.5 text-sm font-bold tracking-[-0.015em] text-white sm:text-[0.95rem]">
+              {site.institute}
+            </div>
+          </div>
         </div>
       </div>
     </section>
