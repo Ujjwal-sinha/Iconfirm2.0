@@ -3,7 +3,7 @@ import Image from "next/image";
 import CtaButton from "@/components/CtaButton";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
-import { touristAttractions } from "@/lib/content";
+import { site, touristAttractions } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Tourist Attractions",
@@ -123,7 +123,7 @@ export default function TouristAttractionsPage() {
     <>
       <PageHero
         title="Tourist Attractions"
-        subtitle="Heritage, spirituality, and Himalayan foothills — curated day trips within easy reach of IIT Ropar during iConFIRM 2.0."
+        subtitle={`Heritage, spirituality, and Himalayan foothills — curated day trips within easy reach of IIT Ropar during ${site.shortName}.`}
         image="/images/tourist/virasat-e-khalsa.jpg"
       />
 

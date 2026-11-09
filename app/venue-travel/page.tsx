@@ -44,7 +44,7 @@ export default function VenueTravelPage() {
     <>
       <PageHero
         title="Venue, Accommodation & Travel"
-        subtitle="Participants attending iConFIRM 2.0 are welcome to stay at IIT Ropar campus subject to availability."
+        subtitle={`Participants attending ${site.shortName} are welcome to stay at IIT Ropar campus subject to availability.`}
         image="/images/campus-evening-web.jpg"
       />
 

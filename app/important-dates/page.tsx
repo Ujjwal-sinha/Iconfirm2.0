@@ -3,6 +3,7 @@ import CtaButton from "@/components/CtaButton";
 import DatesTable from "@/components/DatesTable";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
+import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Important Dates",
@@ -13,7 +14,7 @@ export default function ImportantDatesPage() {
     <>
       <PageHero
         title="Important Dates"
-        subtitle="Stay updated with all key deadlines and milestones of iConFIRM 2.0."
+        subtitle={`Stay updated with all key deadlines and milestones of ${site.shortName}.`}
         image="/images/campus-2-web.jpg"
       />
 

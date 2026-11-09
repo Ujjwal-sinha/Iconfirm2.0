@@ -22,7 +22,7 @@ export default function BrandLogo({
   className = "",
   priority = false,
   src = "/brand/iconfirm.png",
-  alt = "iConFIRM logo",
+  alt,
   spinOnRoute = false,
   spinOnSections = false,
 }: BrandLogoProps) {
