@@ -70,7 +70,7 @@ export default function DecadeCelebration() {
               </h2>
               <div className="accent-rule mt-5" />
               <p className="mt-5 max-w-2xl text-[1.05rem] leading-8 text-white/82">
-                {site.shortName} proudly celebrates the Department of
+                <BrandName /> proudly celebrates the Department of
                 Metallurgical and Materials Engineering’s 10th anniversary —
                 a decade of research excellence, academic growth, and meaningful
                 collaboration with industry and the global materials community.
@@ -92,7 +92,7 @@ export default function DecadeCelebration() {
                       {item.label}
                     </div>
                     <div className="mt-2 text-lg font-semibold text-white">
-                      {item.value}
+                      {item.value === "brand" ? <BrandName /> : item.value}
                     </div>
                   </div>
                 ))}
