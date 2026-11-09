@@ -44,12 +44,9 @@ export default function ContactPage() {
               <div className="text-xs font-semibold tracking-[0.18em] uppercase text-[var(--accent)]">
                 Email
               </div>
-              <MailtoLink
-                subject={`${site.shortName} Enquiry`}
-                className="mt-4 block text-lg font-semibold text-[var(--primary)]"
-              >
+              <p className="mt-4 text-lg font-semibold text-[var(--primary)]">
                 {site.email}
-              </MailtoLink>
+              </p>
               <p className="mt-2 text-sm text-[var(--muted)]">
                 For all conference communications
               </p>

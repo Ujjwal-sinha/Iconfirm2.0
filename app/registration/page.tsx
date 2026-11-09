@@ -122,7 +122,7 @@ export default function RegistrationPage() {
               ))}
             </div>
             <div className="mt-8 flex justify-center">
-              <CtaButton href={`mailto:${site.email}`}>Register Now</CtaButton>
+              <CtaButton href="/contact">Register Now</CtaButton>
             </div>
           </div>
 

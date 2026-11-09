@@ -47,7 +47,7 @@ export default function AbstractSubmissionPage() {
               description={`${site.shortName} invites abstracts spanning fundamental discoveries and industrial applications in materials research.`}
             />
             <div className="flex flex-wrap gap-3">
-              <CtaButton href={`mailto:${site.email}`}>Submit Abstract</CtaButton>
+              <CtaButton href="/contact">Submit Abstract</CtaButton>
               <CtaButton href="/important-dates" variant="outline">
                 View Timeline
               </CtaButton>

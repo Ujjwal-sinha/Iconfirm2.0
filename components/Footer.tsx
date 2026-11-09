@@ -1,7 +1,6 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
 import BrandName from "@/components/BrandName";
-import MailtoLink from "@/components/MailtoLink";
 import { navLinks, site } from "@/lib/content";
 
 export default function Footer() {
