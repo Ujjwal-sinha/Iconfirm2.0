@@ -15,7 +15,7 @@ export default function SponsorPackages() {
             >
               {pack.tier}
             </div>
-            <div className="display-font text-3xl font-semibold text-[var(--primary)]">
+            <div className="display-font text-2xl font-semibold text-[var(--primary)] sm:text-3xl">
               {pack.amount}
             </div>
             <ul className="mt-5 space-y-3 text-[0.98rem] leading-7 text-[var(--muted)]">
@@ -30,11 +30,11 @@ export default function SponsorPackages() {
         ))}
       </div>
 
-      <article className="mesh-panel rounded-[24px] border border-[var(--line)] p-8">
-        <h3 className="display-font text-2xl font-semibold text-[var(--primary)]">
+      <article className="mesh-panel rounded-[24px] border border-[var(--line)] p-5 sm:p-8">
+        <h3 className="display-font text-xl font-semibold text-[var(--primary)] sm:text-2xl">
           In-Kind Support — Contribution by Agreement
         </h3>
-        <ul className="mt-5 grid gap-3 md:grid-cols-2">
+        <ul className="mt-5 grid gap-3 lg:grid-cols-2">
           {inKindSupport.map((item) => (
             <li
               key={item}

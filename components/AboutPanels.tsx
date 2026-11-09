@@ -54,11 +54,11 @@ export default function AboutPanels() {
               sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
-          <div className="p-8">
+          <div className="p-5 sm:p-8">
             <div className="text-xs font-semibold tracking-[0.2em] uppercase text-[var(--accent)]">
               About the Department
             </div>
-            <h3 className="display-font mt-3 text-3xl font-semibold text-[var(--primary)]">
+            <h3 className="display-font mt-3 text-2xl font-semibold text-[var(--primary)] sm:text-3xl">
               Metallurgical and Materials Engineering (MME)
             </h3>
             <div className="mt-5 space-y-4 text-[0.98rem] leading-8 text-[var(--muted)]">

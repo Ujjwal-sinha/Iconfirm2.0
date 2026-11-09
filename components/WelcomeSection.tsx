@@ -13,7 +13,7 @@ export default function WelcomeSection() {
           description="A global materials research gathering organised by the Department of Metallurgical and Materials Engineering, IIT Ropar."
         />
 
-        <div className="mesh-panel rounded-[28px] border border-[var(--line)] p-5 sm:p-8 sm:p-10">
+        <div className="mesh-panel rounded-[28px] border border-[var(--line)] p-5 sm:p-10">
           <h3 className="display-font text-2xl font-semibold text-[var(--primary)] sm:text-3xl">
             About <BrandName />
           </h3>
