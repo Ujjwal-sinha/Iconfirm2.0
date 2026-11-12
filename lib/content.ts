@@ -50,8 +50,13 @@ export const themes = [
     id: "a",
     title:
       "Advanced Alloy Design, Manufacturing and Processing of Structural Materials",
-    description:
-      "Alloy development, composition–structure–property relationships, phase transformations, additive manufacturing and thermos-mechanical processing of structural materials.",
+    points: [
+      "Alloy development",
+      "Composition–structure–property relationships",
+      "Phase transformations",
+      "Additive manufacturing",
+      "Thermo-mechanical processing of structural materials",
+    ],
     color: "#1B6CA8",
     image: "/images/themes/theme1.png",
     imageAlt: "Structural metal component being manufactured in an industrial facility",
@@ -59,8 +64,13 @@ export const themes = [
   {
     id: "b",
     title: "Mechanical Behaviour and Defect Analysis",
-    description:
-      "Mechanical behaviour, deformation mechanisms, fracture, fatigue, failure analysis, and materials performance under demanding service conditions.",
+    points: [
+      "Mechanical behaviour",
+      "Deformation mechanisms",
+      "Fracture and fatigue",
+      "Failure analysis",
+      "Materials performance under demanding service conditions",
+    ],
     color: "#C45C26",
     image: "/images/themes/theme3.png",
     imageAlt: "Universal testing machine for mechanical behaviour analysis",
@@ -68,8 +78,13 @@ export const themes = [
   {
     id: "c",
     title: "Advanced Characterization Across Length Scales",
-    description:
-      " Electron microscopy, diffraction, in-situ characterization, microstructural analysis, and multiscale investigation of materials.",
+    points: [
+      "Electron microscopy",
+      "Diffraction techniques",
+      "In-situ characterization",
+      "Microstructural analysis",
+      "Multiscale investigation of materials",
+    ],
     color: "#5B4B8A",
     image: "/images/themes/theme_4.png",
     imageAlt: "Scanning electron microscopy of layered nanomaterials",
@@ -77,8 +92,13 @@ export const themes = [
   {
     id: "d",
     title: "Computational Modelling and Machine Learning in Materials Science",
-    description:
-      "Process Modelling, computational materials science, materials informatics, data-driven alloy design, and predictive modelling.",
+    points: [
+      "Process modelling",
+      "Computational materials science",
+      "Materials informatics",
+      "Data-driven alloy design",
+      "Predictive modelling",
+    ],
     color: "#B33A3A",
     image: "/images/themes/theme-5.png",
     imageAlt: "Artificial intelligence and machine learning visualisation for materials modelling",
@@ -86,8 +106,15 @@ export const themes = [
   {
     id: "e",
     title: "Ferrous and Non-Ferrous Metal Extraction and Recycling",
-    description:
-      "Extractive metallurgy, mineral and metal processing, advanced processing technologies, and recovery of valuable and strategic materials, energy-efficient processing, recycling, resource recovery, and circular economy.",
+    points: [
+      "Extractive metallurgy",
+      "Mineral and metal processing",
+      "Advanced processing technologies",
+      "Recovery of valuable and strategic materials",
+      "Energy-efficient processing",
+      "Recycling and resource recovery",
+      "Circular economy",
+    ],
     color: "#2E8B57",
     image: "/images/themes/theme2.png",
     imageAlt: "Scrap metal ready for recycling and recovery",
@@ -95,8 +122,12 @@ export const themes = [
   {
     id: "f",
     title: "Materials Degradation and Surface Engineering",
-    description:
-      "Surface modification, protective coatings, corrosion and wear resistance, and materials durability in demanding environments.",
+    points: [
+      "Surface modification",
+      "Protective coatings",
+      "Corrosion and wear resistance",
+      "Materials durability in demanding environments",
+    ],
     color: "#0F766E",
     image: "/images/themes/theme-6.png",
     imageAlt: "Weathered metal surface showing corrosion and oxidation",
@@ -104,12 +135,18 @@ export const themes = [
   {
     id: "g",
     title: "Advanced Functional, Quantum and Nanomaterials",
-    description:
-      "Nanostructured materials, quantum materials, semiconductors, energy materials, magnetic materials and emerging functional materials.",
+    points: [
+      "Nanostructured materials",
+      "Quantum materials",
+      "Semiconductors",
+      "Energy materials",
+      "Magnetic materials",
+      "Emerging functional materials",
+    ],
     color: "#0F766E",
     image: "/images/themes/theme-7.png",
     imageAlt: "Nanostructured materials and quantum material lattice",
-  },  
+  },
 ];
 
 export const importantDates = [

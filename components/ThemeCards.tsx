@@ -206,22 +206,37 @@ export default function ThemeCards() {
           text-wrap: balance;
         }
 
-        .theme-description {
+        .theme-points {
           margin: 0;
+          padding: 0;
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 0.35rem;
           color: var(--muted);
-          font-size: 0.92rem;
+          font-size: 0.9rem;
           font-weight: 500;
-          line-height: 1.65;
-          overflow-wrap: break-word;
-          transition: color 0.25s ease;
+          line-height: 1.45;
         }
 
-        .theme-description.collapsed {
-          display: -webkit-box;
-          -webkit-box-orient: vertical;
-          -webkit-line-clamp: 3;
-          line-clamp: 3;
-          overflow: hidden;
+        .theme-points li {
+          position: relative;
+          padding-left: 0.95rem;
+        }
+
+        .theme-points li::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 0.55em;
+          width: 0.35rem;
+          height: 0.35rem;
+          border-radius: 999px;
+          background: color-mix(in srgb, var(--theme-accent) 70%, var(--accent));
+        }
+
+        .theme-points.collapsed li:nth-child(n + 3) {
+          display: none;
         }
 
         .theme-read-more {
@@ -350,14 +365,13 @@ export default function ThemeCards() {
             line-height: 1.3;
           }
 
-          .theme-description {
-            font-size: 0.84rem;
-            line-height: 1.55;
+          .theme-points {
+            font-size: 0.82rem;
+            gap: 0.28rem;
           }
 
-          .theme-description.collapsed {
-            -webkit-line-clamp: 2;
-            line-clamp: 2;
+          .theme-points.collapsed li:nth-child(n + 2) {
+            display: none;
           }
 
           .theme-read-more {
@@ -417,13 +431,13 @@ export default function ThemeCards() {
 
                 <h3 className="display-font theme-title">{theme.title}</h3>
 
-                <p
-                  className={`theme-description${
-                    isExpanded ? "" : " collapsed"
-                  }`}
+                <ul
+                  className={`theme-points${isExpanded ? "" : " collapsed"}`}
                 >
-                  {theme.description.trim()}
-                </p>
+                  {theme.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
 
                 <button
                   type="button"
