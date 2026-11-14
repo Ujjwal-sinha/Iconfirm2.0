@@ -4,7 +4,8 @@
 **Host:** Department of Metallurgical and Materials Engineering (MME), IIT Ropar  
 **Dates:** 6–9 December 2027  
 **Public site:** Next.js marketing website (this repository)  
-**Portal:** Authenticated author / reviewer / admin system (to be built on top of this app)
+**Portal:** Authenticated author / reviewer / admin system (to be built on top of this app)  
+**Built by:** [Xstoxservices Technologies Private Limited](https://www.xstoxservices.com/)
 
 ---
 
