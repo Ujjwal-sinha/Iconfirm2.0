@@ -47,9 +47,182 @@ Existing CTAs (`Submit Abstract`, `Register`) currently point to contact or info
 
 ---
 
-## 3. Core identity model
+## 3. Complete user flow (source specification)
 
-### 3.1 Conference ID (Master Tracking ID)
+This is the full end-to-end user journey from the first click on the website through paper review, registration, payment, camera-ready, attendance, and certificate.
+
+> **Prerequisite:** User must **login / sign up first**. No anonymous paper submission.  
+> On first signup, system generates **Conference ID**.  
+> On each new paper submit, system generates **Paper ID**.  
+> Both IDs are sent in relevant emails and **never change**.
+
+### 3.1 Main flow (start → admin decision)
+
+```
+Homepage
+  → Login / Sign up (required)
+  → Conference ID generated (if new user)
+  → Initial Paper Submission
+  → Paper ID generated
+  → Submission Confirmation Email
+      (includes Conference ID + Paper ID)
+  → Admin Initial Check
+  → Reviewer Assignment
+  → Reviewer Assignment Email
+  → Peer Review
+  → Reviewer Submits Recommendation
+  → Admin Final Decision
+```
+
+### 3.2 Branch A — If Revision Required
+
+```
+Admin Final Decision = Revision Required
+  → Revision Comments
+  → Revision Email to Author
+      (same Conference ID + same Paper ID)
+  → Author Updates Paper
+  → Resubmission using SAME Conference ID
+  → Resubmission using SAME Paper ID
+  → Admin Assigns Reviewer Again
+  → Peer Review Again
+  → Final Decision
+      → (may loop back to Revision / Rejected / Accepted)
+```
+
+### 3.3 Branch B — If Rejected
+
+```
+Admin Final Decision = Rejected
+  → Rejection Email to Author
+      (Conference ID + Paper ID)
+  → Paper Workflow Closed
+  → Conference ID remains active for:
+      • other papers
+      • registration / attendance (if applicable)
+```
+
+### 3.4 Branch C — If Accepted → Registration & Payment
+
+```
+Admin Final Decision = Accepted
+  → Acceptance Email
+      (Conference ID + Paper ID)
+  → Author Registration using SAME Conference ID
+  → Fee Calculation
+  → Bank / UPI Payment
+  → Payment Verification Form
+        • Transaction ID / UTR Number
+        • Payment Date
+        • Amount
+        • Payer Name
+        • Payment Method
+  → Upload Payment Screenshot / Receipt
+  → Payment Proof Submission
+  → Payment Acknowledgement Email
+      (Conference ID + linked Paper ID)
+  → Admin Bank Verification
+```
+
+### 3.5 Branch C1 — If Payment Rejected
+
+```
+Admin Bank Verification = Rejected
+  → Payment Rejection Email
+  → Author Corrects Payment Details
+      and / or Uploads Correct Proof
+  → Payment Verification Form Resubmission
+      (SAME Conference ID)
+  → Admin Bank Verification Again
+      → (may loop until approved or abandoned)
+```
+
+### 3.6 Branch C2 — If Payment Approved → Camera-Ready → Certificate
+
+```
+Admin Bank Verification = Approved
+  → Payment Approval Email
+  → Official Receipt Generation
+  → Camera-Ready Invitation Email
+  → Camera-Ready Form using SAME Conference ID
+  → Camera-Ready upload linked to SAME Paper ID
+  → Final Manuscript Verification
+  → Correction Request if Needed
+      → Author Resubmits Corrected Manuscript
+         using SAME Conference ID + SAME Paper ID
+      → Final Manuscript Verification again
+  → Final Manuscript Approval
+  → Presentation Scheduling Email
+  → Conference Attendance
+  → Certificate Generation
+  → Certificate Email
+      (Conference ID; Paper ID reference if applicable)
+```
+
+### 3.7 One-line master chain (as originally shared)
+
+```
+Homepage
+→ Initial Paper Submission
+→ Generate Conference ID
+→ Submission Confirmation Email
+→ Admin Initial Check
+→ Reviewer Assignment
+→ Reviewer Assignment Email
+→ Peer Review
+→ Reviewer Submits Recommendation
+→ Admin Final Decision
+→ [Revision Required] Revision Comments → Revision Email → Author Updates Paper
+     → Resubmission (SAME Conference ID) → Admin Assigns Reviewer Again
+     → Peer Review Again → Final Decision
+→ [Rejected] Rejection Email → Paper Workflow Closed
+→ [Accepted] Acceptance Email → Author Registration (SAME Conference ID)
+     → Fee Calculation → Bank/UPI Payment → Payment Verification Form
+     → Upload Payment Screenshot/Receipt → Payment Proof Submission
+     → Payment Acknowledgement Email → Admin Bank Verification
+     → [Payment Rejected] Payment Rejection Email → Author Corrects Proof
+          → Form Resubmission → Admin Bank Verification Again
+     → [Payment Approved] Payment Approval Email → Official Receipt
+          → Camera-Ready Invitation Email → Camera-Ready Form (SAME Conference ID)
+          → Final Manuscript Verification → Correction Request if Needed
+          → Author Resubmits Corrected Manuscript (SAME Conference ID)
+          → Final Manuscript Approval → Presentation Scheduling Email
+          → Conference Attendance → Certificate Generation → Certificate Email
+```
+
+### 3.8 Actor map for the same flow
+
+| Step | Actor |
+|---|---|
+| Homepage / Login / Submit paper | Author |
+| Submission confirmation email | System (Resend) |
+| Admin initial check | Admin |
+| Reviewer assignment + email | Admin + System |
+| Peer review + recommendation | Reviewer |
+| Final decision / revision / reject / accept | Admin |
+| Registration + payment form + proof upload | Author |
+| Bank verification / receipt | Admin + System |
+| Camera-ready submit / corrections | Author |
+| Final MS approval + scheduling | Admin |
+| Attendance + certificate | Admin + System |
+
+### 3.9 ID usage across the flow
+
+| Stage | Conference ID | Paper ID |
+|---|---|---|
+| Signup / login | Created (once) | — |
+| Initial submission | Used | Created |
+| Confirmation / review / revision emails | Included | Included |
+| Resubmission / camera-ready / corrections | Same | Same |
+| Registration / payment / receipt | Same | Linked paper(s) |
+| Accommodation / travel / attendance | Same | Not required |
+| Certificate | Same | Optional paper reference |
+
+---
+
+## 4. Core identity model
+
+### 4.1 Conference ID (Master Tracking ID)
 
 **Purpose:** Tracks the complete author/participant lifecycle.
 
@@ -82,7 +255,7 @@ Existing CTAs (`Submit Abstract`, `Register`) currently point to contact or info
 18. Certificate generation and distribution  
 19. Overall conference participation status  
 
-### 3.2 Paper ID (Manuscript Tracking ID)
+### 4.2 Paper ID (Manuscript Tracking ID)
 
 **Purpose:** Tracks one research manuscript through review and publication.
 
@@ -116,7 +289,7 @@ Existing CTAs (`Submit Abstract`, `Register`) currently point to contact or info
 18. Presentation paper mapping  
 19. Publication and proceedings tracking  
 
-### 3.3 Relationship rules
+### 4.3 Relationship rules
 
 | Scenario | Conference ID | Paper ID |
 |---|---|---|
@@ -138,7 +311,7 @@ Existing CTAs (`Submit Abstract`, `Register`) currently point to contact or info
 
 ---
 
-## 4. Authentication rule (login first)
+## 5. Authentication rule (login first)
 
 Users **must log in (or sign up) before submitting** a paper.
 
@@ -168,9 +341,11 @@ Paper form + upload → Paper ID created
 
 ---
 
-## 5. End-to-end workflows
+## 6. End-to-end workflows (summary)
 
-### 5.1 Master happy path
+> Detailed branched flow is in **Section 3**. This section is a short recap.
+
+### 6.1 Master happy path
 
 ```
 Homepage
@@ -185,7 +360,7 @@ Homepage
   → Admin Final Decision
 ```
 
-### 5.2 If revision required
+### 6.2 If revision required
 
 ```
 Revision Comments
@@ -197,7 +372,7 @@ Revision Comments
   → Final Decision
 ```
 
-### 5.3 If rejected
+### 6.3 If rejected
 
 ```
 Rejection Email to Author
@@ -205,7 +380,7 @@ Rejection Email to Author
   → Conference ID remains active (other papers / registration / attendance still possible)
 ```
 
-### 5.4 If accepted → registration & payment
+### 6.4 If accepted → registration & payment
 
 ```
 Acceptance Email
@@ -224,7 +399,7 @@ Acceptance Email
   → Admin Bank Verification
 ```
 
-### 5.5 If payment rejected
+### 6.5 If payment rejected
 
 ```
 Payment Rejection Email
@@ -234,7 +409,7 @@ Payment Rejection Email
   → (same Conference ID)
 ```
 
-### 5.6 If payment approved → camera-ready → certificate
+### 6.6 If payment approved → camera-ready → certificate
 
 ```
 Payment Approval Email
@@ -253,9 +428,9 @@ Payment Approval Email
 
 ---
 
-## 6. State machines
+## 7. State machines
 
-### 6.1 Paper status (Paper ID)
+### 7.1 Paper status (Paper ID)
 
 Suggested statuses:
 
@@ -276,7 +451,7 @@ Suggested statuses:
 | `SCHEDULED` | Presentation slotted |
 | `PUBLISHED` | Proceedings / publication tracked |
 
-### 6.2 Participant status (Conference ID)
+### 7.2 Participant status (Conference ID)
 
 Suggested statuses:
 
@@ -295,9 +470,9 @@ Suggested statuses:
 
 ---
 
-## 7. Technical architecture
+## 8. Technical architecture
 
-### 7.1 Stack
+### 8.1 Stack
 
 | Concern | Choice |
 |---|---|
@@ -311,7 +486,7 @@ Suggested statuses:
 | Email fallback | Institute SMTP (only if IIT IT requires) |
 | Payments (v1) | Manual Bank / UPI + admin verification (no auto gateway required first) |
 
-### 7.2 Email (Resend)
+### 8.2 Email (Resend)
 
 **Primary provider:** Resend  
 
@@ -342,7 +517,7 @@ Suggested statuses:
 14. Presentation schedule  
 15. Certificate  
 
-### 7.3 Suggested portal routes
+### 8.3 Suggested portal routes
 
 ```
 /portal/login
@@ -369,7 +544,7 @@ Suggested statuses:
 /reviewer/papers/[paperId]        → review form
 ```
 
-### 7.4 Core data entities
+### 8.4 Core data entities
 
 ```
 User
@@ -415,7 +590,7 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 
 ---
 
-## 8. Integration with the existing public site
+## 9. Integration with the existing public site
 
 | Existing asset | Portal use |
 |---|---|
@@ -430,7 +605,7 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 
 ---
 
-## 9. Build phases
+## 10. Build phases
 
 ### Phase 1 — Foundation
 - Prisma schema + migrations  
@@ -468,7 +643,7 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 
 ---
 
-## 10. Non-functional requirements
+## 11. Non-functional requirements
 
 - **Security:** Auth required for portal; role checks on every admin/reviewer action; signed upload URLs  
 - **Audit:** Log status changes with actor + timestamp  
@@ -479,7 +654,7 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 
 ---
 
-## 11. Summary
+## 12. Summary
 
 | Item | Decision |
 |---|---|
