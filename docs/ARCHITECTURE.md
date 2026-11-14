@@ -1,0 +1,496 @@
+# iConFIRM 2.0 — Portal Architecture & Workflow
+
+**Conference:** 2nd International Conference on Fundamental and Industrial Research in Materials  
+**Host:** Department of Metallurgical and Materials Engineering (MME), IIT Ropar  
+**Dates:** 6–9 December 2027  
+**Public site:** Next.js marketing website (this repository)  
+**Portal:** Authenticated author / reviewer / admin system (to be built on top of this app)
+
+---
+
+## 1. Current codebase (what exists today)
+
+The repository is a **public marketing website only**:
+
+| Layer | Status |
+|---|---|
+| Next.js 16 + React 19 + Tailwind | ✅ Live |
+| Content (`lib/content.ts`) — themes, fees, dates, programme | ✅ Live |
+| Pages — home, abstracts, registration, venue, contact, etc. | ✅ Live |
+| Auth / database / file uploads / email / admin | ❌ Not present |
+| Conference ID / Paper ID system | ❌ Not present |
+
+Existing CTAs (`Submit Abstract`, `Register`) currently point to contact or info pages. They will later redirect into the portal.
+
+---
+
+## 2. Target system overview
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                     Public Marketing Site                    │
+│         (home, themes, dates, fees, venue, contact)          │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ CTAs → Login / Portal
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│                         Portal                               │
+│  Author Dashboard │ Reviewer Desk │ Admin Console            │
+└────────────┬─────────────┬─────────────┬────────────────────┘
+             │             │             │
+             ▼             ▼             ▼
+        PostgreSQL      File Storage    Resend Email
+        (Prisma)     (S3 / R2 / Supabase)  (primary)
+```
+
+**Keep the marketing site.** Add portal routes, API/server actions, database, storage, and email in the same Next.js app (or a monorepo split later if needed).
+
+---
+
+## 3. Core identity model
+
+### 3.1 Conference ID (Master Tracking ID)
+
+**Purpose:** Tracks the complete author/participant lifecycle.
+
+| Property | Rule |
+|---|---|
+| Generated when | First signup / first participant profile creation |
+| Count | **One per person** |
+| Mutable? | **Never** after creation |
+| Example format | `ICONFIRM-2027-A7K2M9` |
+
+**Used for:**
+
+1. Author / participant profile management  
+2. Initial paper submission tracking  
+3. Multiple paper submission tracking  
+4. Author registration  
+5. Registration fee calculation  
+6. Payment submission and verification  
+7. Payment acknowledgement and official receipt  
+8. Accommodation / hotel / guest house booking  
+9. Room allocation and stay details  
+10. Check-in and check-out tracking  
+11. Travel and transportation details  
+12. Airport / railway pickup and drop  
+13. Conference attendance tracking  
+14. Workshop and event participation  
+15. Presentation schedule and session details  
+16. Participant communication and email history  
+17. Helpdesk and support requests  
+18. Certificate generation and distribution  
+19. Overall conference participation status  
+
+### 3.2 Paper ID (Manuscript Tracking ID)
+
+**Purpose:** Tracks one research manuscript through review and publication.
+
+| Property | Rule |
+|---|---|
+| Generated when | Each new paper / abstract submission |
+| Count | **One per manuscript** |
+| Mutable? | **Never** (revisions keep the same Paper ID) |
+| Example format | `PAPER-2027-00481` |
+| Linked to | Submitting author’s Conference ID |
+
+**Used for:**
+
+1. Initial paper submission  
+2. Manuscript details and file management  
+3. Paper metadata and author details  
+4. Admin initial paper screening  
+5. Reviewer assignment  
+6. Reviewer assignment notifications  
+7. Peer review process  
+8. Reviewer comments and recommendations  
+9. Revision requests  
+10. Revised manuscript submission  
+11. Re-review process  
+12. Final acceptance / rejection decision  
+13. Acceptance / rejection notifications  
+14. Camera-ready manuscript submission  
+15. Final manuscript verification  
+16. Manuscript correction requests  
+17. Final manuscript approval  
+18. Presentation paper mapping  
+19. Publication and proceedings tracking  
+
+### 3.3 Relationship rules
+
+| Scenario | Conference ID | Paper ID |
+|---|---|---|
+| One author, one paper | 1 | 1 |
+| One author, multiple papers | 1 | Multiple |
+| Multiple co-authors | Shared participant / registration association | Same manuscript ID |
+| Revision | Same | Same |
+| Payment correction | Same | Linked paper(s) |
+| Accommodation | Same | Not required |
+| Travel | Same | Not required |
+| Attendance | Same | Optional |
+| Certificate | Same | Paper reference if applicable |
+
+**Core rule**
+
+- **Conference ID** = everything related to the participant and their conference journey  
+- **Paper ID** = everything related to an individual research manuscript  
+- Both IDs remain unchanged throughout their respective workflows  
+
+---
+
+## 4. Authentication rule (login first)
+
+Users **must log in (or sign up) before submitting** a paper.
+
+```
+Public “Submit Abstract” CTA
+        ↓
+Not logged in? → /portal/login (signup or login)
+        ↓
+Logged in → Conference ID exists (created on signup if new)
+        ↓
+Dashboard → “Submit New Paper”
+        ↓
+Paper form + upload → Paper ID created
+```
+
+### New user
+1. Sign up (email + password or OTP)  
+2. Create User account  
+3. Create Participant profile  
+4. Generate **Conference ID** (immutable)  
+5. Show Author Dashboard  
+
+### Returning user
+1. Login  
+2. Same Conference ID  
+3. May submit additional papers → new Paper IDs, same Conference ID  
+
+---
+
+## 5. End-to-end workflows
+
+### 5.1 Master happy path
+
+```
+Homepage
+  → Initial Paper Submission (after login)
+  → Generate Conference ID (if new) + Paper ID
+  → Submission Confirmation Email
+  → Admin Initial Check
+  → Reviewer Assignment
+  → Reviewer Assignment Email
+  → Peer Review
+  → Reviewer Submits Recommendation
+  → Admin Final Decision
+```
+
+### 5.2 If revision required
+
+```
+Revision Comments
+  → Revision Email to Author (Conference ID + Paper ID)
+  → Author Updates Paper
+  → Resubmission using SAME Conference ID + SAME Paper ID
+  → Admin Assigns Reviewer Again
+  → Peer Review Again
+  → Final Decision
+```
+
+### 5.3 If rejected
+
+```
+Rejection Email to Author
+  → Paper workflow closed
+  → Conference ID remains active (other papers / registration / attendance still possible)
+```
+
+### 5.4 If accepted → registration & payment
+
+```
+Acceptance Email
+  → Author Registration using SAME Conference ID
+  → Fee Calculation (from registration fee table)
+  → Bank / UPI Payment (offline / manual)
+  → Payment Verification Form
+        • Transaction ID / UTR Number
+        • Payment Date
+        • Amount
+        • Payer Name
+        • Payment Method
+  → Upload Payment Screenshot / Receipt
+  → Payment Proof Submission
+  → Payment Acknowledgement Email
+  → Admin Bank Verification
+```
+
+### 5.5 If payment rejected
+
+```
+Payment Rejection Email
+  → Author corrects payment details / uploads correct proof
+  → Payment Verification Form resubmission
+  → Admin Bank Verification again
+  → (same Conference ID)
+```
+
+### 5.6 If payment approved → camera-ready → certificate
+
+```
+Payment Approval Email
+  → Official Receipt Generation
+  → Camera-Ready Invitation Email
+  → Camera-Ready Form using SAME Conference ID + SAME Paper ID
+  → Final Manuscript Verification
+  → Correction Request if needed
+  → Author resubmits corrected manuscript (SAME IDs)
+  → Final Manuscript Approval
+  → Presentation Scheduling Email
+  → Conference Attendance
+  → Certificate Generation
+  → Certificate Email
+```
+
+---
+
+## 6. State machines
+
+### 6.1 Paper status (Paper ID)
+
+Suggested statuses:
+
+| Status | Meaning |
+|---|---|
+| `DRAFT` | Started but not submitted |
+| `SUBMITTED` | Initial submission received |
+| `SCREENING` | Admin initial check |
+| `UNDER_REVIEW` | With reviewer(s) |
+| `REVISION_REQUIRED` | Author must revise |
+| `RESUBMITTED` | Revised version uploaded |
+| `ACCEPTED` | Accepted for conference |
+| `REJECTED` | Rejected; paper workflow closed |
+| `CAMERA_READY_INVITED` | Invited after payment approval |
+| `CAMERA_READY_SUBMITTED` | Final MS uploaded |
+| `CAMERA_READY_CORRECTION` | Admin requested fixes |
+| `CAMERA_READY_APPROVED` | Final MS approved |
+| `SCHEDULED` | Presentation slotted |
+| `PUBLISHED` | Proceedings / publication tracked |
+
+### 6.2 Participant status (Conference ID)
+
+Suggested statuses:
+
+| Status | Meaning |
+|---|---|
+| `REGISTERED_ACCOUNT` | Signed up; Conference ID issued |
+| `PROFILE_COMPLETE` | Profile details filled |
+| `REGISTRATION_STARTED` | Registration form in progress |
+| `PAYMENT_PENDING` | Awaiting payment proof |
+| `PAYMENT_SUBMITTED` | Proof uploaded; awaiting admin |
+| `PAYMENT_REJECTED` | Must correct and resubmit |
+| `PAYMENT_APPROVED` | Fee verified; receipt issued |
+| `ATTENDING` | Confirmed for conference |
+| `CHECKED_IN` | On-site check-in |
+| `CERTIFICATE_ISSUED` | Certificate generated / emailed |
+
+---
+
+## 7. Technical architecture
+
+### 7.1 Stack
+
+| Concern | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router) — same repo |
+| UI | React 19 + Tailwind (reuse brand components) |
+| Database | PostgreSQL + Prisma |
+| Auth | Auth.js / NextAuth (credentials or email OTP) |
+| Roles | `author`, `reviewer`, `admin` |
+| File storage | S3-compatible (AWS S3 / Cloudflare R2 / Supabase Storage) |
+| Email (primary) | **Resend** |
+| Email fallback | Institute SMTP (only if IIT IT requires) |
+| Payments (v1) | Manual Bank / UPI + admin verification (no auto gateway required first) |
+
+### 7.2 Email (Resend)
+
+**Primary provider:** Resend  
+
+**From address (preferred):** `iconfirm2.0@iitrpr.ac.in`  
+(Domain must be verified: SPF, DKIM, DMARC)
+
+**Every send should:**
+- Use a named template  
+- Include Conference ID (always when participant-related)  
+- Include Paper ID (when manuscript-related)  
+- Be logged in `EmailLog` (to, template, IDs, provider message id, status)
+
+**Key templates**
+
+1. Signup / login OTP (if used)  
+2. Submission confirmation  
+3. Admin screening update (optional)  
+4. Reviewer assignment (to reviewer)  
+5. Revision required (to author)  
+6. Acceptance  
+7. Rejection  
+8. Payment acknowledgement  
+9. Payment approved  
+10. Payment rejected  
+11. Official receipt  
+12. Camera-ready invitation  
+13. Camera-ready correction request  
+14. Presentation schedule  
+15. Certificate  
+
+### 7.3 Suggested portal routes
+
+```
+/portal/login
+/portal/signup
+/portal/dashboard                 → Conference ID home
+/portal/papers                    → list Paper IDs
+/portal/papers/new                → initial submission
+/portal/papers/[paperId]          → status, reviews, revise, camera-ready
+/portal/registration              → fee + registration
+/portal/payment                   → payment form + proof upload
+/portal/accommodation             → (phase 2)
+/portal/travel                    → (phase 2)
+/portal/certificates
+
+/admin                            → admin home
+/admin/papers                     → screening queue
+/admin/papers/[paperId]           → assign reviewers, decisions
+/admin/payments                   → bank verification queue
+/admin/registrations
+/admin/schedule
+/admin/certificates
+
+/reviewer                         → assigned papers
+/reviewer/papers/[paperId]        → review form
+```
+
+### 7.4 Core data entities
+
+```
+User
+  id, email, passwordHash, role, createdAt
+
+Participant (Conference profile)
+  id, userId, conferenceId (unique), name, affiliation,
+  phone, category, status, createdAt
+
+Paper
+  id, paperId (unique), conferenceId, title, themeId,
+  abstractText, status, correspondingAuthorUserId, createdAt
+
+PaperAuthor
+  id, paperId, name, email, affiliation, isCorresponding
+
+PaperVersion
+  id, paperId, versionNumber, type (INITIAL|REVISION|CAMERA_READY|CORRECTION),
+  fileUrl, uploadedBy, createdAt
+
+ReviewAssignment
+  id, paperId, reviewerUserId, status, assignedAt, dueAt
+
+Review
+  id, assignmentId, recommendation, comments, submittedAt
+
+Registration
+  id, conferenceId, category, feeAmount, status, createdAt
+
+Payment
+  id, conferenceId, amount, method, utr, paymentDate,
+  payerName, status, createdAt
+
+PaymentProof
+  id, paymentId, fileUrl, uploadedAt
+
+Accommodation / Travel / Attendance / Certificate / EmailLog / AuditLog
+  (as needed per phase)
+```
+
+**Immutability:** `conferenceId` and `paperId` are never updated.  
+Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
+
+---
+
+## 8. Integration with the existing public site
+
+| Existing asset | Portal use |
+|---|---|
+| `lib/content.ts` → `registrationFees` | Fee calculation |
+| `lib/content.ts` → `themes` | Theme dropdown on submit |
+| `lib/content.ts` → `importantDates` | Deadline enforcement / UI |
+| `/abstract-submission` | Keep brochure; primary CTA → `/portal/papers/new` (via login) |
+| `/registration` | Keep fee table; CTA → `/portal/registration` |
+| Navbar | Add **Author Login** / **Dashboard** |
+| Brand (`BrandName`, colors, logos) | Reuse in portal chrome |
+| Contact email | Align Resend “from” with conference mailbox |
+
+---
+
+## 9. Build phases
+
+### Phase 1 — Foundation
+- Prisma schema + migrations  
+- Auth + roles  
+- Conference ID generator on signup  
+- Author dashboard shell  
+
+### Phase 2 — Paper workflow
+- Submit paper + Paper ID generator  
+- File upload  
+- Resend submission confirmation  
+- Admin screening  
+- Reviewer assignment + peer review  
+- Revision / accept / reject paths  
+
+### Phase 3 — Registration & payment
+- Registration using Conference ID  
+- Fee calculation from content table  
+- Payment verification form + screenshot upload  
+- Admin bank verification  
+- Acknowledgement / approval / rejection emails + receipt  
+
+### Phase 4 — Camera-ready → certificate
+- Camera-ready invite after payment approval  
+- Final MS verify / correction loop (same IDs)  
+- Presentation scheduling  
+- Attendance  
+- Certificate generation + email  
+
+### Phase 5 — Stay / travel / logistics
+- Accommodation, room allocation, check-in/out  
+- Travel, pickup/drop  
+- Helpdesk tickets  
+(All keyed by Conference ID)
+
+---
+
+## 10. Non-functional requirements
+
+- **Security:** Auth required for portal; role checks on every admin/reviewer action; signed upload URLs  
+- **Audit:** Log status changes with actor + timestamp  
+- **Idempotency:** Resubmits do not mint new IDs  
+- **Deliverability:** Verify domain on Resend before production mail  
+- **Backups:** Database + uploaded manuscripts  
+- **Privacy:** Restrict manuscript access to author, assigned reviewers, and admins  
+
+---
+
+## 11. Summary
+
+| Item | Decision |
+|---|---|
+| Public site | Keep current Next.js marketing site |
+| Portal | Add authenticated routes in same app |
+| Login before submit | **Required** |
+| Conference ID | 1 per participant, immutable, created at signup |
+| Paper ID | 1 per manuscript, immutable, created at submit |
+| Revisions / payment retries | Same IDs, new version/attempt records |
+| Email | **Resend (primary)**; institute SMTP only if required |
+| Payments (v1) | Manual Bank/UPI + admin verification |
+
+This document is the source of truth for implementing the iConFIRM 2.0 author–review–registration–certificate system.
+`)
