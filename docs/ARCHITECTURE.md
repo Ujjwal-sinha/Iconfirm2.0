@@ -236,25 +236,25 @@ Homepage
 
 **Used for:**
 
-1. Author / participant profile management  
-2. Initial paper submission tracking  
-3. Multiple paper submission tracking  
-4. Author registration  
-5. Registration fee calculation  
-6. Payment submission and verification  
-7. Payment acknowledgement and official receipt  
-8. Accommodation / hotel / guest house booking  
-9. Room allocation and stay details  
-10. Check-in and check-out tracking  
-11. Travel and transportation details  
-12. Airport / railway pickup and drop  
-13. Conference attendance tracking  
-14. Workshop and event participation  
-15. Presentation schedule and session details  
-16. Participant communication and email history  
-17. Helpdesk and support requests  
-18. Certificate generation and distribution  
-19. Overall conference participation status  
+1. Author / participant profile management
+2. Initial paper submission tracking
+3. Multiple paper submission tracking
+4. Author registration
+5. Registration fee calculation
+6. Payment submission and verification
+7. Payment acknowledgement and official receipt
+8. Accommodation / hotel / guest house booking
+9. Room allocation and stay details
+10. Check-in and check-out tracking
+11. Travel and transportation details
+12. Airport / railway pickup and drop
+13. Conference attendance tracking
+14. Workshop and event participation
+15. Presentation schedule and session details
+16. Participant communication and email history
+17. Helpdesk and support requests
+18. Certificate generation and distribution
+19. Overall conference participation status
 
 ### 4.2 Paper ID (Manuscript Tracking ID)
 
@@ -270,25 +270,25 @@ Homepage
 
 **Used for:**
 
-1. Initial paper submission  
-2. Manuscript details and file management  
-3. Paper metadata and author details  
-4. Admin initial paper screening  
-5. Reviewer assignment  
-6. Reviewer assignment notifications  
-7. Peer review process  
-8. Reviewer comments and recommendations  
-9. Revision requests  
-10. Revised manuscript submission  
-11. Re-review process  
-12. Final acceptance / rejection decision  
-13. Acceptance / rejection notifications  
-14. Camera-ready manuscript submission  
-15. Final manuscript verification  
-16. Manuscript correction requests  
-17. Final manuscript approval  
-18. Presentation paper mapping  
-19. Publication and proceedings tracking  
+1. Initial paper submission
+2. Manuscript details and file management
+3. Paper metadata and author details
+4. Admin initial paper screening
+5. Reviewer assignment
+6. Reviewer assignment notifications
+7. Peer review process
+8. Reviewer comments and recommendations
+9. Revision requests
+10. Revised manuscript submission
+11. Re-review process
+12. Final acceptance / rejection decision
+13. Acceptance / rejection notifications
+14. Camera-ready manuscript submission
+15. Final manuscript verification
+16. Manuscript correction requests
+17. Final manuscript approval
+18. Presentation paper mapping
+19. Publication and proceedings tracking
 
 ### 4.3 Relationship rules
 
@@ -308,7 +308,7 @@ Homepage
 
 - **Conference ID** = everything related to the participant and their conference journey  
 - **Paper ID** = everything related to an individual research manuscript  
-- Both IDs remain unchanged throughout their respective workflows  
+- Both IDs remain unchanged throughout their respective workflows
 
 ---
 
@@ -329,16 +329,18 @@ Paper form + upload → Paper ID created
 ```
 
 ### New user
-1. Sign up (email + password or OTP)  
-2. Create User account  
-3. Create Participant profile  
-4. Generate **Conference ID** (immutable)  
-5. Show Author Dashboard  
+
+1. Sign up (email + password or OTP)
+2. Create User account
+3. Create Participant profile
+4. Generate **Conference ID** (immutable)
+5. Show Author Dashboard
 
 ### Returning user
-1. Login  
-2. Same Conference ID  
-3. May submit additional papers → new Paper IDs, same Conference ID  
+
+1. Login
+2. Same Conference ID
+3. May submit additional papers → new Paper IDs, same Conference ID
 
 ---
 
@@ -495,6 +497,7 @@ Suggested statuses:
 (Domain must be verified: SPF, DKIM, DMARC)
 
 **Every send should:**
+
 - Use a named template  
 - Include Conference ID (always when participant-related)  
 - Include Paper ID (when manuscript-related)  
@@ -502,21 +505,21 @@ Suggested statuses:
 
 **Key templates**
 
-1. Signup / login OTP (if used)  
-2. Submission confirmation  
-3. Admin screening update (optional)  
-4. Reviewer assignment (to reviewer)  
-5. Revision required (to author)  
-6. Acceptance  
-7. Rejection  
-8. Payment acknowledgement  
-9. Payment approved  
-10. Payment rejected  
-11. Official receipt  
-12. Camera-ready invitation  
-13. Camera-ready correction request  
-14. Presentation schedule  
-15. Certificate  
+1. Signup / login OTP (if used)
+2. Submission confirmation
+3. Admin screening update (optional)
+4. Reviewer assignment (to reviewer)
+5. Revision required (to author)
+6. Acceptance
+7. Rejection
+8. Payment acknowledgement
+9. Payment approved
+10. Payment rejected
+11. Official receipt
+12. Camera-ready invitation
+13. Camera-ready correction request
+14. Presentation schedule
+15. Certificate
 
 ### 8.3 Suggested portal routes
 
@@ -609,34 +612,39 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 ## 10. Build phases
 
 ### Phase 1 — Foundation
+
 - Prisma schema + migrations  
 - Auth + roles  
 - Conference ID generator on signup  
-- Author dashboard shell  
+- Author dashboard shell
 
 ### Phase 2 — Paper workflow
+
 - Submit paper + Paper ID generator  
 - File upload  
 - Resend submission confirmation  
 - Admin screening  
 - Reviewer assignment + peer review  
-- Revision / accept / reject paths  
+- Revision / accept / reject paths
 
 ### Phase 3 — Registration & payment
+
 - Registration using Conference ID  
 - Fee calculation from content table  
 - Payment verification form + screenshot upload  
 - Admin bank verification  
-- Acknowledgement / approval / rejection emails + receipt  
+- Acknowledgement / approval / rejection emails + receipt
 
 ### Phase 4 — Camera-ready → certificate
+
 - Camera-ready invite after payment approval  
 - Final MS verify / correction loop (same IDs)  
 - Presentation scheduling  
 - Attendance  
-- Certificate generation + email  
+- Certificate generation + email
 
 ### Phase 5 — Stay / travel / logistics
+
 - Accommodation, room allocation, check-in/out  
 - Travel, pickup/drop  
 - Helpdesk tickets  
@@ -651,7 +659,7 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 - **Idempotency:** Resubmits do not mint new IDs  
 - **Deliverability:** Verify domain on Resend before production mail  
 - **Backups:** Database + uploaded manuscripts  
-- **Privacy:** Restrict manuscript access to author, assigned reviewers, and admins  
+- **Privacy:** Restrict manuscript access to author, assigned reviewers, and admins
 
 ---
 
@@ -711,5 +719,4 @@ This document is the source of truth for implementing the iConFIRM 2.0 author–
 Organised by the Department of Metallurgical and Materials Engineering (MME), Indian Institute of Technology Ropar.
 
 **Built by [Xstoxservices Technologies Private Limited](https://www.xstoxservices.com/)**  
-Website: [www.xstoxservices.com](https://www.xstoxservices.com/)
-`)
+Website: [www.xstoxservices.com](https://www.xstoxservices.com/)  
