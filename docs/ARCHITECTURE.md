@@ -667,6 +667,49 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 | Revisions / payment retries | Same IDs, new version/attempt records |
 | Email | **Resend (primary)**; institute SMTP only if required |
 | Payments (v1) | Manual Bank/UPI + admin verification |
+| Website / portal builder | **Xstoxservices Technologies Private Limited** |
 
 This document is the source of truth for implementing the iConFIRM 2.0 author–review–registration–certificate system.
+
+---
+
+## 13. Document completeness checklist
+
+| Topic | Present |
+|---|---|
+| Current marketing site vs portal | ✅ Section 1–2 |
+| Full user flow from Homepage (source spec) | ✅ Section 3 |
+| Revision / Rejected / Accepted branches | ✅ Section 3.2–3.4 |
+| Payment form fields (UTR, date, amount, payer, method) | ✅ Section 3.4 |
+| Payment screenshot / proof upload | ✅ Section 3.4 |
+| Payment rejected → resubmit → verify again | ✅ Section 3.5 |
+| Payment approved → receipt → camera-ready → certificate | ✅ Section 3.6 |
+| One-line master chain (original share) | ✅ Section 3.7 |
+| Actor map (Author / Admin / Reviewer / System) | ✅ Section 3.8 |
+| Conference ID purpose + 19 uses | ✅ Section 4.1 |
+| Paper ID purpose + 19 uses | ✅ Section 4.2 |
+| Relationship matrix + core ID rule | ✅ Section 4.3 |
+| Login first before abstract/paper submit | ✅ Section 5 |
+| ID generation timing (signup vs submit) | ✅ Section 3, 5 |
+| Same IDs on revision / payment correction / camera-ready | ✅ Section 3–4 |
+| Paper + participant state machines | ✅ Section 7 |
+| Stack (Next.js, Prisma, Auth, storage) | ✅ Section 8.1 |
+| Resend primary email + from address | ✅ Section 8.2 |
+| Portal / admin / reviewer routes | ✅ Section 8.3 |
+| Core data entities | ✅ Section 8.4 |
+| Public site integration (fees, themes, CTAs) | ✅ Section 9 |
+| Build phases 1–5 | ✅ Section 10 |
+| Security / audit / privacy | ✅ Section 11 |
+| Built by Xstoxservices Technologies Private Limited | ✅ Header + footer |
+
+---
+
+## Document footer
+
+**iConFIRM 2.0** — Architecture & Workflow Specification  
+
+Organised by the Department of Metallurgical and Materials Engineering (MME), Indian Institute of Technology Ropar.
+
+**Built by [Xstoxservices Technologies Private Limited](https://www.xstoxservices.com/)**  
+Website: [www.xstoxservices.com](https://www.xstoxservices.com/)
 `)
