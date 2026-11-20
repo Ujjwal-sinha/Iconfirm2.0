@@ -50,11 +50,16 @@ Existing CTAs (`Submit Abstract`, `Register`) currently point to contact or info
 
 ## 3. Complete user flow (source specification)
 
-This is the full end-to-end user journey from the first click on the website through paper review, registration, payment, camera-ready, attendance, and certificate.
+This is the full end-to-end user journey from the first click on the website through abstract review, registration, payment, camera-ready, attendance, and certificate.
 
-> **Prerequisite:** User must **login / sign up first**. No anonymous paper submission.  
+> **Terminology (locked):**  
+> **“Submit paper” / “Initial Paper Submission” = Abstract submission (add abstract).**  
+> The first author action is to **add/submit an abstract**, not upload a full paper.  
+> Full / camera-ready manuscript comes later (after acceptance + payment).
+
+> **Prerequisite:** User must **login / sign up first**. No anonymous abstract submission.  
 > On first signup, system generates **Conference ID**.  
-> On each new paper submit, system generates **Paper ID**.  
+> On each new abstract submit, system generates **Paper ID** (tracks that abstract → later manuscript).  
 > Both IDs are sent in relevant emails and **never change**.
 
 ### 3.1 Main flow (start → admin decision)
@@ -63,8 +68,8 @@ This is the full end-to-end user journey from the first click on the website thr
 Homepage
   → Login / Sign up (required)
   → Conference ID generated (if new user)
-  → Initial Paper Submission
-  → Paper ID generated
+  → Initial Abstract Submission (Submit / Add Abstract)
+  → Paper ID generated (for this abstract)
   → Submission Confirmation Email
       (includes Conference ID + Paper ID)
   → Admin Initial Check
@@ -164,7 +169,7 @@ Admin Bank Verification = Approved
 
 ```
 Homepage
-→ Initial Paper Submission
+→ Initial Abstract Submission (Submit / Add Abstract)
 → Generate Conference ID
 → Submission Confirmation Email
 → Admin Initial Check
@@ -195,7 +200,7 @@ Homepage
 
 | Step | Actor |
 |---|---|
-| Homepage / Login / Submit paper | Author |
+| Homepage / Login / Submit abstract | Author |
 | Submission confirmation email | System (Resend) |
 | Admin initial check | Admin |
 | Reviewer assignment + email | Admin + System |
@@ -262,17 +267,17 @@ Homepage
 
 | Property | Rule |
 |---|---|
-| Generated when | Each new paper / abstract submission |
-| Count | **One per manuscript** |
+| Generated when | Each new **abstract** submission |
+| Count | **One per abstract / manuscript track** |
 | Mutable? | **Never** (revisions keep the same Paper ID) |
 | Example format | `PAPER-2027-00481` |
 | Linked to | Submitting author’s Conference ID |
 
 **Used for:**
 
-1. Initial paper submission
-2. Manuscript details and file management
-3. Paper metadata and author details
+1. Initial abstract submission  
+2. Abstract / manuscript details and file management  
+3. Abstract metadata and author details  
 4. Admin initial paper screening
 5. Reviewer assignment
 6. Reviewer assignment notifications
@@ -326,9 +331,9 @@ Not logged in? → /portal/login (signup or login)
         ↓
 Logged in → Conference ID exists (created on signup if new)
         ↓
-Dashboard → “Submit New Paper”
+Dashboard → “Submit / Add Abstract”
         ↓
-Paper form + upload → Paper ID created
+Abstract form (+ optional file if required) → Paper ID created
 ```
 
 ### New user
@@ -343,7 +348,7 @@ Paper form + upload → Paper ID created
 
 1. Login
 2. Same Conference ID
-3. May submit additional papers → new Paper IDs, same Conference ID
+3. May submit additional abstracts → new Paper IDs, same Conference ID
 
 ---
 
@@ -355,7 +360,7 @@ Paper form + upload → Paper ID created
 
 ```
 Homepage
-  → Initial Paper Submission (after login)
+  → Initial Abstract Submission (after login)
   → Generate Conference ID (if new) + Paper ID
   → Submission Confirmation Email
   → Admin Initial Check
@@ -530,8 +535,8 @@ Suggested statuses:
 /portal/signup
 /portal/dashboard                 → Conference ID home
 /portal/papers                    → list Paper IDs
-/portal/papers/new                → initial submission
-/portal/papers/[paperId]          → status, reviews, revise, camera-ready
+/portal/papers/new                → submit / add abstract
+/portal/papers/[paperId]          → status, reviews, revise abstract, camera-ready later
 /portal/registration              → fee + registration
 /portal/payment                   → payment form + proof upload
 /portal/accommodation             → (phase 2)
@@ -620,10 +625,10 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 - Conference ID generator on signup  
 - Author dashboard shell
 
-### Phase 2 — Paper workflow
+### Phase 2 — Abstract workflow
 
-- Submit paper + Paper ID generator  
-- File upload  
+- Submit / add abstract + Paper ID generator  
+- Optional file upload (if required)  
 - Resend submission confirmation  
 - Admin screening  
 - Reviewer assignment + peer review  
@@ -674,7 +679,8 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 | Login before submit | **Required** |
 | Auth method | **Email + password only** (no OTP) |
 | Conference ID | 1 per participant, immutable, created at signup |
-| Paper ID | 1 per manuscript, immutable, created at submit |
+| Initial submit | **Abstract add / abstract submission** (not full paper) |
+| Paper ID | 1 per abstract track, immutable, created at abstract submit |
 | Revisions / payment retries | Same IDs, new version/attempt records |
 | Email | **Resend (primary)**; institute SMTP only if required |
 | Payments (v1) | Manual Bank/UPI + admin verification |
@@ -700,7 +706,8 @@ This document is the source of truth for implementing the iConFIRM 2.0 author–
 | Conference ID purpose + 19 uses | ✅ Section 4.1 |
 | Paper ID purpose + 19 uses | ✅ Section 4.2 |
 | Relationship matrix + core ID rule | ✅ Section 4.3 |
-| Login first before abstract/paper submit | ✅ Section 5 |
+| Login first before abstract submit | ✅ Section 5 |
+| Submit paper = add abstract (not full paper first) | ✅ Section 3 |
 | Auth = email + password only (no OTP) | ✅ Section 5, 8.1, 12 |
 | ID generation timing (signup vs submit) | ✅ Section 3, 5 |
 | Same IDs on revision / payment correction / camera-ready | ✅ Section 3–4 |
