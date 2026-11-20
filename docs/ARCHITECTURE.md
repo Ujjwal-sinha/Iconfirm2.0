@@ -316,6 +316,9 @@ Homepage
 
 Users **must log in (or sign up) before submitting** a paper.
 
+**Auth method (locked):** email + password only.  
+**Not used:** email OTP, SMS OTP, magic link, social login.
+
 ```
 Public “Submit Abstract” CTA
         ↓
@@ -330,7 +333,7 @@ Paper form + upload → Paper ID created
 
 ### New user
 
-1. Sign up (email + password or OTP)
+1. Sign up with **email + password only** (no OTP)
 2. Create User account
 3. Create Participant profile
 4. Generate **Conference ID** (immutable)
@@ -482,7 +485,7 @@ Suggested statuses:
 | Framework | Next.js 16 (App Router) — same repo |
 | UI | React 19 + Tailwind (reuse brand components) |
 | Database | PostgreSQL + Prisma |
-| Auth | Auth.js / NextAuth (credentials or email OTP) |
+| Auth | Auth.js / NextAuth — **email + password only** (no OTP, no magic link) |
 | Roles | `author`, `reviewer`, `admin` |
 | File storage | S3-compatible (AWS S3 / Cloudflare R2 / Supabase Storage) |
 | Email (primary) | **Resend** |
@@ -503,23 +506,22 @@ Suggested statuses:
 - Include Paper ID (when manuscript-related)  
 - Be logged in `EmailLog` (to, template, IDs, provider message id, status)
 
-**Key templates**
+**Key templates** (workflow emails only — auth is email+password, no OTP mail)
 
-1. Signup / login OTP (if used)
-2. Submission confirmation
-3. Admin screening update (optional)
-4. Reviewer assignment (to reviewer)
-5. Revision required (to author)
-6. Acceptance
-7. Rejection
-8. Payment acknowledgement
-9. Payment approved
-10. Payment rejected
-11. Official receipt
-12. Camera-ready invitation
-13. Camera-ready correction request
-14. Presentation schedule
-15. Certificate
+1. Submission confirmation  
+2. Admin screening update (optional)  
+3. Reviewer assignment (to reviewer)  
+4. Revision required (to author)  
+5. Acceptance  
+6. Rejection  
+7. Payment acknowledgement  
+8. Payment approved  
+9. Payment rejected  
+10. Official receipt  
+11. Camera-ready invitation  
+12. Camera-ready correction request  
+13. Presentation schedule  
+14. Certificate  
 
 ### 8.3 Suggested portal routes
 
@@ -670,6 +672,7 @@ Retries create new `PaperVersion` or `Payment` / `PaymentProof` rows.
 | Public site | Keep current Next.js marketing site |
 | Portal | Add authenticated routes in same app |
 | Login before submit | **Required** |
+| Auth method | **Email + password only** (no OTP) |
 | Conference ID | 1 per participant, immutable, created at signup |
 | Paper ID | 1 per manuscript, immutable, created at submit |
 | Revisions / payment retries | Same IDs, new version/attempt records |
@@ -698,6 +701,7 @@ This document is the source of truth for implementing the iConFIRM 2.0 author–
 | Paper ID purpose + 19 uses | ✅ Section 4.2 |
 | Relationship matrix + core ID rule | ✅ Section 4.3 |
 | Login first before abstract/paper submit | ✅ Section 5 |
+| Auth = email + password only (no OTP) | ✅ Section 5, 8.1, 12 |
 | ID generation timing (signup vs submit) | ✅ Section 3, 5 |
 | Same IDs on revision / payment correction / camera-ready | ✅ Section 3–4 |
 | Paper + participant state machines | ✅ Section 7 |
