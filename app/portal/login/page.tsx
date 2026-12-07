@@ -22,7 +22,7 @@ export default function LoginPage() {
   const [state, formAction] = useActionState(loginAction, {});
 
   return (
-    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-3">
+    <div className="flex flex-1 items-center justify-center px-4 py-4">
       <div className="w-full max-w-sm">
 
         {/* Badge */}

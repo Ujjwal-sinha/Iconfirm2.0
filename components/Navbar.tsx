@@ -152,13 +152,30 @@ export default function Navbar() {
         </nav>
 
         <div className="relative z-20 flex items-center justify-end justify-self-end gap-2">
-          <Link
-            href="/portal/signup"
-            className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[15px] font-bold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
-            style={{ color: "#ffffff" }}
-          >
-            Register
-          </Link>
+          {pathname.startsWith("/portal") ? (
+            <>
+              <Link
+                href="/"
+                className="hidden items-center gap-1 rounded-full border border-black/[0.1] px-3.5 py-2 text-[14px] font-semibold text-[#1d1d1f]/70 transition hover:bg-black/[0.05] hover:text-[#1d1d1f] sm:inline-flex"
+              >
+                ← Back to Site
+              </Link>
+              <Link
+                href="/portal/dashboard"
+                className="hidden items-center rounded-lg bg-[var(--accent)] px-4 py-2 text-[14px] font-bold text-white transition hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] sm:inline-flex"
+              >
+                Dashboard
+              </Link>
+            </>
+          ) : (
+            <Link
+              href="/portal/signup"
+              className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[15px] font-bold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
+              style={{ color: "#ffffff" }}
+            >
+              Register
+            </Link>
+          )}
 
           <button
             type="button"
@@ -214,13 +231,30 @@ export default function Navbar() {
               </Link>
             );
           })}
-          <Link
-            href="/portal/signup"
-            className="mt-3 mb-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1d1d1f] px-4 py-3 text-[15px] font-bold text-white"
-            style={{ color: "#ffffff" }}
-          >
-            Register
-          </Link>
+          {pathname.startsWith("/portal") ? (
+            <div className="mt-3 mb-2 flex gap-2">
+              <Link
+                href="/"
+                className="flex-1 inline-flex min-h-11 items-center justify-center rounded-full border border-black/[0.1] px-4 py-3 text-[15px] font-semibold text-[#1d1d1f]/70"
+              >
+                ← Back to Site
+              </Link>
+              <Link
+                href="/portal/dashboard"
+                className="flex-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-3 text-[15px] font-bold text-white"
+              >
+                Dashboard
+              </Link>
+            </div>
+          ) : (
+            <Link
+              href="/portal/signup"
+              className="mt-3 mb-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1d1d1f] px-4 py-3 text-[15px] font-bold text-white"
+              style={{ color: "#ffffff" }}
+            >
+              Register
+            </Link>
+          )}
         </nav>
       </div>
     </header>

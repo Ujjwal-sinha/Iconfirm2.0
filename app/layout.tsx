@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Source_Sans_3 } from "next/font/google";
-import { headers } from "next/headers";
-import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { site } from "@/lib/content";
 import "./globals.css";
@@ -37,11 +35,7 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const h = await headers();
-  const pathname = h.get("x-pathname") ?? "";
-  const isPortal = pathname.startsWith("/portal");
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -49,9 +43,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {!isPortal && <Navbar />}
-        <main className="flex-1">{children}</main>
-        {!isPortal && <Footer />}
+        <Navbar />
+        {children}
       </body>
     </html>
   );
