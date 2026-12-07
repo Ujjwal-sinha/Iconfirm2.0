@@ -107,7 +107,7 @@ export default function HomeHero() {
         </p>
 
         <div className="animate-fade-up delay-3 mt-1 flex w-full max-w-md flex-col items-stretch justify-center gap-2.5 sm:mt-1.5 sm:max-w-none sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
-          <CtaButton href="/registration">Register</CtaButton>
+          <CtaButton href="/portal/signup">Register</CtaButton>
           <CtaButton href="/#themes" variant="secondary">
             Explore Themes
           </CtaButton>
