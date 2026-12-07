@@ -153,7 +153,7 @@ export default function Navbar() {
 
         <div className="relative z-20 flex items-center justify-end justify-self-end gap-2">
           <Link
-            href="/registration"
+            href="/portal/signup"
             className="hidden items-center rounded-full bg-[#1d1d1f] px-4 py-2 text-[15px] font-bold tracking-[-0.01em] text-white transition hover:bg-black sm:inline-flex"
             style={{ color: "#ffffff" }}
           >
@@ -215,7 +215,7 @@ export default function Navbar() {
             );
           })}
           <Link
-            href="/registration"
+            href="/portal/signup"
             className="mt-3 mb-2 inline-flex min-h-11 items-center justify-center rounded-full bg-[#1d1d1f] px-4 py-3 text-[15px] font-bold text-white"
             style={{ color: "#ffffff" }}
           >
