@@ -416,7 +416,7 @@ export default function ThemeCards() {
                   sizes="
                     (max-width: 640px) 124px,
                     (max-width: 1100px) 50vw,
-                    28vw
+                    33vw
                   "
                 />
                 <div className="theme-number">
