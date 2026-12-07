@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { auth } from "@/auth";
+
+// Dashboard reads live session + DB — opt out of static prerendering
+export const instant = false;
 import { db } from "@/src/prisma/db";
 import Link from "next/link";
 import { redirect } from "next/navigation";
