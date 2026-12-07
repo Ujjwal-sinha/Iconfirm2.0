@@ -5,10 +5,10 @@ import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
 import { submitAbstractAction } from "@/app/actions/paper";
-import { site } from "@/lib/content";
+import { themes } from "@/lib/content";
 
 // Theme list from site config
-const THEMES = site.themes.map((t: { name: string }) => t.name);
+const THEMES = themes.map((t: { title: string }) => t.title);
 
 function SubmitBtn() {
   const { pending } = useFormStatus();

@@ -14,15 +14,14 @@ export type PaperState = {
 /** Atomically increments the PaperCounter and returns the next sequence number. */
 async function getNextPaperSeq(): Promise<number> {
   // Use raw SQL for atomic upsert + increment
-  const rows = await db.query(
+  const result = await db.query(
     db.raw.sql`
       INSERT INTO "PaperCounter" (id, value) VALUES (1, 1)
       ON CONFLICT (id) DO UPDATE SET value = "PaperCounter".value + 1
       RETURNING value
     `.returnsRow({ value: "pg/int4@1" })
   );
-  const result = await rows.all().toArray();
-  return result[0]?.value ?? 1;
+  return (result[0] as { value: number } | undefined)?.value ?? 1;
 }
 
 export async function submitAbstractAction(
