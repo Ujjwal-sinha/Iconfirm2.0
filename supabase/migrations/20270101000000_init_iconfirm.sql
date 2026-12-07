@@ -262,8 +262,13 @@ ALTER TABLE "Registration" ENABLE ROW LEVEL SECURITY;
 
 -- ────────────────────────────────────────────────────────────
 --  5.  Helpful views (optional — for Supabase Studio dashboard)
+--
+--  security_invoker = true  → view respects RLS on base tables
+--  REVOKE from anon/authenticated → no public PostgREST access
 -- ────────────────────────────────────────────────────────────
-CREATE OR REPLACE VIEW public.v_submissions AS
+CREATE OR REPLACE VIEW public.v_submissions
+  WITH (security_invoker = true)
+AS
 SELECT
   p."paperId",
   p."title",
@@ -280,7 +285,14 @@ JOIN "User"        u  ON u."id"  = pt."userId"
 ORDER BY p."submittedAt" DESC;
 
 COMMENT ON VIEW public.v_submissions IS
-  'Admin dashboard view — all paper submissions with author details.';
+  'Admin dashboard view — all paper submissions with author details. RLS-aware; not exposed to anon/authenticated.';
+
+-- Lock down: only postgres / service_role should read this view
+REVOKE ALL ON public.v_submissions FROM PUBLIC;
+REVOKE ALL ON public.v_submissions FROM anon;
+REVOKE ALL ON public.v_submissions FROM authenticated;
+GRANT SELECT ON public.v_submissions TO postgres;
+GRANT SELECT ON public.v_submissions TO service_role;
 
 
 -- ────────────────────────────────────────────────────────────
