@@ -32,7 +32,7 @@ export default function ThemeCards() {
 
         .theme-card {
           --theme-accent: var(--primary);
-          grid-column: span 4;
+          grid-column: span 3;
           position: relative;
           display: flex;
           flex-direction: column;
@@ -61,9 +61,9 @@ export default function ThemeCards() {
         .theme-card:nth-child(6) { animation-delay: 0.32s; }
         .theme-card:nth-child(7) { animation-delay: 0.38s; }
 
-        /* Bottom row of 4 on desktop */
-        .theme-card:nth-child(n + 4) {
-          grid-column: span 3;
+        /* Bottom row of 3 on desktop — wider cards */
+        .theme-card:nth-child(n + 5) {
+          grid-column: span 4;
         }
 
         .theme-card::before {
@@ -303,8 +303,9 @@ export default function ThemeCards() {
             gap: 1.1rem;
           }
 
+          /* Reset all desktop column overrides for tablet */
           .theme-card,
-          .theme-card:nth-child(n + 4) {
+          .theme-card:nth-child(n + 5) {
             grid-column: auto;
           }
 
