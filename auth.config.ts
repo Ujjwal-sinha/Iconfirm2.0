@@ -1,0 +1,69 @@
+/**
+ * auth.config.ts — Edge Runtime-compatible NextAuth configuration.
+ *
+ * RULES:
+ *   - NO imports from Node.js-only packages (dotenv, bcrypt, pg, Prisma, etc.)
+ *   - NO database calls
+ *   - Only JWT / session shape + route protection logic
+ *
+ * This file is imported by middleware.ts (Edge Runtime).
+ * The full credentials provider lives in auth.ts (Node.js runtime only).
+ */
+import type { NextAuthConfig } from "next-auth";
+import { NextResponse } from "next/server";
+
+export const authConfig: NextAuthConfig = {
+  pages: {
+    signIn: "/portal/login",
+  },
+
+  session: { strategy: "jwt" },
+
+  callbacks: {
+    // ── JWT shape ────────────────────────────────────────────────────────────
+    jwt({ token, user }) {
+      if (user) {
+        token.id = user.id;
+        token.role = (user as { role?: string }).role;
+      }
+      return token;
+    },
+
+    // ── Session shape ─────────────────────────────────────────────────────────
+    session({ session, token }) {
+      if (session.user) {
+        session.user.id = token.id as string;
+        session.user.role = token.role as string;
+      }
+      return session;
+    },
+
+    // ── Route protection (runs in Edge middleware) ────────────────────────────
+    authorized({ auth, request: { nextUrl } }) {
+      const isLoggedIn = !!auth?.user;
+      const path = nextUrl.pathname;
+
+      const isAuthPage =
+        path === "/portal/login" || path === "/portal/signup";
+
+      // Not logged in → redirect to login (preserve callbackUrl)
+      if (!isAuthPage && !isLoggedIn) {
+        const loginUrl = new URL("/portal/login", nextUrl);
+        loginUrl.searchParams.set("callbackUrl", path);
+        return NextResponse.redirect(loginUrl);
+      }
+
+      // Already logged in → skip auth pages
+      if (isAuthPage && isLoggedIn) {
+        return NextResponse.redirect(new URL("/portal/dashboard", nextUrl));
+      }
+
+      return true;
+    },
+  },
+
+  // Providers are added in auth.ts (Node.js only)
+  providers: [],
+
+  trustHost: true,
+};

@@ -1,4 +1,5 @@
-import 'dotenv/config';
+// dotenv/config intentionally omitted — Next.js loads .env automatically.
+// If you run db.ts as a standalone script, add `import 'dotenv/config'` locally.
 import postgres from '@prisma/orm-postgres/runtime';
 import { contractFromJson } from '@prisma/orm-postgres/static';
 import type { Contract } from './contract.d.js';

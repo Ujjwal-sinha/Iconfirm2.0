@@ -1,24 +1,13 @@
-import { auth } from "@/auth";
-import { NextResponse } from "next/server";
+/**
+ * middleware.ts — Edge Runtime auth guard.
+ *
+ * Uses only auth.config.ts (no Node.js APIs, no DB, no dotenv).
+ * The `authorized` callback in auth.config.ts handles all redirect logic.
+ */
+import NextAuth from "next-auth";
+import { authConfig } from "./auth.config";
 
-export default auth((req) => {
-  const isPortal = req.nextUrl.pathname.startsWith("/portal");
-  const isAuthPage =
-    req.nextUrl.pathname === "/portal/login" ||
-    req.nextUrl.pathname === "/portal/signup";
-
-  if (isPortal && !isAuthPage && !req.auth) {
-    const loginUrl = new URL("/portal/login", req.url);
-    loginUrl.searchParams.set("callbackUrl", req.nextUrl.pathname);
-    return NextResponse.redirect(loginUrl);
-  }
-
-  if (isAuthPage && req.auth) {
-    return NextResponse.redirect(new URL("/portal/dashboard", req.url));
-  }
-
-  return NextResponse.next();
-});
+export const { auth: middleware } = NextAuth(authConfig);
 
 export const config = {
   matcher: ["/portal/:path*"],
