@@ -22,35 +22,35 @@ export default function LoginPage() {
   const [state, formAction] = useActionState(loginAction, {});
 
   return (
-    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-4">
+    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-3">
       <div className="w-full max-w-sm">
 
         {/* Badge */}
-        <div className="mb-3 flex justify-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-3.5 py-1 text-[0.68rem] font-bold tracking-wide text-[var(--primary)] shadow-sm">
+        <div className="mb-2 flex justify-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-3 py-0.5 text-[0.65rem] font-bold tracking-wide text-[var(--primary)] shadow-sm">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             Author Portal · iConFIRM 2.0
           </span>
         </div>
 
         {/* Card */}
-        <div className="rounded-2xl border border-[var(--line)] bg-white px-6 py-6 shadow-[0_4px_24px_rgba(10,61,98,0.08)]">
-          <div className="mb-5 text-center">
-            <h1 className="display-font text-xl font-bold text-[var(--primary)]">Welcome back</h1>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              Sign in to your <span className="normal-case font-semibold text-[var(--primary)]">iConFIRM 2.0</span> author account
+        <div className="rounded-2xl border border-[var(--line)] bg-white px-6 py-5 shadow-[0_4px_24px_rgba(10,61,98,0.08)]">
+          <div className="mb-4 text-center">
+            <h1 className="display-font text-[1.1rem] font-bold text-[var(--primary)]">Welcome back</h1>
+            <p className="mt-0.5 text-[0.72rem] text-[var(--muted)]">
+              Sign in to your <span className="font-semibold text-[var(--primary)]">iConFIRM 2.0</span> account
             </p>
           </div>
 
           {state.error && (
-            <div className="mb-4 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
+            <div className="mb-3 rounded-lg border border-red-100 bg-red-50 px-3 py-1.5 text-[0.75rem] font-medium text-red-700">
               {state.error}
             </div>
           )}
 
-          <form action={formAction} className="space-y-3.5">
+          <form action={formAction} className="space-y-3">
             <div>
-              <label htmlFor="email" className="mb-1 block text-xs font-semibold text-[var(--foreground)]">Email Address</label>
+              <label htmlFor="email" className="mb-1 block text-[0.72rem] font-semibold text-[var(--foreground)]">Email Address</label>
               <input
                 id="email" name="email" type="email" autoComplete="email" required
                 placeholder="you@university.edu"
@@ -59,7 +59,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label htmlFor="password" className="mb-1 block text-xs font-semibold text-[var(--foreground)]">Password</label>
+              <label htmlFor="password" className="mb-1 block text-[0.72rem] font-semibold text-[var(--foreground)]">Password</label>
               <input
                 id="password" name="password" type="password" autoComplete="current-password" required
                 placeholder="••••••••"
@@ -70,19 +70,13 @@ export default function LoginPage() {
             <SubmitBtn />
           </form>
 
-          <div className="mt-4 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[var(--line)]" />
-            <span className="text-[0.68rem] text-[var(--muted)]">or</span>
-            <div className="h-px flex-1 bg-[var(--line)]" />
-          </div>
-
-          <p className="mt-4 text-center text-xs text-[var(--muted)]">
+          <p className="mt-3 text-center text-[0.72rem] text-[var(--muted)]">
             Don&apos;t have an account?{" "}
             <Link href="/portal/signup" className="font-semibold text-[var(--accent)] underline-offset-2 hover:underline">Create Account</Link>
           </p>
         </div>
 
-        <p className="mt-3 text-center text-[0.68rem] text-[var(--muted)] opacity-60">
+        <p className="mt-2 text-center text-[0.65rem] text-[var(--muted)] opacity-60">
           For help · <a href="mailto:iconfirm2.0@iitrpr.ac.in" className="underline underline-offset-2">iconfirm2.0@iitrpr.ac.in</a>
         </p>
       </div>
