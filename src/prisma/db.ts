@@ -6,7 +6,18 @@ import contractJson from './contract.json' with { type: 'json' };
 
 export const contract = contractFromJson<Contract>(contractJson);
 
-export const db = postgres({
-  contract,
-  url: process.env['DATABASE_URL']!,
-});
+// Singleton pattern for Next.js hot reload in development
+// (prevents exhausting connection pool on every file change)
+type DbInstance = ReturnType<typeof postgres<typeof contract>>;
+const g = globalThis as typeof globalThis & { _iconfirmDb?: DbInstance };
+
+export const db: DbInstance =
+  g._iconfirmDb ??
+  postgres({
+    contract,
+    url: process.env['DATABASE_URL']!,
+  });
+
+if (process.env['NODE_ENV'] !== 'production') {
+  g._iconfirmDb = db;
+}
