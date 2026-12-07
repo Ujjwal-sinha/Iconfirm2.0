@@ -19,7 +19,7 @@ async function getNextPaperSeq(): Promise<number> {
       INSERT INTO "PaperCounter" (id, value) VALUES (1, 1)
       ON CONFLICT (id) DO UPDATE SET value = "PaperCounter".value + 1
       RETURNING value
-    `.returnsRow({ value: "pg/int4@1" })
+    `.returnsRow({ value: "pg/int4@1" }).build()
   );
   return (result[0] as { value: number } | undefined)?.value ?? 1;
 }

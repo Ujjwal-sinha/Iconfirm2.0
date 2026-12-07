@@ -40,7 +40,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        // @ts-expect-error – role is a custom field
         token.role = user.role;
       }
       return token;
@@ -48,7 +47,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;
-        // @ts-expect-error – role is a custom field
         session.user.role = token.role as string;
       }
       return session;
