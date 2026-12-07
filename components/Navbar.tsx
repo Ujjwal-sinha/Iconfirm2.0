@@ -66,6 +66,11 @@ export default function Navbar() {
   }, []);
 
   const moreActive = moreLinks.some((link) => isActive(pathname, link.href));
+  const isPortal = pathname.startsWith("/portal");
+  const isAuthPage =
+    pathname === "/portal/login" || pathname === "/portal/signup";
+  // Dashboard only after sign-in — hide on signup/login
+  const showDashboard = isPortal && !isAuthPage;
 
   return (
     <header
@@ -152,7 +157,7 @@ export default function Navbar() {
         </nav>
 
         <div className="relative z-20 flex items-center justify-end justify-self-end gap-2">
-          {pathname.startsWith("/portal") ? (
+          {showDashboard ? (
             <>
               <Link
                 href="/"
@@ -167,6 +172,13 @@ export default function Navbar() {
                 Dashboard
               </Link>
             </>
+          ) : isAuthPage ? (
+            <Link
+              href="/"
+              className="hidden items-center gap-1 rounded-full border border-black/[0.1] px-3.5 py-2 text-[14px] font-semibold text-[#1d1d1f]/70 transition hover:bg-black/[0.05] hover:text-[#1d1d1f] sm:inline-flex"
+            >
+              ← Back to Site
+            </Link>
           ) : (
             <Link
               href="/portal/signup"
@@ -231,7 +243,7 @@ export default function Navbar() {
               </Link>
             );
           })}
-          {pathname.startsWith("/portal") ? (
+          {showDashboard ? (
             <div className="mt-3 mb-2 flex gap-2">
               <Link
                 href="/"
@@ -246,6 +258,13 @@ export default function Navbar() {
                 Dashboard
               </Link>
             </div>
+          ) : isAuthPage ? (
+            <Link
+              href="/"
+              className="mt-3 mb-2 inline-flex min-h-11 items-center justify-center rounded-full border border-black/[0.1] px-4 py-3 text-[15px] font-semibold text-[#1d1d1f]/70"
+            >
+              ← Back to Site
+            </Link>
           ) : (
             <Link
               href="/portal/signup"

@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import { signupAction } from "@/app/actions/auth";
 
 function SubmitBtn() {
@@ -40,9 +41,17 @@ export default function SignupPage() {
 
         {/* Card */}
         <div className="rounded-2xl border border-[var(--line)] bg-white px-5 py-4 shadow-[0_4px_24px_rgba(10,61,98,0.08)]">
-          <h1 className="display-font mb-3 text-center text-[1.1rem] font-bold text-[var(--primary)]">
-            Create Account
-          </h1>
+          <div className="mb-3 flex flex-col items-center gap-2">
+            <BrandLogo
+              src="/brand/iconfirm-hero.png"
+              size={56}
+              className="h-12 w-12 object-contain"
+              priority
+            />
+            <h1 className="display-font text-center text-[1.1rem] font-bold text-[var(--primary)]">
+              Create Account
+            </h1>
+          </div>
 
           {state.error && (
             <div className="mb-2 rounded-lg border border-red-100 bg-red-50 px-3 py-1.5 text-[0.75rem] font-medium text-red-700">

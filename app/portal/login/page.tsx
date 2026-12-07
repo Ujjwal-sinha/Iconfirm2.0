@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import { loginAction } from "@/app/actions/auth";
 
 function SubmitBtn() {
@@ -35,11 +36,19 @@ export default function LoginPage() {
 
         {/* Card */}
         <div className="rounded-2xl border border-[var(--line)] bg-white px-6 py-5 shadow-[0_4px_24px_rgba(10,61,98,0.08)]">
-          <div className="mb-4 text-center">
-            <h1 className="display-font text-[1.1rem] font-bold text-[var(--primary)]">Welcome back</h1>
-            <p className="mt-0.5 text-[0.72rem] text-[var(--muted)]">
-              Sign in to your <span className="font-semibold text-[var(--primary)]">iConFIRM 2.0</span> account
-            </p>
+          <div className="mb-4 flex flex-col items-center gap-2 text-center">
+            <BrandLogo
+              src="/brand/iconfirm-hero.png"
+              size={56}
+              className="h-12 w-12 object-contain"
+              priority
+            />
+            <div>
+              <h1 className="display-font text-[1.1rem] font-bold text-[var(--primary)]">Welcome back</h1>
+              <p className="mt-0.5 text-[0.72rem] text-[var(--muted)]">
+                Sign in to your <span className="font-semibold text-[var(--primary)]">iConFIRM 2.0</span> account
+              </p>
+            </div>
           </div>
 
           {state.error && (
