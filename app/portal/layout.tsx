@@ -51,7 +51,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
 
       {/* Portal Footer */}
       <footer className="border-t border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] py-4 text-center text-xs opacity-50">
-        {site.shortName} · {site.institute} &copy; {new Date().getFullYear()}
+        {site.shortName} · {site.institute} &copy; 2027
       </footer>
     </div>
   );
