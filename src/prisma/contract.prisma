@@ -1,21 +1,119 @@
 // use prisma-8
 
-model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+// ───────────── Enums ─────────────
+
+enum Role {
+  AUTHOR
+  REVIEWER
+  ADMIN
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum PaperStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  REVISION_REQUIRED
+  ACCEPTED
+  REJECTED
+  CAMERA_READY_PENDING
+  CAMERA_READY_SUBMITTED
+  REGISTERED
+  PAYMENT_PENDING
+  PAYMENT_VERIFIED
+  CERTIFICATE_ISSUED
+}
+
+// ───────────── Models ─────────────
+
+/// Every person who signs up gets exactly ONE User row.
+/// Conference ID is generated once at signup via the Participant relation.
+model User {
+  id           String      @id @onCreate(uuid(7))
+  email        String      @unique
+  passwordHash String
+  name         String
+  phone        String?
+  affiliation  String?
+  role         Role        @default(AUTHOR)
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+  participant  Participant?
+}
+
+/// Participant = one per User.  conferenceId is ICONFIRM-2027-XXXXXX — immutable.
+model Participant {
+  id           String    @id @onCreate(uuid(7))
+  conferenceId String    @unique
+  userId       String    @unique
+  user         User      @relation(fields: [userId], references: [id])
+  papers       Paper[]
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+}
+
+/// Each abstract submission creates one Paper.  paperId is PAPER-2027-00001 — immutable.
+model Paper {
+  id              String      @id @onCreate(uuid(7))
+  paperId         String      @unique
+  participantId   String
+  participant     Participant @relation(fields: [participantId], references: [id])
+  title           String
+  abstractText    String
+  theme           String
+  keywords        String?
+  status          PaperStatus @default(SUBMITTED)
+  adminNotes      String?
+  submittedAt     DateTime    @default(now()) @onCreate(now())
+  createdAt       temporal.CreatedAt
+  updatedAt       temporal.UpdatedAt
+  reviews         Review[]
+  revisions       Revision[]
+  registrations   Registration[]
+}
+
+/// Reviewer's report for a paper.
+model Review {
+  id           String    @id @onCreate(uuid(7))
+  paperId      String
+  paper        Paper     @relation(fields: [paperId], references: [id])
+  reviewerId   String
+  reviewer     User      @relation(fields: [reviewerId], references: [id])
+  recommendation String  // accept / minor_revision / major_revision / reject
+  comments     String
+  isBlind      Boolean   @default(true)
+  submittedAt  DateTime  @default(now()) @onCreate(now())
+  createdAt    temporal.CreatedAt
+  updatedAt    temporal.UpdatedAt
+}
+
+/// Author uploads a revised manuscript after reviewers request changes.
+model Revision {
+  id          String    @id @onCreate(uuid(7))
+  paperId     String
+  paper       Paper     @relation(fields: [paperId], references: [id])
+  fileUrl     String
+  coverLetter String?
+  submittedAt DateTime  @default(now()) @onCreate(now())
+  createdAt   temporal.CreatedAt
+}
+
+/// Registration record — created when paper is accepted and author registers.
+model Registration {
+  id              String    @id @onCreate(uuid(7))
+  paperId         String
+  paper           Paper     @relation(fields: [paperId], references: [id])
+  category        String    // student / professional / international
+  amount          Int       // in paise/cents for precision
+  currency        String    @default("INR")
+  transactionRef  String?
+  paymentProof    String?   // file URL
+  verifiedAt      DateTime?
+  createdAt       temporal.CreatedAt
+  updatedAt       temporal.UpdatedAt
+}
+
+/// Atomic counter used to generate sequential Paper IDs (PAPER-2027-00001).
+model PaperCounter {
+  id    Int @id @default(1)
+  value Int @default(0)
 }
