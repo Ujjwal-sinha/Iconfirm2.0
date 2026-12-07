@@ -11,7 +11,7 @@ function SubmitBtn() {
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-xl bg-[var(--accent)] px-6 py-3.5 font-bold text-white transition hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] disabled:opacity-60"
+      className="w-full rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] disabled:opacity-60 shadow-sm"
     >
       {pending ? "Signing in…" : "Sign In"}
     </button>
@@ -22,81 +22,68 @@ export default function LoginPage() {
   const [state, formAction] = useActionState(loginAction, {});
 
   return (
-    <div className="flex min-h-[calc(100dvh-8rem)] items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md">
+    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-4">
+      <div className="w-full max-w-sm">
+
+        {/* Badge */}
+        <div className="mb-3 flex justify-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-3.5 py-1 text-[0.68rem] font-bold tracking-wide text-[var(--primary)] shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            Author Portal · iConFIRM 2.0
+          </span>
+        </div>
+
         {/* Card */}
-        <div className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-[color-mix(in_srgb,var(--background)_98%,var(--foreground)_2%)] p-8 shadow-sm">
-          <div className="mb-6 text-center">
-            <h1 className="font-display text-2xl font-bold">Author Sign In</h1>
-            <p className="mt-1.5 text-sm opacity-60">
-              Access your iConFIRM 2.0 author portal
+        <div className="rounded-2xl border border-[var(--line)] bg-white px-6 py-6 shadow-[0_4px_24px_rgba(10,61,98,0.08)]">
+          <div className="mb-5 text-center">
+            <h1 className="display-font text-xl font-bold text-[var(--primary)]">Welcome back</h1>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              Sign in to your <span className="normal-case font-semibold text-[var(--primary)]">iConFIRM 2.0</span> author account
             </p>
           </div>
 
           {state.error && (
-            <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
+            <div className="mb-4 rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-xs font-medium text-red-700">
               {state.error}
             </div>
           )}
 
-          <form action={formAction} className="space-y-5">
+          <form action={formAction} className="space-y-3.5">
             <div>
-              <label
-                htmlFor="email"
-                className="mb-1.5 block text-sm font-semibold"
-              >
-                Email Address
-              </label>
+              <label htmlFor="email" className="mb-1 block text-xs font-semibold text-[var(--foreground)]">Email Address</label>
               <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                placeholder="you@example.com"
-                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[var(--background)] px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
+                id="email" name="email" type="email" autoComplete="email" required
+                placeholder="you@university.edu"
+                className="w-full rounded-lg border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-[0.8125rem] outline-none placeholder:text-[var(--muted)]/55 transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_18%,transparent)]"
               />
             </div>
 
             <div>
-              <div className="mb-1.5 flex items-center justify-between">
-                <label htmlFor="password" className="text-sm font-semibold">
-                  Password
-                </label>
-              </div>
+              <label htmlFor="password" className="mb-1 block text-xs font-semibold text-[var(--foreground)]">Password</label>
               <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                required
+                id="password" name="password" type="password" autoComplete="current-password" required
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[var(--background)] px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
+                className="w-full rounded-lg border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-[0.8125rem] outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_18%,transparent)]"
               />
             </div>
 
             <SubmitBtn />
           </form>
 
-          <p className="mt-5 text-center text-sm opacity-60">
+          <div className="mt-4 flex items-center gap-3">
+            <div className="h-px flex-1 bg-[var(--line)]" />
+            <span className="text-[0.68rem] text-[var(--muted)]">or</span>
+            <div className="h-px flex-1 bg-[var(--line)]" />
+          </div>
+
+          <p className="mt-4 text-center text-xs text-[var(--muted)]">
             Don&apos;t have an account?{" "}
-            <Link
-              href="/portal/signup"
-              className="text-[var(--accent)] font-semibold hover:underline"
-            >
-              Create Account
-            </Link>
+            <Link href="/portal/signup" className="font-semibold text-[var(--accent)] underline-offset-2 hover:underline">Create Account</Link>
           </p>
         </div>
 
-        <p className="mt-4 text-center text-xs opacity-40">
-          For technical issues, email{" "}
-          <a
-            href="mailto:iconfirm2.0@iitrpr.ac.in"
-            className="underline underline-offset-2"
-          >
-            iconfirm2.0@iitrpr.ac.in
-          </a>
+        <p className="mt-3 text-center text-[0.68rem] text-[var(--muted)] opacity-60">
+          For help · <a href="mailto:iconfirm2.0@iitrpr.ac.in" className="underline underline-offset-2">iconfirm2.0@iitrpr.ac.in</a>
         </p>
       </div>
     </div>

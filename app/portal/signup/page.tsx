@@ -11,141 +11,87 @@ function SubmitBtn() {
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-xl bg-[var(--accent)] px-6 py-3.5 font-bold text-white transition hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] disabled:opacity-60"
+      className="w-full rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] disabled:opacity-60 shadow-sm"
     >
       {pending ? "Creating Account…" : "Create Account"}
     </button>
   );
 }
 
+const inputClass =
+  "w-full rounded-lg border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-[0.8125rem] outline-none placeholder:text-[var(--muted)]/55 transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_18%,transparent)]";
+
+const labelClass = "mb-1 block text-xs font-semibold text-[var(--foreground)]";
+
 export default function SignupPage() {
   const [state, formAction] = useActionState(signupAction, {});
 
   return (
-    <div className="flex min-h-[calc(100dvh-8rem)] items-center justify-center px-4 py-10">
-      <div className="w-full max-w-lg">
+    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-3">
+      <div className="w-full max-w-md">
+
+        {/* Badge */}
+        <div className="mb-2 flex justify-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-3 py-0.5 text-[0.65rem] font-bold tracking-wide text-[var(--primary)] shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            Author Registration · iConFIRM 2.0
+          </span>
+        </div>
+
         {/* Card */}
-        <div className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-[color-mix(in_srgb,var(--background)_98%,var(--foreground)_2%)] p-8 shadow-sm">
-          <div className="mb-6 text-center">
-            <h1 className="font-display text-2xl font-bold">Create Account</h1>
-            <p className="mt-1.5 text-sm opacity-60">
-              Register to submit your abstract to iConFIRM 2.0
-            </p>
-          </div>
+        <div className="rounded-2xl border border-[var(--line)] bg-white px-5 py-4 shadow-[0_4px_24px_rgba(10,61,98,0.08)]">
+          <h1 className="display-font mb-3 text-center text-[1.1rem] font-bold text-[var(--primary)]">
+            Create Account
+          </h1>
 
           {state.error && (
-            <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
+            <div className="mb-2 rounded-lg border border-red-100 bg-red-50 px-3 py-1.5 text-[0.75rem] font-medium text-red-700">
               {state.error}
             </div>
           )}
 
-          <form action={formAction} className="space-y-5">
-            {/* Full Name */}
+          <form action={formAction} className="space-y-2.5">
             <div>
-              <label htmlFor="name" className="mb-1.5 block text-sm font-semibold">
-                Full Name <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                required
-                placeholder="Dr. Jane Smith"
-                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[var(--background)] px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
-              />
+              <label htmlFor="name" className={labelClass}>Full Name <span className="text-red-500">*</span></label>
+              <input id="name" name="name" type="text" autoComplete="name" required
+                placeholder="Dr. Jane Smith" className={inputClass} />
             </div>
 
-            {/* Email */}
             <div>
-              <label htmlFor="email" className="mb-1.5 block text-sm font-semibold">
-                Email Address <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                placeholder="you@university.edu"
-                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[var(--background)] px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
-              />
+              <label htmlFor="email" className={labelClass}>Email <span className="text-red-500">*</span></label>
+              <input id="email" name="email" type="email" autoComplete="email" required
+                placeholder="you@university.edu" className={inputClass} />
             </div>
 
-            {/* Institution / Affiliation */}
-            <div>
-              <label htmlFor="affiliation" className="mb-1.5 block text-sm font-semibold">
-                Institution / Affiliation
-              </label>
-              <input
-                id="affiliation"
-                name="affiliation"
-                type="text"
-                autoComplete="organization"
-                placeholder="IIT Ropar / TATA Steel / …"
-                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[var(--background)] px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
-              />
+            {/* Institution + Phone — side by side */}
+            <div className="grid grid-cols-2 gap-2.5">
+              <div>
+                <label htmlFor="affiliation" className={labelClass}>Institution</label>
+                <input id="affiliation" name="affiliation" type="text" autoComplete="organization"
+                  placeholder="IIT Ropar…" className={inputClass} />
+              </div>
+              <div>
+                <label htmlFor="phone" className={labelClass}>Phone</label>
+                <input id="phone" name="phone" type="tel" autoComplete="tel"
+                  placeholder="+91 98765…" className={inputClass} />
+              </div>
             </div>
 
-            {/* Phone */}
             <div>
-              <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold">
-                Phone Number
-              </label>
-              <input
-                id="phone"
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                placeholder="+91 98765 43210"
-                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[var(--background)] px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
-              />
-            </div>
-
-            {/* Password */}
-            <div>
-              <label htmlFor="password" className="mb-1.5 block text-sm font-semibold">
-                Password <span className="text-red-500">*</span>
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="new-password"
-                required
-                minLength={8}
-                placeholder="Minimum 8 characters"
-                className="w-full rounded-xl border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] bg-[var(--background)] px-4 py-3 text-sm outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--accent)_25%,transparent)]"
-              />
-              <p className="mt-1.5 text-xs opacity-50">
-                Must be at least 8 characters. Use a strong password.
-              </p>
-            </div>
-
-            {/* Info box */}
-            <div className="rounded-xl bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] border border-[color-mix(in_srgb,var(--accent)_20%,transparent)] px-4 py-3 text-xs leading-relaxed">
-              <strong>After registration</strong>, you will receive a unique{" "}
-              <strong>Conference ID</strong> (e.g. ICONFIRM-2027-AB1234). This ID
-              is permanent and links all your submissions.
+              <label htmlFor="password" className={labelClass}>Password <span className="text-red-500">*</span></label>
+              <input id="password" name="password" type="password" autoComplete="new-password"
+                required minLength={8} placeholder="Min. 8 characters" className={inputClass} />
             </div>
 
             <SubmitBtn />
           </form>
 
-          <p className="mt-5 text-center text-sm opacity-60">
-            Already have an account?{" "}
-            <Link
-              href="/portal/login"
-              className="text-[var(--accent)] font-semibold hover:underline"
-            >
-              Sign In
-            </Link>
+          <p className="mt-2.5 text-center text-[0.72rem] text-[var(--muted)]">
+            A unique <strong>Conference ID</strong> is generated on registration.{" "}
+            Already have one?{" "}
+            <Link href="/portal/login" className="font-semibold text-[var(--accent)] underline-offset-2 hover:underline">Sign In</Link>
           </p>
         </div>
-
-        <p className="mt-4 text-center text-xs opacity-40">
-          By registering, you agree to submit authentic, original research.
-        </p>
       </div>
     </div>
   );
