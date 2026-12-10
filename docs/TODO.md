@@ -35,6 +35,7 @@ Legend: ✅ done · ❌ left · 🟡 partial
 8. [ ] **P4** — Camera-ready + schedule + attendance + certificates  
 9. [ ] **P5** — Accommodation / travel / helpdesk  
 10. [ ] **NF** — Role guards, AuditLog, EmailLog, signed URLs, domain verify  
+11. [ ] **QA** — Testing (unit / integration / E2E / UAT) before production  
 
 ---
 
@@ -291,6 +292,93 @@ Every email must include Conference ID (always) and Paper ID (when manuscript-re
 | Email templates | 14 |
 | Logistics | 3 |
 | Non-functional | 8 |
+| Testing / QA | ~25 |
+
+---
+
+## K. Testing (QA) — all left
+
+### K1. Setup
+
+- [ ] Test framework setup (Playwright and/or Vitest / Jest)  
+- [ ] Test Supabase project or local seed DB  
+- [ ] Seed fixtures: author, reviewer, admin users + sample papers  
+- [ ] CI job: lint + typecheck + unit tests on PR  
+- [ ] CI job: E2E smoke on main / staging  
+
+### K2. Auth & portal smoke
+
+- [ ] Signup creates User + Participant + Conference ID  
+- [ ] Duplicate email rejected  
+- [ ] Login success → dashboard  
+- [ ] Login failure (wrong password)  
+- [ ] Unauthenticated user redirected from `/portal/dashboard`  
+- [ ] Authenticated user redirected away from login/signup  
+- [ ] Logout clears session  
+
+### K3. Abstract / Paper ID
+
+- [ ] Submit abstract creates Paper + sequential Paper ID  
+- [ ] Validation: title / theme / abstract length  
+- [ ] Dashboard lists papers with correct status  
+- [ ] Paper detail page shows immutable IDs  
+- [ ] Concurrent submits do not duplicate Paper ID sequences  
+
+### K4. Admin
+
+- [ ] Non-admin cannot open `/admin/*`  
+- [ ] Screening queue lists submitted papers  
+- [ ] Admin can set under review / accept / reject / revision  
+- [ ] `adminNotes` saved and visible to author when appropriate  
+- [ ] Assign reviewer creates `ReviewAssignment`  
+- [ ] Payment verification approve / reject updates status  
+
+### K5. Reviewer
+
+- [ ] Non-reviewer cannot open `/reviewer/*`  
+- [ ] Reviewer only sees assigned papers  
+- [ ] Submit recommendation + comments  
+- [ ] Blind review hides author identity where required  
+
+### K6. Revision / payment / camera-ready
+
+- [ ] Revision upload keeps same Conference ID + Paper ID  
+- [ ] Registration fee matches `lib/content`  
+- [ ] Payment form validation (UTR, amount, proof file)  
+- [ ] Payment reject → resubmit loop  
+- [ ] Camera-ready upload + correction loop  
+- [ ] Certificate only after attendance / approved path  
+
+### K7. Emails
+
+- [ ] Each of 14 templates renders with Conference ID / Paper ID  
+- [ ] EmailLog records send status  
+- [ ] Failed send does not break the user action (graceful error)  
+
+### K8. Security & access
+
+- [ ] Author A cannot read Author B’s paper / files  
+- [ ] Reviewer cannot access unassigned papers  
+- [ ] Service role / secrets never exposed to client  
+- [ ] Signed upload URLs expire  
+- [ ] RLS / view access: `v_submissions` not public  
+
+### K9. UI / responsive
+
+- [ ] Signup / login fit viewport (desktop + mobile)  
+- [ ] Navbar: Register on site; Back to Site / Dashboard only when signed in  
+- [ ] Admin + reviewer layouts usable on tablet  
+- [ ] Forms show clear validation errors  
+
+### K10. UAT / production readiness
+
+- [ ] Full happy path dry-run (signup → abstract → review → accept → pay → camera-ready → certificate)  
+- [ ] Revision path dry-run  
+- [ ] Rejection path dry-run  
+- [ ] Payment rejection path dry-run  
+- [ ] Load check: many abstract submits (PaperCounter)  
+- [ ] Backup restore drill (DB + storage)  
+- [ ] Staging sign-off by MME / conference organizers  
 
 ---
 
