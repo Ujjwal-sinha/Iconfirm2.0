@@ -22,9 +22,9 @@ export default async function AdminUsersPage() {
         u."email",
         u."name",
         u."role",
-        u."affiliation",
+        COALESCE(u."affiliation", '') AS "affiliation",
         u."createdAt",
-        pt."conferenceId"
+        COALESCE(pt."conferenceId", '') AS "conferenceId"
       FROM "User" u
       LEFT JOIN "Participant" pt ON pt."userId" = u."id"
       ORDER BY u."createdAt" DESC
