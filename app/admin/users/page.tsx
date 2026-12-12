@@ -21,7 +21,6 @@ export default async function AdminUsersPage() {
   await connection();
   const session = await auth();
   const isFullAdmin = session?.user?.role === "ADMIN";
-  const defaultPassword = process.env.ADMIN_PASSWORD ?? "";
 
   const rows = (await db.query(
     db.raw.sql`
@@ -69,7 +68,7 @@ export default async function AdminUsersPage() {
       </div>
 
       {isFullAdmin ? (
-        <AddSubadminForm defaultPassword={defaultPassword} />
+        <AddSubadminForm />
       ) : (
         <p className="rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-xs text-[var(--muted)]">
           Only full admins can add subadmins.

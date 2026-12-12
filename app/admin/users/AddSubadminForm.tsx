@@ -20,11 +20,7 @@ function SubmitBtn() {
 const inputClass =
   "w-full rounded-lg border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--accent)]";
 
-export default function AddSubadminForm({
-  defaultPassword = "",
-}: {
-  defaultPassword?: string;
-}) {
+export default function AddSubadminForm() {
   const [state, formAction] = useActionState(createSubadminAction, {});
 
   return (
@@ -34,8 +30,8 @@ export default function AddSubadminForm({
     >
       <h3 className="text-sm font-bold text-[var(--primary)]">Add Subadmin</h3>
       <p className="mt-1 text-xs text-[var(--muted)]">
-        Subadmins can screen papers in the admin console. Only full admins can
-        create them.
+        Subadmins can screen papers in the admin console. You can reuse the same
+        password as the main admin if you want.
       </p>
 
       {state.error ? (
@@ -73,11 +69,11 @@ export default function AddSubadminForm({
           <label className="mb-1 block text-xs font-semibold">Password</label>
           <input
             name="password"
-            type="text"
+            type="password"
             required
             minLength={8}
-            defaultValue={defaultPassword}
-            placeholder="Min. 8 characters"
+            autoComplete="new-password"
+            placeholder="Same as admin password OK"
             className={inputClass}
           />
         </div>
