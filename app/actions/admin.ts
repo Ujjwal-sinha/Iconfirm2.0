@@ -115,6 +115,7 @@ export async function createSubadminAction(
   }
 
   revalidatePath("/admin/users");
+  revalidatePath("/admin/subadmins");
   revalidatePath("/admin");
   return { success: `Subadmin created: ${email}` };
 }

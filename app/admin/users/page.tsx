@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import { auth } from "@/auth";
 import { db } from "@/src/prisma/db";
-import AddSubadminForm from "./AddSubadminForm";
 
 export const metadata: Metadata = { title: "Users" };
 export const instant = false;
@@ -58,22 +58,24 @@ export default async function AdminUsersPage() {
 
   return (
     <div className="space-y-5">
-      <div>
-        <h2 className="display-font text-xl font-bold text-[var(--primary)]">
-          Users
-        </h2>
-        <p className="mt-1 text-sm text-[var(--muted)]">
-          {rows.length} account{rows.length === 1 ? "" : "s"}
-        </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="display-font text-xl font-bold text-[var(--primary)]">
+            Users
+          </h2>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            {rows.length} account{rows.length === 1 ? "" : "s"}
+          </p>
+        </div>
+        {isFullAdmin ? (
+          <Link
+            href="/admin/subadmins"
+            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white"
+          >
+            Manage Subadmins
+          </Link>
+        ) : null}
       </div>
-
-      {isFullAdmin ? (
-        <AddSubadminForm />
-      ) : (
-        <p className="rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-xs text-[var(--muted)]">
-          Only full admins can add subadmins.
-        </p>
-      )}
 
       <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
         <table className="min-w-full text-left text-sm">

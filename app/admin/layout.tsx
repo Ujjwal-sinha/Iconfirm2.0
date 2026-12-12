@@ -21,6 +21,7 @@ const nav = [
   { href: "/admin/schedule", label: "Schedule" },
   { href: "/admin/certificates", label: "Certificates" },
   { href: "/admin/users", label: "Users" },
+  { href: "/admin/subadmins", label: "Subadmins" },
 ];
 
 export default async function AdminLayout({
