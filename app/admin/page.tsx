@@ -5,18 +5,7 @@ import { db } from "@/src/prisma/db";
 export const metadata: Metadata = { title: "Overview" };
 export const instant = false;
 
-async function count(query: string): Promise<number> {
-  const rows = await db.query(
-    db.raw.sql([query] as unknown as TemplateStringsArray).returnsRow({
-      count: "pg/int8@1",
-    }).build()
-  );
-  // Fallback path using parameterized queries below instead
-  void rows;
-  return 0;
-}
-
-async function countWhere(status?: string): Promise<number> {
+async function countPapers(status?: string): Promise<number> {
   if (!status) {
     const rows = await db.query(
       db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper"`
@@ -34,8 +23,6 @@ async function countWhere(status?: string): Promise<number> {
 }
 
 export default async function AdminHomePage() {
-  void count; // keep helper unused path quiet if tree-shaken
-
   const [usersRows, papers, submitted, underReview, accepted, rejected, revision] =
     await Promise.all([
       db.query(
@@ -43,12 +30,12 @@ export default async function AdminHomePage() {
           .returnsRow({ count: "pg/int8@1" })
           .build()
       ),
-      countWhere(),
-      countWhere("SUBMITTED"),
-      countWhere("UNDER_REVIEW"),
-      countWhere("ACCEPTED"),
-      countWhere("REJECTED"),
-      countWhere("REVISION_REQUIRED"),
+      countPapers(),
+      countPapers("SUBMITTED"),
+      countPapers("UNDER_REVIEW"),
+      countPapers("ACCEPTED"),
+      countPapers("REJECTED"),
+      countPapers("REVISION_REQUIRED"),
     ]);
 
   const users = Number(
