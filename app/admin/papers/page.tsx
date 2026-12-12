@@ -58,7 +58,7 @@ export default async function AdminPapersPage({
         title: "pg/text@1",
         theme: "pg/text@1",
         status: "pg/text@1",
-        submittedAt: "pg/timestamptz@1",
+        submittedAt: "pg/timestamptz-date@1",
         conferenceId: "pg/text@1",
         authorName: "pg/text@1",
         authorEmail: "pg/text@1",

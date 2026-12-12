@@ -71,16 +71,16 @@ export default async function AdminPaperDetailPage({
         paperId: "pg/text@1",
         title: "pg/text@1",
         theme: "pg/text@1",
-        keywords: "pg/text",
+        keywords: "pg/text@1",
         abstractText: "pg/text@1",
         status: "pg/text@1",
-        adminNotes: "pg/text",
-        submittedAt: "pg/timestamptz@1",
+        adminNotes: "pg/text@1",
+        submittedAt: "pg/timestamptz-date@1",
         conferenceId: "pg/text@1",
         authorName: "pg/text@1",
         authorEmail: "pg/text@1",
-        authorAffiliation: "pg/text",
-        authorPhone: "pg/text",
+        authorAffiliation: "pg/text@1",
+        authorPhone: "pg/text@1",
       })
       .build()
   )) as PaperDetail[];

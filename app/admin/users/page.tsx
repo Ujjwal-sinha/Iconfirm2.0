@@ -35,9 +35,9 @@ export default async function AdminUsersPage() {
         email: "pg/text@1",
         name: "pg/text@1",
         role: "pg/text@1",
-        affiliation: "pg/text",
-        createdAt: "pg/timestamptz@1",
-        conferenceId: "pg/text",
+        affiliation: "pg/text@1",
+        createdAt: "pg/timestamptz-date@1",
+        conferenceId: "pg/text@1",
       })
       .build()
   )) as UserRow[];
