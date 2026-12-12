@@ -8,26 +8,26 @@ export const instant = false;
 async function countPapers(status?: string): Promise<number> {
   if (!status) {
     const rows = await db.query(
-      db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper"`
-        .returnsRow({ count: "pg/int8@1" })
+      db.raw.sql`SELECT COUNT(*)::int AS count FROM "Paper"`
+        .returnsRow({ count: "pg/int4@1" })
         .build()
     );
-    return Number((rows[0] as { count: number } | undefined)?.count ?? 0);
+    return Number(rows[0]?.count ?? 0);
   }
   const rows = await db.query(
-    db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper" WHERE "status" = ${status}`
-      .returnsRow({ count: "pg/int8@1" })
+    db.raw.sql`SELECT COUNT(*)::int AS count FROM "Paper" WHERE "status" = ${status}`
+      .returnsRow({ count: "pg/int4@1" })
       .build()
   );
-  return Number((rows[0] as { count: number } | undefined)?.count ?? 0);
+  return Number(rows[0]?.count ?? 0);
 }
 
 export default async function AdminHomePage() {
   const [usersRows, papers, submitted, underReview, accepted, rejected, revision] =
     await Promise.all([
       db.query(
-        db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "User"`
-          .returnsRow({ count: "pg/int8@1" })
+        db.raw.sql`SELECT COUNT(*)::int AS count FROM "User"`
+          .returnsRow({ count: "pg/int4@1" })
           .build()
       ),
       countPapers(),
@@ -38,9 +38,7 @@ export default async function AdminHomePage() {
       countPapers("REVISION_REQUIRED"),
     ]);
 
-  const users = Number(
-    (usersRows[0] as { count: number } | undefined)?.count ?? 0
-  );
+  const users = Number(usersRows[0]?.count ?? 0);
 
   const cards = [
     { label: "Users", value: users, href: "/admin/users" },

@@ -35,12 +35,13 @@ export async function updatePaperStatusAction(
   }
 
   try {
+    const notesValue = adminNotes.length > 0 ? adminNotes : "";
     const result = await db.query(
       db.raw.sql`
         UPDATE "Paper"
         SET
           "status" = ${status},
-          "adminNotes" = ${adminNotes || null},
+          "adminNotes" = NULLIF(${notesValue}, ''),
           "updatedAt" = NOW()
         WHERE "paperId" = ${paperId}
         RETURNING "paperId"
