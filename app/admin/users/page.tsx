@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { connection } from "next/server";
+import { auth } from "@/auth";
 import { db } from "@/src/prisma/db";
+import AddSubadminForm from "./AddSubadminForm";
 
 export const metadata: Metadata = { title: "Users" };
 export const instant = false;
@@ -17,6 +19,9 @@ type UserRow = {
 
 export default async function AdminUsersPage() {
   await connection();
+  const session = await auth();
+  const isFullAdmin = session?.user?.role === "ADMIN";
+  const defaultPassword = process.env.ADMIN_PASSWORD ?? "";
 
   const rows = (await db.query(
     db.raw.sql`
@@ -30,7 +35,14 @@ export default async function AdminUsersPage() {
         COALESCE(pt."conferenceId", '') AS "conferenceId"
       FROM "User" u
       LEFT JOIN "Participant" pt ON pt."userId" = u."id"
-      ORDER BY u."createdAt" DESC
+      ORDER BY
+        CASE u."role"
+          WHEN 'ADMIN' THEN 0
+          WHEN 'SUBADMIN' THEN 1
+          WHEN 'REVIEWER' THEN 2
+          ELSE 3
+        END,
+        u."createdAt" DESC
       LIMIT 500
     `
       .returnsRow({
@@ -56,6 +68,14 @@ export default async function AdminUsersPage() {
         </p>
       </div>
 
+      {isFullAdmin ? (
+        <AddSubadminForm defaultPassword={defaultPassword} />
+      ) : (
+        <p className="rounded-xl border border-[var(--line)] bg-white px-4 py-3 text-xs text-[var(--muted)]">
+          Only full admins can add subadmins.
+        </p>
+      )}
+
       <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
         <table className="min-w-full text-left text-sm">
           <thead className="border-b border-[var(--line)] bg-[var(--background)] text-xs uppercase tracking-wide text-[var(--muted)]">
@@ -73,6 +93,12 @@ export default async function AdminUsersPage() {
                 typeof row.createdAt === "string"
                   ? row.createdAt
                   : row.createdAt?.toISOString?.() ?? "";
+              const roleColor =
+                row.role === "ADMIN"
+                  ? "bg-[var(--accent-soft)] text-[var(--primary)]"
+                  : row.role === "SUBADMIN"
+                    ? "bg-indigo-50 text-indigo-800"
+                    : "bg-black/[0.05] text-[var(--primary)]";
               return (
                 <tr
                   key={row.id}
@@ -86,7 +112,9 @@ export default async function AdminUsersPage() {
                   </td>
                   <td className="px-4 py-3">{row.email}</td>
                   <td className="px-4 py-3">
-                    <span className="rounded-full bg-black/[0.05] px-2 py-0.5 text-[0.7rem] font-bold">
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[0.7rem] font-bold ${roleColor}`}
+                    >
                       {row.role}
                     </span>
                   </td>
