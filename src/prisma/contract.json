@@ -104,6 +104,10 @@
               {
                 "name": "ADMIN",
                 "value": "ADMIN"
+              },
+              {
+                "name": "SUBADMIN",
+                "value": "SUBADMIN"
               }
             ]
           }
@@ -1521,8 +1525,8 @@
             "User": {
               "checks": [
                 {
-                  "expression": "\"role\" IN ('AUTHOR', 'REVIEWER', 'ADMIN')",
-                  "name": "User_role_check_37bf3938",
+                  "expression": "\"role\" IN ('AUTHOR', 'REVIEWER', 'ADMIN', 'SUBADMIN')",
+                  "name": "User_role_check_0d140c9e",
                   "prefix": "User_role_check"
                 }
               ],
@@ -1628,7 +1632,8 @@
               "values": [
                 "AUTHOR",
                 "REVIEWER",
-                "ADMIN"
+                "ADMIN",
+                "SUBADMIN"
               ]
             }
           }
@@ -1637,7 +1642,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "fb6dfc50d05eefb111ccf7109f057e501109a4885fecdc2b442ac2c8d13ae2b1"
+    "storageHash": "b9d8982baa15f0f7e6f05774a72099723577c252c4ba84c670075b2eb2049d3c"
   },
   "execution": {
     "executionHash": "19c12d66141b23d0d3b308a406dee1784ef25471b744e3ecad6514de597bd723",

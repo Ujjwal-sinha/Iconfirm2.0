@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'fb6dfc50d05eefb111ccf7109f057e501109a4885fecdc2b442ac2c8d13ae2b1'>;
+  StorageHashBase<'b9d8982baa15f0f7e6f05774a72099723577c252c4ba84c670075b2eb2049d3c'>;
 export type ExecutionHash =
   ExecutionHashBase<'19c12d66141b23d0d3b308a406dee1784ef25471b744e3ecad6514de597bd723'>;
 export type ProfileHash =
@@ -305,8 +305,8 @@ type FieldTypeOverrides = {
       };
       readonly User: {
         readonly role: {
-          readonly output: 'AUTHOR' | 'REVIEWER' | 'ADMIN';
-          readonly input: 'AUTHOR' | 'REVIEWER' | 'ADMIN';
+          readonly output: 'AUTHOR' | 'REVIEWER' | 'ADMIN' | 'SUBADMIN';
+          readonly input: 'AUTHOR' | 'REVIEWER' | 'ADMIN' | 'SUBADMIN';
         };
       };
     };
@@ -362,8 +362,8 @@ type ColumnTypeOverrides = {
     };
     readonly User: {
       readonly role: {
-        readonly output: 'AUTHOR' | 'REVIEWER' | 'ADMIN';
-        readonly input: 'AUTHOR' | 'REVIEWER' | 'ADMIN';
+        readonly output: 'AUTHOR' | 'REVIEWER' | 'ADMIN' | 'SUBADMIN';
+        readonly input: 'AUTHOR' | 'REVIEWER' | 'ADMIN' | 'SUBADMIN';
       };
     };
   };
@@ -1052,7 +1052,7 @@ type ContractBase = Omit<
             };
             readonly Role: {
               readonly kind: 'valueSet';
-              readonly values: readonly ['AUTHOR', 'REVIEWER', 'ADMIN'];
+              readonly values: readonly ['AUTHOR', 'REVIEWER', 'ADMIN', 'SUBADMIN'];
             };
           };
         };
@@ -1641,6 +1641,7 @@ type ContractBase = Omit<
               { readonly name: 'AUTHOR'; readonly value: 'AUTHOR' },
               { readonly name: 'REVIEWER'; readonly value: 'REVIEWER' },
               { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+              { readonly name: 'SUBADMIN'; readonly value: 'SUBADMIN' },
             ];
           };
         };
@@ -1663,6 +1664,7 @@ type ContractBase = Omit<
             { readonly name: 'AUTHOR'; readonly value: 'AUTHOR' },
             { readonly name: 'REVIEWER'; readonly value: 'REVIEWER' },
             { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+            { readonly name: 'SUBADMIN'; readonly value: 'SUBADMIN' },
           ];
         };
       };
