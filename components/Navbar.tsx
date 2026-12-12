@@ -259,7 +259,22 @@ export default function Navbar() {
               </Link>
             );
           })}
-          {showDashboard ? (
+          {isAdmin ? (
+            <div className="mt-3 mb-2 flex gap-2">
+              <Link
+                href="/"
+                className="flex-1 inline-flex min-h-11 items-center justify-center rounded-full border border-black/[0.1] px-4 py-3 text-[15px] font-semibold text-[#1d1d1f]/70"
+              >
+                ← Back to Site
+              </Link>
+              <Link
+                href="/admin"
+                className="flex-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-3 text-[15px] font-bold text-white"
+              >
+                Admin
+              </Link>
+            </div>
+          ) : showDashboard ? (
             <div className="mt-3 mb-2 flex gap-2">
               <Link
                 href="/"

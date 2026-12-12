@@ -6,12 +6,16 @@ import bcrypt from "bcryptjs";
 import pg from "pg";
 
 const email = process.env.ADMIN_EMAIL ?? "riselab@iitrpr.ac.in";
-const password = process.env.ADMIN_PASSWORD ?? "Lava_27@1234";
+const password = process.env.ADMIN_PASSWORD;
 const name = process.env.ADMIN_NAME ?? "RISE Lab Admin";
 const databaseUrl = process.env.DIRECT_URL || process.env.DATABASE_URL;
 
 if (!databaseUrl) {
   console.error("Missing DATABASE_URL / DIRECT_URL");
+  process.exit(1);
+}
+if (!password) {
+  console.error("Set ADMIN_PASSWORD in .env before seeding.");
   process.exit(1);
 }
 

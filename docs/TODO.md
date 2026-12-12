@@ -25,10 +25,11 @@ Legend: ✅ done · ❌ left · 🟡 partial
 
 ## Priority order
 
-1. [ ] **P0** — Live Supabase `.env` + migrations + test signup/abstract  
+1. [x] **P0** — Live Supabase `.env` + migrations + admin seed  
 2. [ ] **P1** — Resend + submission confirmation email  
 3. [ ] **P2a** — `/portal/papers` + paper detail page  
-4. [ ] **P2b** — Admin screening (`/admin`, `/admin/papers/[id]`)  
+4. [x] **P2b** — Admin screening (`/admin`, `/admin/papers/[id]`) — core done  
+
 5. [ ] **P2c** — Reviewer assign + desk + review form  
 6. [ ] **P2d** — Revision upload + workflow emails  
 7. [ ] **P3** — Registration + payment + admin payment verification  
@@ -61,9 +62,10 @@ Legend: ✅ done · ❌ left · 🟡 partial
 - [x] Conference ID on signup  
 - [x] Paper ID on abstract submit  
 - [x] `.env` / `.env.example` (Supabase)  
-- [ ] Real Supabase `.env` filled + DB connected  
-- [ ] Migrations applied on live Supabase project  
-- [ ] Seed real admin user (valid bcrypt hash)  
+- [x] Real Supabase `.env` filled + DB connected  
+- [x] Migrations applied on live Supabase project  
+- [x] Seed real admin user (valid bcrypt hash) — `riselab@iitrpr.ac.in`  
+
 - [ ] Role guards on every admin / reviewer action  
 - [ ] `AuditLog` table + status-change logging  
 - [ ] `EmailLog` table  
@@ -89,18 +91,20 @@ Legend: ✅ done · ❌ left · 🟡 partial
 
 ---
 
-## D. Admin console — pages (all left)
+## D. Admin console — pages
 
-- [ ] `/admin` — admin home  
-- [ ] `/admin/papers` — screening queue  
-- [ ] `/admin/papers/[paperId]` — assign reviewers, decisions, notes  
-- [ ] `/admin/payments` — bank verification queue  
-- [ ] `/admin/registrations`  
-- [ ] `/admin/schedule` — presentation slots  
-- [ ] `/admin/certificates` — issue certificates  
-- [ ] `/admin/users` — manage roles (reviewers / admins)  
-- [ ] Admin-only layout + nav  
-- [ ] Admin actions: under review / accept / reject / revision required  
+- [x] `/admin` — admin home (stats overview)  
+- [x] `/admin/papers` — screening queue + filters/search  
+- [x] `/admin/papers/[paperId]` — decisions + admin notes  
+- [x] `/admin/users` — user list  
+- [x] Admin-only layout + nav + role guard  
+- [x] Admin actions: under review / accept / reject / revision required  
+- [ ] `/admin/payments` — bank verification queue (stub page only)  
+- [ ] `/admin/registrations` (stub page only)  
+- [ ] `/admin/schedule` — presentation slots (stub page only)  
+- [ ] `/admin/certificates` — issue certificates (stub page only)  
+- [ ] `/admin/users` — manage roles (promote reviewer/admin)  
+- [ ] Assign reviewers on paper detail  
 - [ ] Admin bank verification approve / reject  
 - [ ] Admin final manuscript verify / correction request  
 - [ ] Admin attendance marking  
