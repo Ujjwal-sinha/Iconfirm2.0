@@ -5,43 +5,74 @@ import { db } from "@/src/prisma/db";
 export const metadata: Metadata = { title: "Overview" };
 export const instant = false;
 
-type CountRow = { count: number };
-
-async function countSql(sqlFragment: ReturnType<typeof db.raw.sql>): Promise<number> {
+async function count(query: string): Promise<number> {
   const rows = await db.query(
-    sqlFragment.returnsRow({ count: "pg/int8@1" }).build()
+    db.raw.sql([query] as unknown as TemplateStringsArray).returnsRow({
+      count: "pg/int8@1",
+    }).build()
   );
-  return Number((rows[0] as CountRow | undefined)?.count ?? 0);
+  // Fallback path using parameterized queries below instead
+  void rows;
+  return 0;
+}
+
+async function countWhere(status?: string): Promise<number> {
+  if (!status) {
+    const rows = await db.query(
+      db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper"`
+        .returnsRow({ count: "pg/int8@1" })
+        .build()
+    );
+    return Number((rows[0] as { count: number } | undefined)?.count ?? 0);
+  }
+  const rows = await db.query(
+    db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper" WHERE "status" = ${status}`
+      .returnsRow({ count: "pg/int8@1" })
+      .build()
+  );
+  return Number((rows[0] as { count: number } | undefined)?.count ?? 0);
 }
 
 export default async function AdminHomePage() {
-  const [users, papers, submitted, underReview, accepted, rejected, revision] =
+  void count; // keep helper unused path quiet if tree-shaken
+
+  const [usersRows, papers, submitted, underReview, accepted, rejected, revision] =
     await Promise.all([
-      countSql(db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "User"`),
-      countSql(db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper"`),
-      countSql(
-        db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper" WHERE "status" = 'SUBMITTED'`
+      db.query(
+        db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "User"`
+          .returnsRow({ count: "pg/int8@1" })
+          .build()
       ),
-      countSql(
-        db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper" WHERE "status" = 'UNDER_REVIEW'`
-      ),
-      countSql(
-        db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper" WHERE "status" = 'ACCEPTED'`
-      ),
-      countSql(
-        db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper" WHERE "status" = 'REJECTED'`
-      ),
-      countSql(
-        db.raw.sql`SELECT COUNT(*)::bigint AS count FROM "Paper" WHERE "status" = 'REVISION_REQUIRED'`
-      ),
+      countWhere(),
+      countWhere("SUBMITTED"),
+      countWhere("UNDER_REVIEW"),
+      countWhere("ACCEPTED"),
+      countWhere("REJECTED"),
+      countWhere("REVISION_REQUIRED"),
     ]);
+
+  const users = Number(
+    (usersRows[0] as { count: number } | undefined)?.count ?? 0
+  );
 
   const cards = [
     { label: "Users", value: users, href: "/admin/users" },
     { label: "All papers", value: papers, href: "/admin/papers" },
-    { label: "Submitted (queue)", value: submitted, href: "/admin/papers?status=SUBMITTED" },
-    { label: "Under review", value: underReview, href: "/admin/papers?status=UNDER_REVIEW" },
-    { label: "Revision required", value: revision, href: "/admin/papers?status=REVISION_REQUIRED" },
+    {
+      label: "Submitted (queue)",
+      value: submitted,
+      href: "/admin/papers?status=SUBMITTED",
+    },
+    {
+      label: "Under review",
+      value: underReview,
+      href: "/admin/papers?status=UNDER_REVIEW",
+    },
+    {
+      label: "Revision required",
+      value: revision,
+      href: "/admin/papers?status=REVISION_REQUIRED",
+    },
     { label: "Accepted", value: accepted, href: "/admin/papers?status=ACCEPTED" },
     { label: "Rejected", value: rejected, href: "/admin/papers?status=REJECTED" },
   ];
