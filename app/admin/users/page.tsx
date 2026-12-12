@@ -16,6 +16,8 @@ type UserRow = {
 };
 
 export default async function AdminUsersPage() {
+  await connection();
+
   const rows = (await db.query(
     db.raw.sql`
       SELECT
