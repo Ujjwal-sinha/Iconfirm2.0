@@ -158,22 +158,7 @@ export default function Navbar() {
         </nav>
 
         <div className="relative z-20 flex items-center justify-end justify-self-end gap-2">
-          {isAdmin ? (
-            <>
-              <Link
-                href="/"
-                className="hidden items-center gap-1 rounded-full border border-black/[0.1] px-3.5 py-2 text-[14px] font-semibold text-[#1d1d1f]/70 transition hover:bg-black/[0.05] hover:text-[#1d1d1f] sm:inline-flex"
-              >
-                ← Back to Site
-              </Link>
-              <Link
-                href="/admin"
-                className="hidden items-center rounded-lg bg-[var(--accent)] px-4 py-2 text-[14px] font-bold text-white transition hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] sm:inline-flex"
-              >
-                Admin
-              </Link>
-            </>
-          ) : showDashboard ? (
+          {isAdmin ? null : showDashboard ? (
             <>
               <Link
                 href="/"
@@ -259,22 +244,7 @@ export default function Navbar() {
               </Link>
             );
           })}
-          {isAdmin ? (
-            <div className="mt-3 mb-2 flex gap-2">
-              <Link
-                href="/"
-                className="flex-1 inline-flex min-h-11 items-center justify-center rounded-full border border-black/[0.1] px-4 py-3 text-[15px] font-semibold text-[#1d1d1f]/70"
-              >
-                ← Back to Site
-              </Link>
-              <Link
-                href="/admin"
-                className="flex-1 inline-flex min-h-11 items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-3 text-[15px] font-bold text-white"
-              >
-                Admin
-              </Link>
-            </div>
-          ) : showDashboard ? (
+          {isAdmin ? null : showDashboard ? (
             <div className="mt-3 mb-2 flex gap-2">
               <Link
                 href="/"
