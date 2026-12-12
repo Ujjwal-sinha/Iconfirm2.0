@@ -41,6 +41,7 @@ export default async function DashboardPage({
     .first();
 
   if (!user) redirect("/portal/login");
+  if (user.role === "ADMIN") redirect("/admin");
 
   const participant = await db.orm.public.Participant
     .where({ userId: user.id })

@@ -10,7 +10,8 @@
     "lint": "eslint",
     "contract:emit": "prisma contract emit",
     "db:init": "prisma db init",
-    "db:migrate": "prisma db update"
+    "db:migrate": "prisma db update",
+    "db:seed-admin": "node --env-file=.env scripts/seed-admin.mjs"
   },
   "dependencies": {
     "@prisma/client": "^7.10.1",

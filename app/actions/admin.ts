@@ -35,7 +35,7 @@ export async function updatePaperStatusAction(
   }
 
   try {
-    await db.query(
+    const result = await db.query(
       db.raw.sql`
         UPDATE "Paper"
         SET
@@ -43,8 +43,12 @@ export async function updatePaperStatusAction(
           "adminNotes" = ${adminNotes || null},
           "updatedAt" = NOW()
         WHERE "paperId" = ${paperId}
-      `.build()
+        RETURNING "paperId"
+      `
+        .returnsRow({ paperId: "pg/text@1" })
+        .build()
     );
+    if (!result[0]) return { error: "Paper not found." };
   } catch (err) {
     console.error("updatePaperStatusAction:", err);
     return { error: "Failed to update paper status." };
