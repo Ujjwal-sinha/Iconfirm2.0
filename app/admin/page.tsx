@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { db } from "@/src/prisma/db";
 
 export const metadata: Metadata = { title: "Overview" };
@@ -23,6 +24,8 @@ async function countPapers(status?: string): Promise<number> {
 }
 
 export default async function AdminHomePage() {
+  await connection();
+
   const [usersRows, papers, submitted, underReview, accepted, rejected, revision] =
     await Promise.all([
       db.query(

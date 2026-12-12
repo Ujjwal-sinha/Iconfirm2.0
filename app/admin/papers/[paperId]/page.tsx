@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { db } from "@/src/prisma/db";
 import {
   ADMIN_DECISION_ACTIONS,
@@ -41,6 +42,8 @@ export default async function AdminPaperDetailPage({
 }: {
   params: Promise<{ paperId: string }>;
 }) {
+  await connection();
+
   const { paperId } = await params;
 
   const rows = (await db.query(

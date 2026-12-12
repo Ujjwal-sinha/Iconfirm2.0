@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
 import { db } from "@/src/prisma/db";
 import { STATUS_LABEL } from "@/lib/paperStatus";
 
@@ -22,6 +23,8 @@ export default async function AdminPapersPage({
 }: {
   searchParams: Promise<{ status?: string; q?: string }>;
 }) {
+  await connection();
+
   const params = await searchParams;
   const status = params.status?.trim() || "";
   const q = params.q?.trim() || "";

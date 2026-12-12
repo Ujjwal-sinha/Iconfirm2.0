@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { db } from "@/src/prisma/db";
 
 export const metadata: Metadata = { title: "Users" };
