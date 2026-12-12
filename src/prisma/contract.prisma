@@ -6,6 +6,7 @@ enum Role {
   AUTHOR
   REVIEWER
   ADMIN
+  SUBADMIN
 }
 
 enum PaperStatus {

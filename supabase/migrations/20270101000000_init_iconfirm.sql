@@ -54,7 +54,7 @@ CREATE TABLE IF NOT EXISTS "User" (
   "affiliation"  TEXT,
   "role"         TEXT         NOT NULL DEFAULT 'AUTHOR'
                    CONSTRAINT "User_role_check"
-                   CHECK ("role" IN ('AUTHOR', 'REVIEWER', 'ADMIN')),
+                   CHECK ("role" IN ('AUTHOR', 'REVIEWER', 'ADMIN', 'SUBADMIN')),
   "createdAt"    TIMESTAMPTZ(3) NOT NULL DEFAULT NOW(),
   "updatedAt"    TIMESTAMPTZ(3) NOT NULL DEFAULT NOW(),
 

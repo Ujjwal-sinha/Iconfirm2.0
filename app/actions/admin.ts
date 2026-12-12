@@ -1,5 +1,6 @@
 "use server";
 
+import bcrypt from "bcryptjs";
 import { auth } from "@/auth";
 import { db } from "@/src/prisma/db";
 import { PAPER_STATUSES, type PaperStatus } from "@/lib/paperStatus";
@@ -10,7 +11,18 @@ export type AdminActionState = {
   success?: string;
 };
 
-async function assertAdmin() {
+async function assertStaff() {
+  const session = await auth();
+  if (
+    !session?.user?.id ||
+    (session.user.role !== "ADMIN" && session.user.role !== "SUBADMIN")
+  ) {
+    return null;
+  }
+  return session;
+}
+
+async function assertFullAdmin() {
   const session = await auth();
   if (!session?.user?.id || session.user.role !== "ADMIN") {
     return null;
@@ -22,7 +34,7 @@ export async function updatePaperStatusAction(
   _prev: AdminActionState,
   formData: FormData
 ): Promise<AdminActionState> {
-  const session = await assertAdmin();
+  const session = await assertStaff();
   if (!session) return { error: "Unauthorized." };
 
   const paperId = String(formData.get("paperId") ?? "").trim();

@@ -56,7 +56,10 @@ export const authConfig: NextAuthConfig = {
       // Already logged in → skip auth pages
       if (isAuthPage && isLoggedIn) {
         const role = (auth?.user as { role?: string } | undefined)?.role;
-        const dest = role === "ADMIN" ? "/admin" : "/portal/dashboard";
+        const dest =
+          role === "ADMIN" || role === "SUBADMIN"
+            ? "/admin"
+            : "/portal/dashboard";
         return NextResponse.redirect(new URL(dest, nextUrl));
       }
 
