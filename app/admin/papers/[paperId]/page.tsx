@@ -50,16 +50,16 @@ export default async function AdminPaperDetailPage({
         p."paperId",
         p."title",
         p."theme",
-        p."keywords",
+        COALESCE(p."keywords", '') AS "keywords",
         p."abstractText",
         p."status",
-        p."adminNotes",
+        COALESCE(p."adminNotes", '') AS "adminNotes",
         p."submittedAt",
         pt."conferenceId",
         u."name" AS "authorName",
         u."email" AS "authorEmail",
-        u."affiliation" AS "authorAffiliation",
-        u."phone" AS "authorPhone"
+        COALESCE(u."affiliation", '') AS "authorAffiliation",
+        COALESCE(u."phone", '') AS "authorPhone"
       FROM "Paper" p
       JOIN "Participant" pt ON pt."id" = p."participantId"
       JOIN "User" u ON u."id" = pt."userId"
