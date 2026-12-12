@@ -84,14 +84,12 @@ export async function createSubadminAction(
 
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
-  const password = String(formData.get("password") ?? "");
   const affiliation = String(formData.get("affiliation") ?? "").trim();
+  // Fixed staff password — not choosable in the form
+  const password = process.env.ADMIN_PASSWORD || "Lava_27@1234";
 
-  if (!name || !email || !password) {
-    return { error: "Name, email, and password are required." };
-  }
-  if (password.length < 8) {
-    return { error: "Password must be at least 8 characters." };
+  if (!name || !email) {
+    return { error: "Name and email are required." };
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { error: "Enter a valid email address." };

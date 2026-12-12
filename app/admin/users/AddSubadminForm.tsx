@@ -30,8 +30,8 @@ export default function AddSubadminForm() {
     >
       <h3 className="text-sm font-bold text-[var(--primary)]">Add Subadmin</h3>
       <p className="mt-1 text-xs text-[var(--muted)]">
-        Subadmins can screen papers in the admin console. You can reuse the same
-        password as the main admin if you want.
+        Subadmins can screen papers in the admin console. Password is fixed to
+        the shared staff password (not editable here).
       </p>
 
       {state.error ? (
@@ -65,19 +65,7 @@ export default function AddSubadminForm() {
             className={inputClass}
           />
         </div>
-        <div>
-          <label className="mb-1 block text-xs font-semibold">Password</label>
-          <input
-            name="password"
-            type="password"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            placeholder="Same as admin password OK"
-            className={inputClass}
-          />
-        </div>
-        <div>
+        <div className="sm:col-span-2">
           <label className="mb-1 block text-xs font-semibold">
             Affiliation (optional)
           </label>
