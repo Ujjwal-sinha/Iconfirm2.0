@@ -33,7 +33,11 @@ export default function HomeHero() {
         />
       ))}
 
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,40,72,0.58)_0%,rgba(6,40,72,0.74)_45%,rgba(6,40,72,0.93)_100%)]" />
+      <div className="absolute inset-0 bg-black/20" />
+      <div
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(15,32,48,0.32)_0%,rgba(10,49,78,0.42)_42%,rgba(6,40,72,0.62)_100%)]"
+        aria-hidden
+      />
 
       <div className="container-site relative flex min-h-[min(100svh-4.25rem,900px)] flex-col items-center justify-start gap-1.5 px-4 pt-4 pb-10 text-center text-white sm:gap-2.5 sm:pt-5 sm:pb-12 lg:pt-6">
         <div className="animate-fade-up flex max-w-full flex-wrap items-center justify-center gap-3 rounded-full border border-[rgba(184,134,11,0.45)] bg-[linear-gradient(135deg,rgba(184,134,11,0.22),rgba(255,255,255,0.08)_45%,rgba(184,134,11,0.14))] px-3.5 py-2 shadow-[0_0_28px_rgba(184,134,11,0.18)] backdrop-blur-md sm:gap-3.5 sm:px-5 sm:py-2.5">
