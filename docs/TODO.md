@@ -1,7 +1,7 @@
 # iConFIRM 2.0 — Complete Build Todo List
 
 **Source of truth:** `docs/ARCHITECTURE.md`  
-**Last updated:** 14 December 2026 *(verified against codebase)*  
+**Last updated:** 14 December 2026 *(P1 email wired)*  
 
 Legend: ✅ done · ❌ left · 🟡 partial  
 
@@ -12,13 +12,13 @@ Legend: ✅ done · ❌ left · 🟡 partial
 | Area | Status |
 |------|--------|
 | Public marketing site | ✅ ~100% |
-| Author auth + abstract submit | 🟡 ~85% (submit works; confirmation email not wired) |
+| Author auth + abstract submit | 🟡 ~90% (confirmation email wired; needs live Resend key + domain) |
 | Admin console | 🟡 ~45% (screening + users + subadmins done; payments/etc. stubs) |
 | Reviewer desk | ❌ 0% (no `/reviewer` routes) |
 | Registration & payment | ❌ ~5% (`Registration` schema only; no Payment tables / UI) |
 | Camera-ready → certificate | ❌ 0% |
 | Logistics | ❌ 0% |
-| Email templates (14) | ❌ 0% (`resend` package + env placeholders only) |
+| Email templates (14) | 🟡 1/14 (submission confirmation; rest not sent) |
 | Testing / QA | ❌ 0% (no Vitest / Playwright / CI tests) |
 | **Overall portal** | **~35–40% done · ~60–65% left** |
 
@@ -29,7 +29,7 @@ Legend: ✅ done · ❌ left · 🟡 partial
 1. [x] **P0** — Live Supabase `.env` + migrations + admin seed  
 2. [x] **P2b** — Admin screening + decisions + notes  
 3. [x] **P2b+** — Subadmin role + `/admin/subadmins` section  
-4. [ ] **P1** — Wire Resend send path + submission confirmation email *(dep installed; no send code yet)*  
+4. [x] **P1** — Wire Resend send path + submission confirmation email *(skips cleanly if `RESEND_API_KEY` is empty)*  
 5. [ ] **P2a** — `/portal/papers` + paper detail *(dashboard has a basic list only)*  
 6. [ ] **P2c** — Reviewer assign + desk + review form  
 7. [ ] **P2d** — Revision upload + workflow emails  
@@ -74,7 +74,7 @@ Legend: ✅ done · ❌ left · 🟡 partial
 ### Left
 
 - [ ] Role guards for **reviewer** routes / actions (`proxy.ts` matcher still only `/portal/*` + `/admin/*`)  
-- [ ] Wire Resend client + actually send mail (no `new Resend` / template senders yet)  
+- [x] Wire Resend client + submission confirmation sender (`lib/email.ts`)  
 - [ ] `AuditLog` table + status-change logging  
 - [ ] `EmailLog` table  
 - [ ] Supabase Storage bucket + signed upload URLs  
@@ -187,7 +187,7 @@ Legend: ✅ done · ❌ left · 🟡 partial
 - [x] Login / signup required before submit  
 - [x] Generate Conference ID  
 - [x] Submit abstract + generate Paper ID  
-- [ ] Submission confirmation email  
+- [x] Submission confirmation email  
 
 ### G2. Admin initial check
 
@@ -239,11 +239,11 @@ Legend: ✅ done · ❌ left · 🟡 partial
 
 ---
 
-## H. Email templates (Resend) — 14 left
+## H. Email templates (Resend) — 13 left
 
-*(Package + env keys exist; none of these are implemented as senders.)*
+*(Sender exists for template 1. Remaining templates are not implemented.)*
 
-- [ ] 1. Submission confirmation  
+- [x] 1. Submission confirmation  
 - [ ] 2. Admin screening update  
 - [ ] 3. Reviewer assignment  
 - [ ] 4. Revision required  
@@ -341,7 +341,7 @@ Legend: ✅ done · ❌ left · 🟡 partial
 | Reviewer desk | 5 |
 | New DB entities | 12 |
 | Workflow steps (email + revision + pay + CR) | ~25 |
-| Email templates | 14 |
+| Email templates | 13 |
 | Logistics | 3 |
 | Testing / QA | ~25 |
 
@@ -349,8 +349,7 @@ Legend: ✅ done · ❌ left · 🟡 partial
 
 ## Next recommended builds
 
-1. **Resend** — submission confirmation (Conference ID + Paper ID)  
-2. **Author paper pages** — `/portal/papers` + detail  
+1. **Author paper pages** — `/portal/papers` + detail  
 3. **Reviewer desk** — assign + review form  
 4. **Revision upload** via Supabase Storage  
 5. **Registration / payment** + admin verify  

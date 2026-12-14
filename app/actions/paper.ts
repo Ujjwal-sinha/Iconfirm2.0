@@ -3,6 +3,7 @@
 import { auth } from "@/auth";
 import { db } from "@/src/prisma/db";
 import { formatPaperId } from "@/lib/idgen";
+import { sendSubmissionConfirmation } from "@/lib/emails/submissionConfirmation";
 import { redirect } from "next/navigation";
 
 export type PaperState = {
@@ -75,6 +76,18 @@ export async function submitAbstractAction(
   } catch (err) {
     console.error("Abstract submission error:", err);
     return { error: "Submission failed. Please try again." };
+  }
+
+  const user = await db.orm.public.User.where({ id: session.user.id }).first();
+  if (user?.email) {
+    await sendSubmissionConfirmation({
+      to: user.email,
+      name: user.name,
+      conferenceId: participant.conferenceId,
+      paperId,
+      title,
+      theme,
+    });
   }
 
   redirect("/portal/dashboard?submitted=1");
