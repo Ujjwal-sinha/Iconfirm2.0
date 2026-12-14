@@ -42,6 +42,13 @@ function fromAddress() {
   return `${site.shortName} <${email}>`;
 }
 
+/** Resend allows this sender before the conference domain is verified. */
+const RESEND_TEST_FROM = `${site.shortName} <onboarding@resend.dev>`;
+
+function testRecipient() {
+  return process.env.RESEND_TEST_TO?.trim() || "";
+}
+
 /**
  * Sends one workflow email via Resend.
  * Missing API key skips the send so local submit still succeeds.
@@ -61,14 +68,24 @@ export async function sendEmail(input: EmailSendInput): Promise<EmailSendResult>
     return { ...base, status: "skipped", error: "RESEND_API_KEY is not set" };
   }
 
+  const testTo = testRecipient();
+  const redirected = Boolean(testTo) && testTo.toLowerCase() !== input.to.toLowerCase();
+  const to = testTo || input.to;
+  const subject = redirected ? `[test for ${input.to}] ${input.subject}` : input.subject;
+  const banner = redirected
+    ? `Test delivery: this copy was sent to ${testTo} instead of ${input.to}.\n\n`
+    : "";
+
   try {
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
-      from: fromAddress(),
-      to: input.to,
-      subject: input.subject,
-      html: input.html,
-      text: input.text,
+      from: testTo ? RESEND_TEST_FROM : fromAddress(),
+      to,
+      subject,
+      html: redirected
+        ? `<p style="font-family:Arial,sans-serif;font-size:13px;color:#5c4a12;background:#f7f3e8;padding:12px 16px;">Test delivery to ${testTo}. Intended recipient: ${input.to}.</p>${input.html}`
+        : input.html,
+      text: banner + (input.text ?? ""),
     });
 
     if (error) {
@@ -78,6 +95,7 @@ export async function sendEmail(input: EmailSendInput): Promise<EmailSendResult>
 
     const result: EmailSendResult = {
       ...base,
+      to,
       status: "sent",
       messageId: data?.id,
     };
