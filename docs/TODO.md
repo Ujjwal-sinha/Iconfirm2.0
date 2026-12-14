@@ -1,7 +1,7 @@
 # iConFIRM 2.0 — Complete Build Todo List
 
 **Source of truth:** `docs/ARCHITECTURE.md`  
-**Last updated:** 12 December 2026  
+**Last updated:** 14 December 2026 *(verified against codebase)*  
 
 Legend: ✅ done · ❌ left · 🟡 partial  
 
@@ -12,14 +12,14 @@ Legend: ✅ done · ❌ left · 🟡 partial
 | Area | Status |
 |------|--------|
 | Public marketing site | ✅ ~100% |
-| Author auth + abstract submit | 🟡 ~85% (email still missing) |
+| Author auth + abstract submit | 🟡 ~85% (submit works; confirmation email not wired) |
 | Admin console | 🟡 ~45% (screening + users + subadmins done; payments/etc. stubs) |
-| Reviewer desk | ❌ 0% |
-| Registration & payment | ❌ ~5% (schema stub only) |
+| Reviewer desk | ❌ 0% (no `/reviewer` routes) |
+| Registration & payment | ❌ ~5% (`Registration` schema only; no Payment tables / UI) |
 | Camera-ready → certificate | ❌ 0% |
 | Logistics | ❌ 0% |
-| Email templates (14) | ❌ 0% |
-| Testing / QA | ❌ 0% |
+| Email templates (14) | ❌ 0% (`resend` package + env placeholders only) |
+| Testing / QA | ❌ 0% (no Vitest / Playwright / CI tests) |
 | **Overall portal** | **~35–40% done · ~60–65% left** |
 
 ---
@@ -29,8 +29,8 @@ Legend: ✅ done · ❌ left · 🟡 partial
 1. [x] **P0** — Live Supabase `.env` + migrations + admin seed  
 2. [x] **P2b** — Admin screening + decisions + notes  
 3. [x] **P2b+** — Subadmin role + `/admin/subadmins` section  
-4. [ ] **P1** — Resend + submission confirmation email  
-5. [ ] **P2a** — `/portal/papers` + paper detail page  
+4. [ ] **P1** — Wire Resend send path + submission confirmation email *(dep installed; no send code yet)*  
+5. [ ] **P2a** — `/portal/papers` + paper detail *(dashboard has a basic list only)*  
 6. [ ] **P2c** — Reviewer assign + desk + review form  
 7. [ ] **P2d** — Revision upload + workflow emails  
 8. [ ] **P3** — Registration + payment + admin payment verification  
@@ -69,10 +69,12 @@ Legend: ✅ done · ❌ left · 🟡 partial
 - [x] Admin seed — `riselab@iitrpr.ac.in`  
 - [x] Fixed staff password for new subadmins (no UI change)  
 - [x] Admin / subadmin role guards on admin layout + actions  
+- [x] `resend` npm dependency + `RESEND_*` in `.env.example`  
 
 ### Left
 
-- [ ] Role guards for **reviewer** routes / actions  
+- [ ] Role guards for **reviewer** routes / actions (`proxy.ts` matcher still only `/portal/*` + `/admin/*`)  
+- [ ] Wire Resend client + actually send mail (no `new Resend` / template senders yet)  
 - [ ] `AuditLog` table + status-change logging  
 - [ ] `EmailLog` table  
 - [ ] Supabase Storage bucket + signed upload URLs  
@@ -93,7 +95,7 @@ Legend: ✅ done · ❌ left · 🟡 partial
 
 ### Left
 
-- [ ] `/portal/papers` — list author’s papers  
+- [ ] `/portal/papers` — dedicated list *(🟡 dashboard already shows a basic “My Submissions” table)*  
 - [ ] `/portal/papers/[paperId]` — status, reviews, revise, camera-ready  
 - [ ] `/portal/registration`  
 - [ ] `/portal/payment`  
@@ -239,6 +241,8 @@ Legend: ✅ done · ❌ left · 🟡 partial
 
 ## H. Email templates (Resend) — 14 left
 
+*(Package + env keys exist; none of these are implemented as senders.)*
+
 - [ ] 1. Submission confirmation  
 - [ ] 2. Admin screening update  
 - [ ] 3. Reviewer assignment  
@@ -259,8 +263,8 @@ Legend: ✅ done · ❌ left · 🟡 partial
 ## I. Routes still missing / incomplete
 
 ```
-# Author — missing
-/portal/papers
+# Author — missing as dedicated routes
+/portal/papers              # dashboard has a basic list only
 /portal/papers/[paperId]
 /portal/registration
 /portal/payment
@@ -268,13 +272,13 @@ Legend: ✅ done · ❌ left · 🟡 partial
 /portal/travel
 /portal/certificates
 
-# Admin — stubs only (pages exist, no real workflow yet)
+# Admin — ComingSoon stubs only (pages exist, no real workflow yet)
 /admin/payments
 /admin/registrations
 /admin/schedule
 /admin/certificates
 
-# Reviewer — missing entirely
+# Reviewer — missing entirely (also not in proxy matcher yet)
 /reviewer
 /reviewer/papers/[paperId]
 ```
@@ -331,8 +335,8 @@ Legend: ✅ done · ❌ left · 🟡 partial
 
 | Category | Left (approx.) |
 |----------|----------------|
-| Infra / security / email setup | ~6 |
-| Author pages | 6 |
+| Infra / security / email setup | ~7 |
+| Author pages (dedicated routes) | 7 |
 | Admin real workflows (beyond screening) | ~10 |
 | Reviewer desk | 5 |
 | New DB entities | 12 |
