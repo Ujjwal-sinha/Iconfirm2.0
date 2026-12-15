@@ -42,6 +42,7 @@ export default async function DashboardPage({
 
   if (!user) redirect("/portal/login");
   if (user.role === "ADMIN" || user.role === "SUBADMIN") redirect("/admin");
+  if (user.role === "REVIEWER") redirect("/admin/papers");
 
   const participant = await db.orm.public.Participant
     .where({ userId: user.id })

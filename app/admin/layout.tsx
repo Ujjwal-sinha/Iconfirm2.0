@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { requireAdmin } from "@/lib/admin";
+import { requirePaperAccess } from "@/lib/admin";
 import { logoutAction } from "@/app/actions/auth";
 import { site } from "@/lib/content";
 
@@ -13,9 +13,10 @@ export const metadata: Metadata = {
   },
 };
 
-const nav = [
+const staffNav = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/papers", label: "Papers" },
+  { href: "/admin/team", label: "Team" },
   { href: "/admin/payments", label: "Payments" },
   { href: "/admin/registrations", label: "Registrations" },
   { href: "/admin/schedule", label: "Schedule" },
@@ -29,7 +30,13 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await requireAdmin();
+  const session = await requirePaperAccess();
+  const isTeam = session.user.role === "REVIEWER";
+  const nav = isTeam
+    ? [{ href: "/admin/papers", label: "Papers" }]
+    : session.user.role === "ADMIN"
+      ? staffNav
+      : staffNav.filter((item) => item.href !== "/admin/team" && item.href !== "/admin/subadmins");
 
   return (
     <div className="min-h-[calc(100dvh-4rem)] bg-[var(--background)]">

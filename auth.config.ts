@@ -59,7 +59,9 @@ export const authConfig: NextAuthConfig = {
         const dest =
           role === "ADMIN" || role === "SUBADMIN"
             ? "/admin"
-            : "/portal/dashboard";
+            : role === "REVIEWER"
+              ? "/admin/papers"
+              : "/portal/dashboard";
         return NextResponse.redirect(new URL(dest, nextUrl));
       }
 
