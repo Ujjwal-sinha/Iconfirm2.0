@@ -55,99 +55,120 @@ export default async function DashboardPage({
     : [];
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      {/* Welcome Banner */}
+    <div className="mx-auto w-full max-w-3xl px-4 py-6 sm:px-6 sm:py-8">
       {params.submitted && (
-        <div className="mb-6 rounded-xl bg-green-50 border border-green-200 px-5 py-4 text-green-800 dark:bg-green-950 dark:border-green-700 dark:text-green-200">
-          🎉 <strong>Abstract submitted successfully!</strong> You will receive a confirmation email shortly.
+        <div className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          <strong>Abstract submitted.</strong> A confirmation email with your Paper ID is on its way.
         </div>
       )}
 
-      {/* Header row */}
-      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div>
-          <h1 className="font-display text-2xl font-bold sm:text-3xl">
-            Welcome, {user.name}
-          </h1>
-          <p className="mt-1 text-sm opacity-60">{user.email}</p>
-          {user.affiliation && (
-            <p className="text-sm opacity-60">{user.affiliation}</p>
-          )}
+      <section className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white shadow-[0_8px_28px_rgba(10,61,98,0.07)]">
+        <div className="flex flex-col gap-4 bg-[linear-gradient(135deg,#0a3d62_0%,#062848_100%)] px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="min-w-0">
+            <p className="text-[0.65rem] font-bold tracking-[0.16em] text-[var(--accent-soft)] uppercase">
+              Author portal
+            </p>
+            <h1 className="display-font mt-1 text-2xl font-bold tracking-tight sm:text-[1.7rem]">
+              Welcome, {user.name}
+            </h1>
+            <p className="mt-1 truncate text-sm text-white/75">{user.email}</p>
+            {user.affiliation ? (
+              <p className="truncate text-sm text-white/60">{user.affiliation}</p>
+            ) : null}
+          </div>
+          <form action={logoutAction} className="shrink-0">
+            <button
+              type="submit"
+              className="rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
+            >
+              Sign out
+            </button>
+          </form>
         </div>
-        <form action={logoutAction}>
-          <button
-            type="submit"
-            className="rounded-lg border border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] px-4 py-2 text-sm font-semibold opacity-70 hover:opacity-100 transition-opacity"
-          >
-            Sign Out
-          </button>
-        </form>
-      </div>
 
-      {/* Conference ID Card */}
-      <div className="mb-8 rounded-2xl border border-[color-mix(in_srgb,var(--accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--accent)_6%,transparent)] p-6">
-        <p className="mb-1 text-xs font-bold uppercase tracking-widest opacity-50">
-          Your Conference ID
-        </p>
-        {participant ? (
-          <>
-            <p className="font-mono text-2xl font-bold tracking-wider text-[var(--accent)]">
-              {participant.conferenceId}
+        <div className="grid gap-px bg-[var(--line)] sm:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
+          <div className="bg-white px-5 py-4 sm:px-6">
+            <p className="text-[0.65rem] font-bold tracking-[0.14em] text-[var(--muted)] uppercase">
+              Conference ID
             </p>
-            <p className="mt-2 text-xs opacity-50">
-              This ID is permanent and unique to you. Use it in all correspondence with organisers.
+            {participant ? (
+              <>
+                <p className="mt-1 font-mono text-xl font-bold tracking-[0.08em] text-[var(--accent)] sm:text-2xl">
+                  {participant.conferenceId}
+                </p>
+                <p className="mt-1 text-xs leading-5 text-[var(--muted)]">
+                  Permanent. Use this ID in every email to the organisers.
+                </p>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-[var(--muted)]">
+                Conference ID not found. Contact support.
+              </p>
+            )}
+          </div>
+          <div className="flex items-center justify-between bg-[#f8f4ea] px-5 py-4 sm:flex-col sm:items-start sm:justify-center sm:px-6">
+            <p className="text-[0.65rem] font-bold tracking-[0.14em] text-[#8a6a12] uppercase">
+              Submissions
             </p>
-          </>
-        ) : (
-          <p className="text-sm opacity-60">Conference ID not found. Contact support.</p>
-        )}
-      </div>
+            <p className="display-font text-3xl font-bold text-[var(--primary)]">
+              {papers.length}
+            </p>
+          </div>
+        </div>
+      </section>
 
-      {/* Quick Actions */}
-      <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Link
           href="/portal/submit-abstract"
-          className="group flex items-center gap-4 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-[color-mix(in_srgb,var(--background)_98%,var(--foreground)_2%)] p-5 transition hover:border-[var(--accent)] hover:shadow-sm"
+          className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white px-4 py-4 shadow-[0_4px_16px_rgba(10,61,98,0.05)] transition hover:border-[var(--accent)]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-2xl">
-            📄
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--primary)]">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z" />
+              <path d="M14 3.5V8h4.5M8.5 12.5h7M8.5 16h5" />
+            </svg>
           </span>
-          <div>
-            <p className="font-bold">Submit Abstract</p>
-            <p className="text-xs opacity-60">Add a new paper submission</p>
-          </div>
+          <span>
+            <span className="block text-sm font-bold text-[var(--primary)]">Submit abstract</span>
+            <span className="block text-xs text-[var(--muted)]">Add a new paper</span>
+          </span>
         </Link>
-
         <Link
           href="/contact"
-          className="group flex items-center gap-4 rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_12%,transparent)] bg-[color-mix(in_srgb,var(--background)_98%,var(--foreground)_2%)] p-5 transition hover:border-[var(--accent)] hover:shadow-sm"
+          className="flex items-center gap-3 rounded-2xl border border-[var(--line)] bg-white px-4 py-4 shadow-[0_4px_16px_rgba(10,61,98,0.05)] transition hover:border-[var(--accent)]"
         >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] text-2xl">
-            📬
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--primary)]">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+              <path d="M4 7.5h16v10H4z" />
+              <path d="m4.5 8 7.5 6 7.5-6" />
+            </svg>
           </span>
-          <div>
-            <p className="font-bold">Contact Organisers</p>
-            <p className="text-xs opacity-60">Get help with your submission</p>
-          </div>
+          <span>
+            <span className="block text-sm font-bold text-[var(--primary)]">Contact organisers</span>
+            <span className="block text-xs text-[var(--muted)]">Help with your submission</span>
+          </span>
         </Link>
       </div>
 
-      {/* Submissions Table */}
-      <div>
-        <h2 className="mb-4 font-display text-xl font-bold">My Submissions</h2>
+      <section className="mt-6">
+        <div className="mb-3 flex items-end justify-between">
+          <h2 className="display-font text-lg font-bold text-[var(--primary)]">My submissions</h2>
+          <p className="text-xs font-semibold text-[var(--muted)]">
+            {papers.length === 0 ? "None yet" : `${papers.length} paper${papers.length === 1 ? "" : "s"}`}
+          </p>
+        </div>
 
         {papers.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[color-mix(in_srgb,var(--foreground)_15%,transparent)] px-6 py-12 text-center">
-            <p className="text-4xl mb-3">📝</p>
-            <p className="font-semibold">No submissions yet</p>
-            <p className="mt-1 text-sm opacity-60">
-              Submit your first abstract to get started.
+          <div className="rounded-2xl border border-dashed border-[var(--line)] bg-white px-6 py-10 text-center">
+            <p className="text-sm font-bold text-[var(--primary)]">No submissions yet</p>
+            <p className="mx-auto mt-1 max-w-sm text-sm text-[var(--muted)]">
+              Submit your first abstract. You will receive a Paper ID by email.
             </p>
             <Link
               href="/portal/submit-abstract"
-              className="mt-4 inline-block rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-bold text-white hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] transition-colors"
+              className="mt-4 inline-block rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)]"
             >
-              Submit Abstract →
+              Submit abstract
             </Link>
           </div>
         ) : (
@@ -155,42 +176,44 @@ export default async function DashboardPage({
             {papers.map((paper) => {
               const s = STATUS_LABEL[paper.status] ?? {
                 label: paper.status,
-                color: "text-gray-500 bg-gray-100",
+                color: "text-gray-600 bg-gray-100",
               };
               return (
-                <div
+                <article
                   key={paper.id}
-                  className="rounded-2xl border border-[color-mix(in_srgb,var(--foreground)_10%,transparent)] bg-[color-mix(in_srgb,var(--background)_98%,var(--foreground)_2%)] p-5"
+                  className="rounded-2xl border border-[var(--line)] bg-white px-5 py-4 shadow-[0_4px_16px_rgba(10,61,98,0.04)]"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
-                      <p className="font-semibold leading-snug">{paper.title}</p>
-                      <p className="mt-1 text-xs opacity-50">
-                        <strong className="font-mono">{paper.paperId}</strong>
+                      <p className="font-semibold leading-snug text-[var(--primary)]">{paper.title}</p>
+                      <p className="mt-1 text-xs text-[var(--muted)]">
+                        <strong className="font-mono text-[var(--foreground)]">{paper.paperId}</strong>
                         {" · "}
                         {paper.theme}
                         {" · "}
-                        Submitted {new Date(paper.submittedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                        {new Date(paper.submittedAt).toLocaleDateString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
                       </p>
                     </div>
-                    <span
-                      className={`shrink-0 rounded-full px-3 py-1 text-xs font-bold ${s.color}`}
-                    >
+                    <span className={`w-fit shrink-0 rounded-full px-3 py-1 text-xs font-bold ${s.color}`}>
                       {s.label}
                     </span>
                   </div>
-
-                  {paper.adminNotes && (
-                    <div className="mt-3 rounded-lg bg-amber-50 border border-amber-100 px-3 py-2 text-xs dark:bg-amber-950 dark:border-amber-800">
-                      <strong>Reviewer note:</strong> {paper.adminNotes}
-                    </div>
-                  )}
-                </div>
+                  {paper.adminNotes ? (
+                    <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950">
+                      <strong>Note: </strong>
+                      {paper.adminNotes}
+                    </p>
+                  ) : null}
+                </article>
               );
             })}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }
