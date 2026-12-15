@@ -21,7 +21,7 @@ export const STATUS_LABEL: Record<
 > = {
   DRAFT: { label: "Draft", color: "text-gray-600 bg-gray-100" },
   SUBMITTED: { label: "Submitted", color: "text-blue-700 bg-blue-50" },
-  UNDER_REVIEW: { label: "Under Review", color: "text-indigo-700 bg-indigo-50" },
+  UNDER_REVIEW: { label: "Shortlisted", color: "text-indigo-700 bg-indigo-50" },
   REVISION_REQUIRED: {
     label: "Revision Required",
     color: "text-amber-700 bg-amber-50",
@@ -52,7 +52,7 @@ export const STATUS_LABEL: Record<
 };
 
 export const ADMIN_DECISION_ACTIONS = [
-  { status: "UNDER_REVIEW", label: "Mark Under Review" },
+  { status: "UNDER_REVIEW", label: "Shortlist" },
   { status: "REVISION_REQUIRED", label: "Request Revision" },
   { status: "ACCEPTED", label: "Accept" },
   { status: "REJECTED", label: "Reject" },

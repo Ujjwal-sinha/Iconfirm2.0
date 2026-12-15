@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Dashboard" };
 const STATUS_LABEL: Record<string, { label: string; color: string }> = {
   DRAFT: { label: "Draft", color: "text-gray-500 bg-gray-100 dark:bg-gray-800" },
   SUBMITTED: { label: "Submitted", color: "text-blue-600 bg-blue-50 dark:bg-blue-950" },
-  UNDER_REVIEW: { label: "Under Review", color: "text-indigo-600 bg-indigo-50 dark:bg-indigo-950" },
+  UNDER_REVIEW: { label: "Shortlisted", color: "text-indigo-600 bg-indigo-50 dark:bg-indigo-950" },
   REVISION_REQUIRED: { label: "Revision Required", color: "text-amber-600 bg-amber-50 dark:bg-amber-950" },
   ACCEPTED: { label: "Accepted ✓", color: "text-green-600 bg-green-50 dark:bg-green-950" },
   REJECTED: { label: "Rejected", color: "text-red-600 bg-red-50 dark:bg-red-950" },

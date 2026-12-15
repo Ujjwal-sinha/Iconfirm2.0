@@ -25,6 +25,8 @@ export type EmailSendInput = {
   text?: string;
   conferenceId?: string;
   paperId?: string;
+  /** Send to the given address. Skips RESEND_TEST_TO. */
+  direct?: boolean;
 };
 
 export type EmailSendResult = {
@@ -68,7 +70,7 @@ export async function sendEmail(input: EmailSendInput): Promise<EmailSendResult>
     return { ...base, status: "skipped", error: "RESEND_API_KEY is not set" };
   }
 
-  const testTo = testRecipient();
+  const testTo = input.direct ? "" : testRecipient();
   const redirected = Boolean(testTo) && testTo.toLowerCase() !== input.to.toLowerCase();
   const to = testTo || input.to;
   const subject = redirected ? `[test for ${input.to}] ${input.subject}` : input.subject;
