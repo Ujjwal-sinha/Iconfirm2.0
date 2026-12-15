@@ -188,7 +188,7 @@ export default async function AdminPaperDetailPage({
               Shortlist or reject
             </h3>
             <p className="mt-1 text-xs text-[var(--muted)]">
-              The author is emailed this paper’s title and Paper ID.
+              The author is emailed this paper’s title and Paper ID. While testing, that mail is delivered to the test inbox.
             </p>
             <div className="mt-3">
               <ScreeningActions paperId={paper.paperId} status={paper.status} />

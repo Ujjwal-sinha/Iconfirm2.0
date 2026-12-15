@@ -85,7 +85,6 @@ export function sendPaperShortlisted(input: PaperDecisionMailInput): Promise<Ema
     text: content.text,
     conferenceId: input.conferenceId,
     paperId: input.paperId,
-    direct: true,
   });
 }
 
@@ -100,6 +99,5 @@ export function sendPaperRejected(input: PaperDecisionMailInput): Promise<EmailS
     text: content.text,
     conferenceId: input.conferenceId,
     paperId: input.paperId,
-    direct: true,
   });
 }
