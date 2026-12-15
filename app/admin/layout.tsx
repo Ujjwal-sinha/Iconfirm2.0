@@ -36,7 +36,7 @@ export default async function AdminLayout({
     ? [{ href: "/admin/papers", label: "Papers" }]
     : session.user.role === "ADMIN"
       ? staffNav
-      : staffNav.filter((item) => item.href !== "/admin/team" && item.href !== "/admin/subadmins");
+      : staffNav.filter((item) => item.href !== "/admin/team");
 
   return (
     <div className="min-h-[calc(100dvh-4rem)] bg-[var(--background)]">
