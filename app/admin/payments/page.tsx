@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import ComingSoon from "../_components/ComingSoon";
+import { requireAdmin } from "@/lib/admin";
 
 export const metadata: Metadata = { title: "Payments" };
 export const instant = false;
 
-export default function AdminPaymentsPage() {
+export default async function AdminPaymentsPage() {
+  await requireAdmin();
   return (
     <ComingSoon
       title="Payments"
