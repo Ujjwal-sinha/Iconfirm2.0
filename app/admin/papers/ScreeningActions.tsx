@@ -7,9 +7,11 @@ import { screenPaperAction } from "@/app/actions/admin";
 function DecisionButton({
   label,
   tone,
+  disabled,
 }: {
   label: string;
   tone: "shortlist" | "reject";
+  disabled?: boolean;
 }) {
   const { pending } = useFormStatus();
   const className =
@@ -17,7 +19,7 @@ function DecisionButton({
       ? "rounded-md bg-[var(--primary)] px-2.5 py-1 text-[0.7rem] font-bold text-white disabled:opacity-50"
       : "rounded-md border border-red-200 bg-white px-2.5 py-1 text-[0.7rem] font-bold text-red-700 disabled:opacity-50";
   return (
-    <button type="submit" disabled={pending} className={className}>
+    <button type="submit" disabled={pending || disabled} className={className}>
       {pending ? "…" : label}
     </button>
   );
@@ -41,6 +43,7 @@ export default function ScreeningActions({
           <DecisionButton
             label={status === "UNDER_REVIEW" ? "Shortlisted" : "Shortlist"}
             tone="shortlist"
+            disabled={status === "UNDER_REVIEW"}
           />
         </form>
         <form action={formAction}>
@@ -49,6 +52,7 @@ export default function ScreeningActions({
           <DecisionButton
             label={status === "REJECTED" ? "Rejected" : "Reject"}
             tone="reject"
+            disabled={status === "REJECTED"}
           />
         </form>
       </div>

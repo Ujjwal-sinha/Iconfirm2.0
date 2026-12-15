@@ -145,7 +145,7 @@ export default async function AdminPapersPage({
             {rows.length === 0 ? (
               <tr>
                 <td
-                  colSpan={5}
+                  colSpan={6}
                   className="px-4 py-10 text-center text-[var(--muted)]"
                 >
                   No papers match this filter.
@@ -157,6 +157,8 @@ export default async function AdminPapersPage({
                   label: row.status,
                   color: "text-gray-600 bg-gray-100",
                 };
+                const statusLabel =
+                  row.status === "UNDER_REVIEW" ? "Shortlisted" : badge.label;
                 const submitted =
                   typeof row.submittedAt === "string"
                     ? row.submittedAt
@@ -191,8 +193,11 @@ export default async function AdminPapersPage({
                       <span
                         className={`inline-flex rounded-full px-2 py-0.5 text-[0.7rem] font-bold ${badge.color}`}
                       >
-                        {badge.label}
+                        {statusLabel}
                       </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <ScreeningActions paperId={row.paperId} status={row.status} />
                     </td>
                     <td className="px-4 py-3 text-xs text-[var(--muted)]">
                       {submitted ? new Date(submitted).toLocaleString() : "—"}

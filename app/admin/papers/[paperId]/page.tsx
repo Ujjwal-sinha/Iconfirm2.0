@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { auth } from "@/auth";
 import { db } from "@/src/prisma/db";
 import {
   ADMIN_DECISION_ACTIONS,
@@ -43,6 +44,8 @@ export default async function AdminPaperDetailPage({
   params: Promise<{ paperId: string }>;
 }) {
   await connection();
+  const session = await auth();
+  const isTeam = session?.user?.role === "REVIEWER";
 
   const { paperId } = await params;
 
@@ -180,12 +183,21 @@ export default async function AdminPaperDetailPage({
           </section>
 
           <section className="rounded-2xl border border-[var(--line)] bg-white p-5">
-            <h3 className="text-sm font-bold text-[var(--primary)]">Decision</h3>
+            <h3 className="text-sm font-bold text-[var(--primary)]">
+              {isTeam ? "Shortlist or reject" : "Decision"}
+            </h3>
             <PaperDecisionForm
               paperId={paper.paperId}
               currentStatus={paper.status}
               adminNotes={paper.adminNotes ?? ""}
-              actions={[...ADMIN_DECISION_ACTIONS]}
+              actions={
+                isTeam
+                  ? [
+                      { status: "UNDER_REVIEW", label: "Shortlist" },
+                      { status: "REJECTED", label: "Reject" },
+                    ]
+                  : [...ADMIN_DECISION_ACTIONS]
+              }
             />
           </section>
         </div>

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { auth } from "@/auth";
+import { requireAdmin } from "@/lib/admin";
 import { db } from "@/src/prisma/db";
 
 export const metadata: Metadata = { title: "Users" };
@@ -19,6 +20,7 @@ type UserRow = {
 
 export default async function AdminUsersPage() {
   await connection();
+  await requireAdmin();
   const session = await auth();
   const isFullAdmin = session?.user?.role === "ADMIN";
 
