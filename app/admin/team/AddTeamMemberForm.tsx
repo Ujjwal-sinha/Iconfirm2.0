@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { createTeamMemberAction } from "@/app/actions/admin";
@@ -20,8 +21,37 @@ function SubmitBtn() {
 const inputClass =
   "w-full rounded-lg border border-[var(--line)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--accent)]";
 
+type Row = { id: number; name: string; email: string };
+
 export default function AddTeamMemberForm() {
   const [state, formAction] = useActionState(createTeamMemberAction, {});
+  const [rows, setRows] = useState<Row[]>([{ id: 1, name: "", email: "" }]);
+  const [nextId, setNextId] = useState(2);
+
+  function addRow() {
+    setRows((current) => [...current, { id: nextId, name: "", email: "" }]);
+    setNextId((id) => id + 1);
+  }
+
+  function updateRow(id: number, field: "name" | "email", value: string) {
+    setRows((current) =>
+      current.map((row) => (row.id === id ? { ...row, [field]: value } : row))
+    );
+  }
+
+  function removeRow(id: number) {
+    setRows((current) => (current.length === 1 ? current : current.filter((row) => row.id !== id)));
+  }
+
+  const packedEmails = rows
+    .map((row) => {
+      const email = row.email.trim();
+      const name = row.name.trim();
+      if (!email) return "";
+      return name ? `${name}, ${email}` : email;
+    })
+    .filter(Boolean)
+    .join("\n");
 
   return (
     <form
@@ -45,35 +75,59 @@ export default function AddTeamMemberForm() {
         </p>
       ) : null}
 
-      <div className="mt-4 grid gap-3">
+      <input type="hidden" name="emails" value={packedEmails} />
+
+      <div className="mt-4 space-y-3">
+        {rows.map((row, index) => (
+          <div key={row.id} className="grid gap-2 sm:grid-cols-[1fr_1.2fr_auto] sm:items-end">
+            <div>
+              <label className="mb-1 block text-xs font-semibold">
+                Name {rows.length > 1 ? index + 1 : ""}
+              </label>
+              <input
+                value={row.name}
+                onChange={(event) => updateRow(row.id, "name", event.target.value)}
+                placeholder="Optional"
+                className={inputClass}
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold">Email</label>
+              <input
+                type="email"
+                required={index === 0}
+                value={row.email}
+                onChange={(event) => updateRow(row.id, "email", event.target.value)}
+                placeholder="name@university.edu"
+                className={inputClass}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => removeRow(row.id)}
+              disabled={rows.length === 1}
+              className="rounded-lg border border-[var(--line)] px-3 py-2 text-xs font-semibold text-[var(--muted)] disabled:opacity-40"
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+
+        <button
+          type="button"
+          onClick={addRow}
+          className="rounded-lg border border-[var(--accent)] px-3 py-2 text-sm font-bold text-[var(--accent)]"
+        >
+          + Add email
+        </button>
+
         <div>
-          <label className="mb-1 block text-xs font-semibold">Emails</label>
-          <textarea
-            name="emails"
-            required
-            rows={5}
-            placeholder={"anita@iitrpr.ac.in\nRaj Kumar, raj@university.edu\npriya@institute.ac.in"}
+          <label className="mb-1 block text-xs font-semibold">Affiliation (optional)</label>
+          <input
+            name="affiliation"
+            placeholder="Department / institute"
             className={inputClass}
           />
-          <p className="mt-1 text-[0.7rem] text-[var(--muted)]">
-            One address per line. You can also write Name, email on a line.
-          </p>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-xs font-semibold">
-              Name (optional, for a single email)
-            </label>
-            <input name="name" placeholder="Used only when one email is entered" className={inputClass} />
-          </div>
-          <div>
-            <label className="mb-1 block text-xs font-semibold">Affiliation (optional)</label>
-            <input
-              name="affiliation"
-              placeholder="Department / institute"
-              className={inputClass}
-            />
-          </div>
         </div>
       </div>
 
