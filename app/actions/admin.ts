@@ -221,32 +221,43 @@ function nameFromEmail(email: string) {
 }
 
 function parseTeamEntries(raw: string, singleName: string) {
-  const chunks = raw
-    .split(/[\n,;]+/)
+  const lines = raw
+    .split(/\n+/)
     .map((part) => part.trim())
     .filter(Boolean);
   const seen = new Set<string>();
   const entries: { name: string; email: string }[] = [];
 
-  for (const chunk of chunks) {
-    let name = "";
-    let email = chunk;
+  const push = (email: string, name: string) => {
+    const normalized = email.trim().toLowerCase();
+    if (!normalized || seen.has(normalized)) return;
+    seen.add(normalized);
+    entries.push({
+      name: name.trim() || nameFromEmail(normalized),
+      email: normalized,
+    });
+  };
 
-    const angled = chunk.match(/^(.+?)\s*<([^>]+)>$/);
+  for (const line of lines) {
+    const angled = line.match(/^(.+?)\s*<([^>]+)>$/);
     if (angled) {
-      name = angled[1].trim();
-      email = angled[2].trim();
-    } else if (chunk.includes(",") === false && chunk.includes("@")) {
-      email = chunk;
+      push(angled[2], angled[1]);
+      continue;
     }
 
-    email = email.toLowerCase();
-    if (!email || seen.has(email)) continue;
-    seen.add(email);
-    entries.push({
-      name: name || (chunks.length === 1 ? singleName : "") || nameFromEmail(email),
-      email,
-    });
+    const named = line.match(/^([^,@]+),\s*([^\s,;]+@[^\s,;]+)$/);
+    if (named && !named[1].includes("@")) {
+      push(named[2], named[1]);
+      continue;
+    }
+
+    for (const piece of line.split(/[,;]+/)) {
+      push(piece, lines.length === 1 && !line.includes(",") && !line.includes(";") ? singleName : "");
+    }
+  }
+
+  if (entries.length === 1 && singleName) {
+    entries[0].name = singleName;
   }
 
   return entries;
