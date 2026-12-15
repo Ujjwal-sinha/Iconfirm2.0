@@ -42,9 +42,6 @@ function fromAddress() {
   return `${site.shortName} <${email}>`;
 }
 
-/** Resend allows this sender before the conference domain is verified. */
-const RESEND_TEST_FROM = `${site.shortName} <onboarding@resend.dev>`;
-
 function testRecipient() {
   return process.env.RESEND_TEST_TO?.trim() || "";
 }
@@ -79,7 +76,7 @@ export async function sendEmail(input: EmailSendInput): Promise<EmailSendResult>
   try {
     const resend = new Resend(apiKey);
     const { data, error } = await resend.emails.send({
-      from: testTo ? RESEND_TEST_FROM : fromAddress(),
+      from: fromAddress(),
       to,
       subject,
       html: redirected
