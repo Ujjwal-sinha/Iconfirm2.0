@@ -51,8 +51,8 @@ export default async function AdminTeamPage() {
             Screening team
           </h2>
           <p className="mt-1 max-w-2xl text-sm text-[var(--muted)]">
-            Add people who shortlist or reject submitted papers. Shortlist marks a
-            paper under review. Reject closes it.
+            Add as many emails as you need. Each person can shortlist or reject
+            submitted papers.
           </p>
         </div>
         <Link

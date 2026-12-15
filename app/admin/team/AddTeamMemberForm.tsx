@@ -45,28 +45,35 @@ export default function AddTeamMemberForm() {
         </p>
       ) : null}
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid gap-3">
         <div>
-          <label className="mb-1 block text-xs font-semibold">Full name</label>
-          <input name="name" required placeholder="Team member name" className={inputClass} />
-        </div>
-        <div>
-          <label className="mb-1 block text-xs font-semibold">Email</label>
-          <input
-            name="email"
-            type="email"
+          <label className="mb-1 block text-xs font-semibold">Emails</label>
+          <textarea
+            name="emails"
             required
-            placeholder="name@iitrpr.ac.in"
+            rows={5}
+            placeholder={"anita@iitrpr.ac.in\nRaj Kumar, raj@university.edu\npriya@institute.ac.in"}
             className={inputClass}
           />
+          <p className="mt-1 text-[0.7rem] text-[var(--muted)]">
+            One address per line. You can also write Name, email on a line.
+          </p>
         </div>
-        <div className="sm:col-span-2">
-          <label className="mb-1 block text-xs font-semibold">Affiliation (optional)</label>
-          <input
-            name="affiliation"
-            placeholder="Department / institute"
-            className={inputClass}
-          />
+        <div className="grid gap-3 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-xs font-semibold">
+              Name (optional, for a single email)
+            </label>
+            <input name="name" placeholder="Used only when one email is entered" className={inputClass} />
+          </div>
+          <div>
+            <label className="mb-1 block text-xs font-semibold">Affiliation (optional)</label>
+            <input
+              name="affiliation"
+              placeholder="Department / institute"
+              className={inputClass}
+            />
+          </div>
         </div>
       </div>
 
