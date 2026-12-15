@@ -3,6 +3,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { db } from "@/src/prisma/db";
 import { STATUS_LABEL } from "@/lib/paperStatus";
+import ScreeningActions from "./ScreeningActions";
 
 export const metadata: Metadata = { title: "Papers" };
 export const instant = false;
@@ -72,7 +73,7 @@ export default async function AdminPapersPage({
   const filters = [
     { label: "All", value: "" },
     { label: "Submitted", value: "SUBMITTED" },
-    { label: "Under Review", value: "UNDER_REVIEW" },
+    { label: "Shortlisted", value: "UNDER_REVIEW" },
     { label: "Revision", value: "REVISION_REQUIRED" },
     { label: "Accepted", value: "ACCEPTED" },
     { label: "Rejected", value: "REJECTED" },
@@ -86,7 +87,7 @@ export default async function AdminPapersPage({
             Paper screening
           </h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            {rows.length} result{rows.length === 1 ? "" : "s"}
+            {rows.length} result{rows.length === 1 ? "" : "s"}. Shortlist keeps a paper in review. Reject closes it.
           </p>
         </div>
         <form className="flex gap-2">
@@ -128,7 +129,7 @@ export default async function AdminPapersPage({
         })}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-[var(--line)] bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-[var(--line)] bg-white">
         <table className="min-w-full text-left text-sm">
           <thead className="border-b border-[var(--line)] bg-[var(--background)] text-xs uppercase tracking-wide text-[var(--muted)]">
             <tr>
@@ -136,6 +137,7 @@ export default async function AdminPapersPage({
               <th className="px-4 py-3">Author</th>
               <th className="px-4 py-3">Theme</th>
               <th className="px-4 py-3">Status</th>
+              <th className="px-4 py-3">Decision</th>
               <th className="px-4 py-3">Submitted</th>
             </tr>
           </thead>
