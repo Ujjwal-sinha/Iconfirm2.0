@@ -4,6 +4,10 @@ import bcrypt from "bcryptjs";
 import { auth } from "@/auth";
 import { db } from "@/src/prisma/db";
 import { PAPER_STATUSES, type PaperStatus } from "@/lib/paperStatus";
+import {
+  sendPaperRejected,
+  sendPaperShortlisted,
+} from "@/lib/emails/paperDecision";
 import { revalidatePath } from "next/cache";
 
 export type AdminActionState = {
@@ -32,6 +36,75 @@ async function assertScreening() {
     return null;
   }
   return session;
+}
+
+async function notifyAuthorOfScreening(paperId: string, status: string) {
+  if (status !== "UNDER_REVIEW" && status !== "REJECTED") return null;
+
+  const rows = await db.query(
+    db.raw.sql`
+      SELECT
+        p."paperId",
+        p."title",
+        p."theme",
+        COALESCE(p."adminNotes", '') AS "adminNotes",
+        pt."conferenceId",
+        u."name" AS "authorName",
+        u."email" AS "authorEmail"
+      FROM "Paper" p
+      JOIN "Participant" pt ON pt."id" = p."participantId"
+      JOIN "User" u ON u."id" = pt."userId"
+      WHERE p."paperId" = ${paperId}
+      LIMIT 1
+    `
+      .returnsRow({
+        paperId: "pg/text@1",
+        title: "pg/text@1",
+        theme: "pg/text@1",
+        adminNotes: "pg/text@1",
+        conferenceId: "pg/text@1",
+        authorName: "pg/text@1",
+        authorEmail: "pg/text@1",
+      })
+      .build()
+  );
+  const paper = rows[0];
+  if (!paper?.authorEmail) {
+    return { status: "skipped" as const, error: "Author email was not found.", to: "" };
+  }
+
+  const payload = {
+    to: paper.authorEmail,
+    name: paper.authorName,
+    conferenceId: paper.conferenceId,
+    paperId: paper.paperId,
+    title: paper.title,
+    theme: paper.theme,
+    note: paper.adminNotes || undefined,
+  };
+
+  return status === "REJECTED"
+    ? sendPaperRejected(payload)
+    : sendPaperShortlisted(payload);
+}
+
+function decisionMessage(
+  paperId: string,
+  status: string,
+  email: { status: string; error?: string; to?: string } | null
+) {
+  const label =
+    status === "UNDER_REVIEW"
+      ? "shortlisted"
+      : status === "REJECTED"
+        ? "rejected"
+        : status;
+  const base = `${paperId} ${label}`;
+  if (!email) return base;
+  if (email.status === "sent") {
+    return `${base}. Email sent to ${email.to}.`;
+  }
+  return `${base}. Email to the author was not sent${email.error ? `: ${email.error}` : "."}`;
 }
 
 async function assertFullAdmin() {
@@ -91,7 +164,8 @@ export async function updatePaperStatusAction(
   revalidatePath(`/admin/papers/${paperId}`);
   revalidatePath("/portal/dashboard");
 
-  return { success: `Paper ${paperId} → ${status}` };
+  const email = await notifyAuthorOfScreening(paperId, status);
+  return { success: decisionMessage(paperId, status, email) };
 }
 
 export async function createSubadminAction(
@@ -221,10 +295,6 @@ export async function screenPaperAction(
   revalidatePath(`/admin/papers/${paperId}`);
   revalidatePath("/portal/dashboard");
 
-  return {
-    success:
-      status === "REJECTED"
-        ? `${paperId} rejected`
-        : `${paperId} shortlisted`,
-  };
+  const email = await notifyAuthorOfScreening(paperId, status);
+  return { success: decisionMessage(paperId, status, email) };
 }

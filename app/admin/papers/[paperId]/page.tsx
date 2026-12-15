@@ -9,6 +9,7 @@ import {
   STATUS_LABEL,
 } from "@/lib/paperStatus";
 import PaperDecisionForm from "./PaperDecisionForm";
+import ScreeningActions from "../ScreeningActions";
 
 export const instant = false;
 
@@ -184,8 +185,19 @@ export default async function AdminPaperDetailPage({
 
           <section className="rounded-2xl border border-[var(--line)] bg-white p-5">
             <h3 className="text-sm font-bold text-[var(--primary)]">
-              {isTeam ? "Shortlist or reject" : "Decision"}
+              Shortlist or reject
             </h3>
+            <p className="mt-1 text-xs text-[var(--muted)]">
+              The author is emailed this paper’s title and Paper ID.
+            </p>
+            <div className="mt-3">
+              <ScreeningActions paperId={paper.paperId} status={paper.status} />
+            </div>
+            {isTeam ? null : (
+              <p className="mt-4 text-xs font-semibold text-[var(--muted)]">
+                Other decisions
+              </p>
+            )}
             <PaperDecisionForm
               paperId={paper.paperId}
               currentStatus={paper.status}
