@@ -12,7 +12,7 @@ function SubmitBtn() {
       disabled={pending}
       className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-bold text-white disabled:opacity-60"
     >
-      {pending ? "Adding…" : "Add team member"}
+      {pending ? "Adding…" : "Add to team"}
     </button>
   );
 }
@@ -28,10 +28,10 @@ export default function AddTeamMemberForm() {
       action={formAction}
       className="rounded-2xl border border-[var(--line)] bg-white p-5 shadow-sm"
     >
-      <h3 className="text-sm font-bold text-[var(--primary)]">Add team member</h3>
+      <h3 className="text-sm font-bold text-[var(--primary)]">Add team emails</h3>
       <p className="mt-1 text-xs text-[var(--muted)]">
-        They sign in with the shared staff password and can shortlist or reject
-        papers. They cannot manage users or other admin sections.
+        Add one or many addresses. Each person signs in with the shared staff
+        password and can shortlist or reject papers.
       </p>
 
       {state.error ? (

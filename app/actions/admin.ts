@@ -213,6 +213,45 @@ export async function createSubadminAction(
   return { success: `Subadmin created: ${email}` };
 }
 
+function nameFromEmail(email: string) {
+  const local = email.split("@")[0] ?? "Team member";
+  const words = local.replace(/[._-]+/g, " ").trim();
+  if (!words) return "Team member";
+  return words.replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function parseTeamEntries(raw: string, singleName: string) {
+  const chunks = raw
+    .split(/[\n,;]+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const seen = new Set<string>();
+  const entries: { name: string; email: string }[] = [];
+
+  for (const chunk of chunks) {
+    let name = "";
+    let email = chunk;
+
+    const angled = chunk.match(/^(.+?)\s*<([^>]+)>$/);
+    if (angled) {
+      name = angled[1].trim();
+      email = angled[2].trim();
+    } else if (chunk.includes(",") === false && chunk.includes("@")) {
+      email = chunk;
+    }
+
+    email = email.toLowerCase();
+    if (!email || seen.has(email)) continue;
+    seen.add(email);
+    entries.push({
+      name: name || (chunks.length === 1 ? singleName : "") || nameFromEmail(email),
+      email,
+    });
+  }
+
+  return entries;
+}
+
 export async function createTeamMemberAction(
   _prev: AdminActionState,
   formData: FormData
@@ -220,42 +259,60 @@ export async function createTeamMemberAction(
   const session = await assertFullAdmin();
   if (!session) return { error: "Only full admins can add team members." };
 
-  const name = String(formData.get("name") ?? "").trim();
-  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const singleName = String(formData.get("name") ?? "").trim();
+  const rawEmails = String(formData.get("emails") ?? formData.get("email") ?? "");
   const affiliation = String(formData.get("affiliation") ?? "").trim();
   const password = process.env.ADMIN_PASSWORD || "Lava_27@1234";
+  const entries = parseTeamEntries(rawEmails, singleName);
 
-  if (!name || !email) {
-    return { error: "Name and email are required." };
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return { error: "Enter a valid email address." };
+  if (entries.length === 0) {
+    return { error: "Add at least one email address." };
   }
 
-  const existing = await db.orm.public.User.where({ email }).first();
-  if (existing) {
-    return { error: "An account with this email already exists." };
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const invalid = entries.filter((entry) => !emailPattern.test(entry.email));
+  if (invalid.length > 0) {
+    return {
+      error: `These are not valid emails: ${invalid.map((entry) => entry.email).join(", ")}`,
+    };
   }
 
-  try {
-    const passwordHash = await bcrypt.hash(password, 12);
-    await db.orm.public.User.create({
-      email,
-      passwordHash,
-      name,
-      affiliation: affiliation || null,
-      role: "REVIEWER",
-    });
-  } catch (err) {
-    console.error("createTeamMemberAction:", err);
-    return { error: "Failed to add team member." };
+  const passwordHash = await bcrypt.hash(password, 12);
+  const added: string[] = [];
+  const skipped: string[] = [];
+
+  for (const entry of entries) {
+    const existing = await db.orm.public.User.where({ email: entry.email }).first();
+    if (existing) {
+      skipped.push(`${entry.email} already has an account`);
+      continue;
+    }
+    try {
+      await db.orm.public.User.create({
+        email: entry.email,
+        passwordHash,
+        name: entry.name,
+        affiliation: affiliation || null,
+        role: "REVIEWER",
+      });
+      added.push(entry.email);
+    } catch (err) {
+      console.error("createTeamMemberAction:", err);
+      skipped.push(`${entry.email} could not be added`);
+    }
   }
 
   revalidatePath("/admin/team");
   revalidatePath("/admin/users");
   revalidatePath("/admin");
+
+  if (added.length === 0) {
+    return { error: skipped.join(". ") || "No team members were added." };
+  }
+
+  const success = `Added ${added.length} team email${added.length === 1 ? "" : "s"}: ${added.join(", ")}. They can sign in and shortlist or reject papers.`;
   return {
-    success: `${name} can now sign in and shortlist or reject papers.`,
+    success: skipped.length > 0 ? `${success} Skipped: ${skipped.join("; ")}.` : success,
   };
 }
 
