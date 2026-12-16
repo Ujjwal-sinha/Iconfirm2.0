@@ -97,7 +97,7 @@ function IntroMosaic({
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
           <div className="relative min-h-28 overflow-hidden rounded-[22px] sm:min-h-28">
             <Image
-              src={secondary.src}
+              src={asset(secondary.src)}
               alt={secondary.alt}
               fill
               className="object-cover transition duration-700 ease-out hover:scale-105"
@@ -106,7 +106,7 @@ function IntroMosaic({
           </div>
           <div className="relative min-h-28 overflow-hidden rounded-[22px] sm:min-h-28">
             <Image
-              src={tertiary.src}
+              src={asset(tertiary.src)}
               alt={tertiary.alt}
               fill
               className="object-cover transition duration-700 ease-out hover:scale-105"
