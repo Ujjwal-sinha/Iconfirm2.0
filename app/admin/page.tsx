@@ -54,7 +54,7 @@ export default async function AdminHomePage() {
       href: "/admin/papers?status=SUBMITTED",
     },
     {
-      label: "Under review",
+      label: "Shortlisted",
       value: underReview,
       href: "/admin/papers?status=UNDER_REVIEW",
     },

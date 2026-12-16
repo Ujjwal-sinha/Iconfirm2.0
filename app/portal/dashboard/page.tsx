@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { auth } from "@/auth";
 
 // Dashboard reads live session + DB — opt out of static prerendering
@@ -30,6 +31,7 @@ export default async function DashboardPage({
 }: {
   searchParams: Promise<{ submitted?: string }>;
 }) {
+  await connection();
   const session = await auth();
   if (!session?.user?.id) redirect("/portal/login");
 

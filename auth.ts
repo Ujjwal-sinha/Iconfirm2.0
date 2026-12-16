@@ -21,13 +21,27 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       },
 
       async authorize(credentials) {
-        const email = credentials?.email as string | undefined;
+        const email = String(credentials?.email ?? "").trim().toLowerCase();
         const password = credentials?.password as string | undefined;
         if (!email || !password) return null;
 
-        const user = await db.orm.public.User
-          .where({ email })
-          .first();
+        const rows = await db.query(
+          db.raw.sql`
+            SELECT "id", "email", "name", "role", "passwordHash"
+            FROM "User"
+            WHERE lower("email") = ${email}
+            LIMIT 1
+          `
+            .returnsRow({
+              id: "pg/text@1",
+              email: "pg/text@1",
+              name: "pg/text@1",
+              role: "pg/text@1",
+              passwordHash: "pg/text@1",
+            })
+            .build()
+        );
+        const user = rows[0];
 
         if (!user) return null;
 

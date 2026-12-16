@@ -18,7 +18,7 @@ export async function signupAction(
   formData: FormData
 ): Promise<SignupState> {
   const name = formData.get("name") as string;
-  const email = formData.get("email") as string;
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = formData.get("password") as string;
   const affiliation = formData.get("affiliation") as string;
   const phone = formData.get("phone") as string;
@@ -36,8 +36,17 @@ export async function signupAction(
   }
 
   // --- Check uniqueness ---
-  const existing = await db.orm.public.User.where({ email }).first();
-  if (existing) {
+  const existing = await db.query(
+    db.raw.sql`
+      SELECT "id"
+      FROM "User"
+      WHERE lower("email") = ${email}
+      LIMIT 1
+    `
+      .returnsRow({ id: "pg/text@1" })
+      .build()
+  );
+  if (existing[0]) {
     return { error: "An account with this email already exists." };
   }
 
@@ -88,7 +97,7 @@ export async function loginAction(
   _prevState: SignupState,
   formData: FormData
 ): Promise<SignupState> {
-  const email = formData.get("email") as string;
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const password = formData.get("password") as string;
 
   if (!email || !password) {

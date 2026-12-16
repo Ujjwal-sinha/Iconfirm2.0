@@ -87,7 +87,7 @@ export default async function AdminPapersPage({
             Paper screening
           </h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            {rows.length} result{rows.length === 1 ? "" : "s"}. Shortlist keeps a paper in review. Reject closes it.
+            {rows.length} result{rows.length === 1 ? "" : "s"}. Shortlist marks a paper Shortlisted. Reject closes it.
           </p>
         </div>
         <form className="flex gap-2">
@@ -157,8 +157,7 @@ export default async function AdminPapersPage({
                   label: row.status,
                   color: "text-gray-600 bg-gray-100",
                 };
-                const statusLabel =
-                  row.status === "UNDER_REVIEW" ? "Shortlisted" : badge.label;
+                const statusLabel = badge.label;
                 const submitted =
                   typeof row.submittedAt === "string"
                     ? row.submittedAt
