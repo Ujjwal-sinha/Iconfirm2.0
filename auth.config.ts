@@ -13,6 +13,11 @@ import type { NextAuthConfig } from "next-auth";
 import { NextResponse } from "next/server";
 import { basePath, withBase } from "./lib/basePath";
 
+// The IIT address may sit in .env. Local `next dev` must keep sign-in on localhost.
+if (process.env.NODE_ENV !== "production") {
+  delete process.env["AUTH_URL"];
+}
+
 export const authConfig: NextAuthConfig = {
   pages: {
     signIn: "/portal/login",
