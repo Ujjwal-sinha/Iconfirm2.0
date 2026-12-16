@@ -76,6 +76,15 @@ export default function LoginPage() {
               />
             </div>
 
+            <div className="text-right">
+              <Link
+                href="/portal/forgot-password"
+                className="text-[0.72rem] font-semibold text-[var(--accent)] underline-offset-2 hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
+
             <SubmitBtn />
           </form>
 

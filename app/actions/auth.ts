@@ -114,3 +114,78 @@ export async function loginAction(
 export async function logoutAction() {
   await signOut({ redirectTo: withBase("/") });
 }
+
+export type ResetState = {
+  error?: string;
+  email?: string;
+  success?: boolean;
+};
+
+export async function findAccountForResetAction(
+  _prev: ResetState,
+  formData: FormData
+): Promise<ResetState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { error: "Enter a valid email address." };
+  }
+
+  const rows = await db.query(
+    db.raw.sql`
+      SELECT "email"
+      FROM "User"
+      WHERE lower("email") = ${email}
+      LIMIT 1
+    `
+      .returnsRow({ email: "pg/text@1" })
+      .build()
+  );
+
+  if (!rows[0]) {
+    return { error: "No account exists with this email." };
+  }
+
+  return { email: rows[0].email };
+}
+
+export async function resetPasswordAction(
+  _prev: ResetState,
+  formData: FormData
+): Promise<ResetState> {
+  const email = String(formData.get("email") ?? "").trim().toLowerCase();
+  const password = String(formData.get("password") ?? "");
+  const confirm = String(formData.get("confirm") ?? "");
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { error: "Enter a valid email address." };
+  }
+  if (password.length < 8) {
+    return { error: "Password must be at least 8 characters.", email };
+  }
+  if (password !== confirm) {
+    return { error: "Passwords do not match.", email };
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12);
+
+  try {
+    const rows = await db.query(
+      db.raw.sql`
+        UPDATE "User"
+        SET "passwordHash" = ${passwordHash}, "updatedAt" = NOW()
+        WHERE lower("email") = ${email}
+        RETURNING "email"
+      `
+        .returnsRow({ email: "pg/text@1" })
+        .build()
+    );
+    if (!rows[0]) {
+      return { error: "No account exists with this email." };
+    }
+  } catch (err) {
+    console.error("resetPasswordAction:", err);
+    return { error: "Could not update the password. Please try again.", email };
+  }
+
+  return { success: true, email };
+}

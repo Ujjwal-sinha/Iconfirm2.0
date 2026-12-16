@@ -50,7 +50,9 @@ export const authConfig: NextAuthConfig = {
             : nextUrl.pathname;
 
       const isAuthPage =
-        path === "/portal/login" || path === "/portal/signup";
+        path === "/portal/login" ||
+        path === "/portal/signup" ||
+        path === "/portal/forgot-password";
 
       // Not logged in → redirect to login (preserve callbackUrl)
       if (!isAuthPage && !isLoggedIn) {
