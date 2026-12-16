@@ -13,9 +13,15 @@ import type { NextAuthConfig } from "next-auth";
 import { NextResponse } from "next/server";
 import { basePath, withBase } from "./lib/basePath";
 
-// The IIT address may sit in .env. Local `next dev` must keep sign-in on localhost.
+// Local sign-in stays on localhost. The Vercel test site keeps its own address.
+// The IIT server uses AUTH_URL from its env file.
 if (process.env.NODE_ENV !== "production") {
   delete process.env["AUTH_URL"];
+} else if (process.env.VERCEL === "1") {
+  const testUrl = (
+    process.env["NEXT_PUBLIC_TEST_URL"] || "https://iconfirm2-0-pied.vercel.app"
+  ).replace(/\/$/, "");
+  process.env["AUTH_URL"] = testUrl;
 }
 
 export const authConfig: NextAuthConfig = {

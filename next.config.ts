@@ -1,10 +1,18 @@
 import type { NextConfig } from "next";
 
-const basePath = process.env.NODE_ENV === "production" ? "/iconfirm" : "";
+// /iconfirm only on the IIT server. Vercel test site and local dev use the domain root.
+const basePath =
+  process.env.VERCEL === "1"
+    ? ""
+    : process.env.NODE_ENV === "production"
+      ? "/iconfirm"
+      : "";
 
 const nextConfig: NextConfig = {
-  // Production only: https://iitrpr.ac.in/iconfirm
   ...(basePath ? { basePath } : {}),
+  env: {
+    NEXT_PUBLIC_BASE_PATH: basePath,
+  },
   experimental: {
     agentFeedback: true,
   },
