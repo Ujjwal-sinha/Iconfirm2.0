@@ -11,7 +11,7 @@
  */
 import type { NextAuthConfig } from "next-auth";
 import { NextResponse } from "next/server";
-import { withBase } from "./lib/basePath";
+import { basePath, withBase } from "./lib/basePath";
 
 export const authConfig: NextAuthConfig = {
   pages: {
@@ -42,7 +42,12 @@ export const authConfig: NextAuthConfig = {
     // ── Route protection (runs in Edge middleware) ────────────────────────────
     authorized({ auth, request: { nextUrl } }) {
       const isLoggedIn = !!auth?.user;
-      const path = nextUrl.pathname;
+      const path =
+        nextUrl.pathname === basePath
+          ? "/"
+          : nextUrl.pathname.startsWith(`${basePath}/`)
+            ? nextUrl.pathname.slice(basePath.length)
+            : nextUrl.pathname;
 
       const isAuthPage =
         path === "/portal/login" || path === "/portal/signup";

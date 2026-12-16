@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
+const basePath = process.env.NODE_ENV === "production" ? "/iconfirm" : "";
+
 const nextConfig: NextConfig = {
-  // https://iitrpr.ac.in/iconfirm
-  basePath: "/iconfirm",
+  // Production only: https://iitrpr.ac.in/iconfirm
+  ...(basePath ? { basePath } : {}),
   experimental: {
     agentFeedback: true,
   },
