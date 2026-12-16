@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { asset } from "@/lib/basePath";
 import { themes } from "@/lib/content";
 
 export default function ThemeCards() {
@@ -409,7 +410,7 @@ export default function ThemeCards() {
             >
               <div className="theme-visual">
                 <Image
-                  src={theme.image}
+                  src={asset(theme.image)}
                   alt={theme.imageAlt}
                   fill
                   className="theme-image"

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/basePath";
 import type { ReactNode } from "react";
 import BrandName from "@/components/BrandName";
 import CtaButton from "@/components/CtaButton";
@@ -25,7 +26,7 @@ export default function DecadeCelebration() {
       <div className="container-site">
         <div className="relative isolate overflow-hidden rounded-[28px] bg-[var(--primary-deep)] text-white shadow-[0_28px_80px_rgba(6,40,72,0.28)] sm:rounded-[36px]">
           <Image
-            src="/images/campus-evening-web.jpg"
+            src={asset("/images/campus-evening-web.jpg")}
             alt=""
             fill
             className="object-cover opacity-[0.28]"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { asset } from "@/lib/basePath";
 import CtaButton from "@/components/CtaButton";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
@@ -67,7 +68,7 @@ export default function VenueTravelPage() {
             </div>
             <div className="relative min-h-72 overflow-hidden rounded-[32px]">
               <Image
-                src="/images/campus-aerial-web.jpg"
+                src={asset("/images/campus-aerial-web.jpg")}
                 alt="IIT Ropar campus aerial view"
                 fill
                 className="object-cover"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { asset } from "@/lib/basePath";
 import CtaButton from "@/components/CtaButton";
 import PageHero from "@/components/PageHero";
 import SectionHeading from "@/components/SectionHeading";
@@ -29,7 +30,7 @@ function AttractionRow({
     >
       <div className="relative min-h-72 overflow-hidden sm:min-h-80 lg:min-h-full">
         <Image
-          src={place.image}
+          src={asset(place.image)}
           alt={place.name}
           fill
           className={`object-cover transition duration-700 ease-out group-hover:scale-[1.04] ${
@@ -86,7 +87,7 @@ function IntroMosaic({
       <div className="grid h-full min-h-56 grid-cols-1 gap-3 sm:min-h-64 sm:grid-cols-[1.15fr_0.85fr]">
         <div className="relative aspect-[4/5] min-h-48 overflow-hidden rounded-[22px] sm:aspect-auto sm:min-h-0">
           <Image
-            src={primary.src}
+            src={asset(primary.src)}
             alt={primary.alt}
             fill
             className="object-cover transition duration-700 ease-out hover:scale-105"

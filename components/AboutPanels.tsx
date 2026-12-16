@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/basePath";
 
 export default function AboutPanels() {
   return (
@@ -7,7 +8,7 @@ export default function AboutPanels() {
         <article className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-white">
           <div className="relative h-56">
             <Image
-              src="/Img 4.jpg"
+              src={asset("/Img 4.jpg")}
               alt="IIT Ropar campus"
               fill
               className="object-cover"
@@ -47,7 +48,7 @@ export default function AboutPanels() {
         <article className="overflow-hidden rounded-[28px] border border-[var(--line)] bg-white">
           <div className="relative h-56">
             <Image
-              src="/images/campus-entrance-web.jpg"
+              src={asset("/images/campus-entrance-web.jpg")}
               alt="Department and campus buildings"
               fill
               className="object-cover"
