@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { asset } from "@/lib/basePath";
 import { heroImages, site } from "@/lib/content";
 import BrandLogo from "./BrandLogo";
 import BrandName from "./BrandName";
@@ -22,7 +23,7 @@ export default function HomeHero() {
       {heroImages.map((src, i) => (
         <Image
           key={src}
-          src={src}
+          src={asset(src)}
           alt="IIT Ropar campus"
           fill
           priority={i === 0}
@@ -58,7 +59,7 @@ export default function HomeHero() {
         <div className="animate-fade-up flex max-w-full items-center justify-center gap-2.5 sm:gap-3.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-white/40 sm:h-11 sm:w-11">
             <Image
-              src="/brand/iit-ropar.png"
+              src={asset("/brand/iit-ropar.png")}
               alt="Indian Institute of Technology Ropar"
               width={88}
               height={88}

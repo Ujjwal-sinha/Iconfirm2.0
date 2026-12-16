@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // https://iitrpr.ac.in/iconfirm
+  basePath: "/iconfirm",
   experimental: {
     agentFeedback: true,
   },

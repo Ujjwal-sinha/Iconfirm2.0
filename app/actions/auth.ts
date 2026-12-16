@@ -3,6 +3,7 @@
 import bcrypt from "bcryptjs";
 import { signIn, signOut } from "@/auth";
 import { db } from "@/src/prisma/db";
+import { withBase } from "@/lib/basePath";
 import { generateConferenceId } from "@/lib/idgen";
 import { redirect } from "next/navigation";
 import { AuthError } from "next-auth";
@@ -70,7 +71,7 @@ export async function signupAction(
     await signIn("credentials", {
       email,
       password,
-      redirectTo: "/portal/dashboard",
+      redirectTo: withBase("/portal/dashboard"),
     });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -98,7 +99,7 @@ export async function loginAction(
     await signIn("credentials", {
       email,
       password,
-      redirectTo: "/portal/dashboard",
+      redirectTo: withBase("/portal/dashboard"),
     });
   } catch (err) {
     if (err instanceof AuthError) {
@@ -111,5 +112,5 @@ export async function loginAction(
 }
 
 export async function logoutAction() {
-  await signOut({ redirectTo: "/" });
+  await signOut({ redirectTo: withBase("/") });
 }

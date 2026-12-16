@@ -11,6 +11,7 @@
  */
 import type { NextAuthConfig } from "next-auth";
 import { NextResponse } from "next/server";
+import { withBase } from "./lib/basePath";
 
 export const authConfig: NextAuthConfig = {
   pages: {
@@ -48,8 +49,8 @@ export const authConfig: NextAuthConfig = {
 
       // Not logged in → redirect to login (preserve callbackUrl)
       if (!isAuthPage && !isLoggedIn) {
-        const loginUrl = new URL("/portal/login", nextUrl);
-        loginUrl.searchParams.set("callbackUrl", path);
+        const loginUrl = new URL(withBase("/portal/login"), nextUrl);
+        loginUrl.searchParams.set("callbackUrl", withBase(path));
         return NextResponse.redirect(loginUrl);
       }
 
@@ -62,7 +63,7 @@ export const authConfig: NextAuthConfig = {
             : role === "REVIEWER"
               ? "/admin/papers"
               : "/portal/dashboard";
-        return NextResponse.redirect(new URL(dest, nextUrl));
+        return NextResponse.redirect(new URL(withBase(dest), nextUrl));
       }
 
       return true;

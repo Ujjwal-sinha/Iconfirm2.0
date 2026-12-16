@@ -1,5 +1,6 @@
 import Image from "next/image";
 import BrandName from "@/components/BrandName";
+import { asset } from "@/lib/basePath";
 
 type PageHeroProps = {
   title: string;
@@ -15,7 +16,7 @@ export default function PageHero({
   return (
     <section className="relative isolate overflow-hidden">
       <Image
-        src={image}
+        src={asset(image)}
         alt=""
         fill
         priority
