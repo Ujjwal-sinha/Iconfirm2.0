@@ -7,7 +7,7 @@ import HomeSpinObserver from "@/components/HomeSpinObserver";
 import IndustryBanner from "@/components/IndustryBanner";
 import SectionHeading from "@/components/SectionHeading";
 import SponsorsSection from "@/components/SponsorsSection";
-import ThemeCards from "@/components/ThemeCards";
+import LazyThemeCards from "@/components/LazyThemeCards";
 import WelcomeSection from "@/components/WelcomeSection";
 import { site } from "@/lib/content";
 
@@ -42,7 +42,7 @@ export default function Home() {
             title="Conference Themes"
             description={`${site.shortName} will cover a broad range of research areas in metallurgy and materials science, bringing together fundamental research, advanced manufacturing, computational approaches, and industrial applications. The conference will focus on the following six thematic areas.`}
           />
-          <ThemeCards />
+          <LazyThemeCards />
         </div>
       </section>
 

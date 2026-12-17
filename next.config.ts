@@ -10,6 +10,10 @@ const basePath =
 
 const nextConfig: NextConfig = {
   ...(basePath ? { basePath } : {}),
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },

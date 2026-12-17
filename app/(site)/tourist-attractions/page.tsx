@@ -37,7 +37,8 @@ function AttractionRow({
             "imageClassName" in place ? (place.imageClassName ?? "") : ""
           }`}
           sizes="(max-width: 1024px) 100vw, 50vw"
-          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "low"}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,40,72,0.45)] via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[rgba(6,40,72,0.12)]" />
       </div>

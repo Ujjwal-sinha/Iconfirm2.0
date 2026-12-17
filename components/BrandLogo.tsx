@@ -88,7 +88,8 @@ export default function BrandLogo({
         alt={alt ?? `${site.shortName} logo`}
         width={size}
         height={size}
-        priority={priority}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         className={`object-contain ${className}`}
       />
     </span>

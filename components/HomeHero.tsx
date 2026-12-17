@@ -26,7 +26,8 @@ export default function HomeHero() {
           src={asset(src)}
           alt="IIT Ropar campus"
           fill
-          priority={i === 0}
+          loading={i === 0 ? "eager" : "lazy"}
+          fetchPriority={i === 0 ? "high" : "low"}
           className={`object-cover transition-opacity duration-1000 ${
             i === index ? "opacity-100" : "opacity-0"
           }`}

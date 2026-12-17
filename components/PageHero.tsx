@@ -19,7 +19,8 @@ export default function PageHero({
         src={asset(image)}
         alt=""
         fill
-        priority
+        loading="eager"
+        fetchPriority="high"
         className="object-cover"
         sizes="100vw"
       />
